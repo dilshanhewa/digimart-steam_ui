@@ -1,0 +1,15 @@
+name = "gamevault-email"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+
+[[send_email]]
+name = "SEND_EMAIL"
+
+[vars]
+FROM_ADDRESS = "noreply@gamevault.lk"
+FROM_NAME = "GameVault LK"
+SUPABASE_URL = "https://buvxpacbzyfmirxsvvgb.supabase.co"
+SITE_URL = "https://gamevault.lk"
+
+# Secrets — set via CLI:
+#   wrangler secret put SUPABASE_HOOK_SECRET
