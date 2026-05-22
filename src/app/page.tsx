@@ -30,11 +30,13 @@ const normSearch = (g: SearchItem): GameItem => ({
 });
 
 async function getData() {
-  const res = await fetch(
-    `${process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000"}/api/featured`,
-    { next: { revalidate: 300 } }
-  );
-  return res.json();
+  const [featuredRes, topSellersRes] = await Promise.all([
+    fetch("https://store.steampowered.com/api/featuredcategories?cc=LK", { next: { revalidate: 300 } }),
+    fetch("https://store.steampowered.com/api/storesearch/?term=&count=20&cc=LK&filters=topsellers", { next: { revalidate: 300 } }),
+  ]);
+  const featured   = await featuredRes.json();
+  const topSellers = await topSellersRes.json();
+  return { featured, topSellers };
 }
 
 export default async function HomePage() {

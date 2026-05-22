@@ -38,8 +38,36 @@ interface PageData { game: GameData | null; playerCount: number | null; reviews:
 
 /* ── Helpers ─────────────────────────────────────────────────────────────── */
 async function getGameData(id: string): Promise<PageData> {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000"}/api/game/${id}`, { next: { revalidate: 300 } });
-  return res.json();
+  const [gameRes, priceRes, playersRes, reviewsRes, newsRes, achievementsRes] = await Promise.allSettled([
+    fetch(`https://store.steampowered.com/api/appdetails?appids=${id}&cc=LK`, { next: { revalidate: 3600 } }),
+    fetch(`https://store.steampowered.com/api/appdetails?appids=${id}&cc=LK&filters=price_overview`, { next: { revalidate: 300 } }),
+    fetch(`https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=${id}`, { next: { revalidate: 60 } }),
+    fetch(`https://store.steampowered.com/appreviews/${id}?json=1&filter=recent&num_per_page=10&language=english`, { next: { revalidate: 600 } }),
+    fetch(`https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=${id}&count=5&maxlength=400`, { next: { revalidate: 600 } }),
+    fetch(`https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v2/?gameid=${id}`, { next: { revalidate: 86400 } }),
+  ]);
+
+  const gameData         = gameRes.status         === "fulfilled" ? await gameRes.value.json()         : null;
+  const priceData        = priceRes.status         === "fulfilled" ? await priceRes.value.json()        : null;
+  const playersData      = playersRes.status       === "fulfilled" ? await playersRes.value.json()      : null;
+  const reviewsData      = reviewsRes.status       === "fulfilled" ? await reviewsRes.value.json()      : null;
+  const newsData         = newsRes.status          === "fulfilled" ? await newsRes.value.json()         : null;
+  const achievementsData = achievementsRes.status  === "fulfilled" ? await achievementsRes.value.json() : null;
+
+  const game = gameData?.[id]?.data ?? null;
+  const freshPrice = priceData?.[id]?.data?.price_overview ?? null;
+  if (game && freshPrice) game.price_overview = freshPrice;
+
+  const rawAchievements: { name: string; percent: string | number }[] =
+    achievementsData?.achievementpercentages?.achievements ?? [];
+
+  return {
+    game,
+    playerCount:  playersData?.response?.player_count ?? null,
+    reviews:      reviewsData ?? null,
+    news:         newsData?.appnews?.newsitems ?? [],
+    achievements: rawAchievements.map((a) => ({ name: a.name, percent: parseFloat(String(a.percent)) })),
+  };
 }
 const fmtPlayers = (n: number) => n >= 1_000_000 ? `${(n/1_000_000).toFixed(1)}M` : n >= 1_000 ? `${(n/1_000).toFixed(1)}K` : n.toLocaleString();
 const timeAgo = (ts: number) => { const d = Date.now()/1000-ts; return d < 3600 ? `${Math.floor(d/60)}m ago` : d < 86400 ? `${Math.floor(d/3600)}h ago` : `${Math.floor(d/86400)}d ago`; };
@@ -373,15 +401,20 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
                         <div className="absolute -right-5 -bottom-5 w-20 h-20 rounded-full blur-xl opacity-25 pointer-events-none transition-all duration-500 group-hover/koko:scale-110"
                           style={{ background: "#7c3aed" }} />
                         
-                        <div className="flex items-start gap-3.5 relative z-10">
-                          <img src="/koko.png" alt="Koko Pay" className="object-contain mt-1 shrink-0" style={{ height: "clamp(22px, 0.8vw + 12px, 28px)" }} />
-                          <div className="space-y-2">
+                        <div className="space-y-3 relative z-10 w-full">
+                          {/* Header block with Logo and Title side-by-side */}
+                          <div className="flex items-center gap-3 border-b border-[#a78bfa]/20 pb-2.5">
+                            <img src="/koko.png" alt="Koko Pay" className="object-contain shrink-0" style={{ height: "clamp(22px, 0.8vw + 10px, 26px)" }} />
                             <p className="font-black uppercase tracking-[0.06em] text-purple-200"
                               style={{ fontFamily: "var(--font-bc)", fontSize: "clamp(16px, 1vw + 8px, 18px)" }}>
                               3 Interest-Free Installments
                             </p>
+                          </div>
+
+                          {/* Body block using full width! */}
+                          <div className="space-y-2">
                             <p className="font-extrabold text-gray-100 leading-snug" style={{ fontSize: "clamp(17px, 1vw + 10px, 20px)" }}>
-                              Total Payment: <span className="text-[#f4ff00] font-black">{formatKokoTotal((game.price_overview.final / 100) * rate)}</span>
+                              Total Payment: <span className="text-[#f4ff00] font-black drop-shadow-[0_0_8px_rgba(244,255,0,0.35)]">{formatKokoTotal((game.price_overview.final / 100) * rate)}</span>
                             </p>
                             <p className="text-gray-100 leading-relaxed font-semibold" style={{ fontSize: "clamp(14px, 0.8vw + 6px, 15px)" }}>
                               Includes 10% profit margin and 14% gateway charge. Remaining installments charged automatically every 30 days.
