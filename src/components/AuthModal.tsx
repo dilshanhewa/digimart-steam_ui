@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 
 interface AuthModalProps {
   onClose: () => void;
@@ -153,10 +154,10 @@ export default function AuthModal({ onClose, onSuccess, defaultTab = "login" }: 
 
   const CARD_BG = "linear-gradient(160deg,#0e0e11,#08080a)";
 
-  return (
+  const modal = (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4"
-      style={{ background: "rgba(4,4,6,0.88)", backdropFilter: "blur(14px)" }}
+      className="fixed inset-0 z-[9999] flex items-center justify-center p-4"
+      style={{ background: "rgba(4,4,6,0.88)", backdropFilter: "blur(16px)" }}
       onMouseDown={e => { if (e.target === e.currentTarget) onClose(); }}
     >
       <div className="relative w-full max-w-md overflow-hidden rounded-2xl"
@@ -389,4 +390,6 @@ export default function AuthModal({ onClose, onSuccess, defaultTab = "login" }: 
       </div>
     </div>
   );
+
+  return createPortal(modal, document.body);
 }
