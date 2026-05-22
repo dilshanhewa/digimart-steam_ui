@@ -112,7 +112,20 @@ export default function AdminLoginPage() {
           {DEV && (
             <button
               type="button"
-              onClick={() => { setEmail(ADMIN_EMAIL ?? ""); setPassword("1234"); setTimeout(() => document.getElementById("admin-submit")?.click(), 50); }}
+              onClick={async () => {
+                setError(null);
+                setLoading(true);
+                const { data, error: authError } = await supabase.auth.signInWithPassword({
+                  email: ADMIN_EMAIL ?? "",
+                  password: "1234",
+                });
+                if (authError || data.user?.email !== ADMIN_EMAIL) {
+                  setError(authError?.message ?? "Login failed.");
+                  setLoading(false);
+                  return;
+                }
+                router.replace("/admin");
+              }}
               style={{
                 padding: "11px", borderRadius: 8, border: "1px dashed rgba(251,191,36,0.4)",
                 background: "rgba(251,191,36,0.06)", color: "#fbbf24",
