@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import { supabase } from "@/utils/supabase";
+import AdminShell from "@/components/AdminShell";
 
 const STATUSES = ["pending", "processing", "delivered", "cancelled"];
 const STATUS_COLORS: Record<string, string> = {
@@ -59,13 +60,14 @@ export default function OrderDetailPage() {
     copy(lines.join("\n"), "all");
   };
 
-  if (loading) return <div style={{ padding: "28px 32px", color: "#475569", fontSize: 13 }}>Loading...</div>;
-  if (!order) return <div style={{ padding: "28px 32px", color: "#ef4444", fontSize: 13 }}>Order not found. <Link href="/admin/orders" style={{ color: "#3b82f6" }}>← Back</Link></div>;
-
-  const items: any[] = order.items ?? [];
+  const items: any[] = order?.items ?? [];
 
   return (
+    <AdminShell>
     <div style={{ padding: "28px 32px", maxWidth: 900 }}>
+      {loading && <div style={{ color: "#475569", fontSize: 13 }}>Loading...</div>}
+      {!loading && !order && <div style={{ color: "#ef4444", fontSize: 13 }}>Order not found. <Link href="/admin/orders" style={{ color: "#3b82f6" }}>← Back</Link></div>}
+      {!loading && order && (<>
       {/* Header */}
       <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 28 }}>
         <Link href="/admin/orders" style={{ color: "#475569", textDecoration: "none", fontSize: 20 }}>←</Link>
@@ -181,7 +183,9 @@ export default function OrderDetailPage() {
           </div>
         </div>
       </div>
+      </>)}
     </div>
+    </AdminShell>
   );
 }
 

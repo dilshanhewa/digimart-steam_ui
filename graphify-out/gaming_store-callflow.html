@@ -60,7 +60,7 @@ hr { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
 <div class="container">
 
 <h1>gaming_store — Complete Call Flow &amp; Architecture Documentation</h1>
-<p class="subtitle">Generated from graphify knowledge graph: 559 nodes, 805 edges, 28 communities. Commit: 8e6fbf8</p>
+<p class="subtitle">Generated from graphify knowledge graph: 567 nodes, 813 edges, 34 communities. Commit: 7f8a87a</p>
 
 <div class="nav">
     <a href="#overview">Architecture Overview</a>
@@ -70,14 +70,15 @@ hr { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
     <a href="#serve-api">Serving API</a>
     <a href="#community-1">Community 1</a>
     <a href="#community-4">Community 4</a>
+    <a href="#community-28">Community 28</a>
+    <a href="#community-29">Community 29</a>
+    <a href="#community-30">Community 30</a>
+    <a href="#community-31">Community 31</a>
+    <a href="#community-32">Community 32</a>
     <a href="#community-17">Community 17</a>
+    <a href="#community-33">Community 33</a>
     <a href="#community-20">Community 20</a>
-    <a href="#community-21">Community 21</a>
-    <a href="#community-22">Community 22</a>
-    <a href="#community-23">Community 23</a>
-    <a href="#community-24">Community 24</a>
-    <a href="#community-25">Community 25</a>
-    <a href="#community-26">Community 26</a>
+    <a href="#other">Other</a>
 </div>
 
 <!-- ====== Architecture Overview ====== -->
@@ -93,34 +94,42 @@ flowchart LR
     class BUILD_GRAPH_321CBB04 module;
     CLI_SKILLS_9964CBB8("CLI &amp; Skill Installers<br/><small>114 nodes</small>")
     class CLI_SKILLS_9964CBB8 module;
-    SERVE_API_35EC8E86("Serving API<br/><small>259 nodes</small>")
+    SERVE_API_35EC8E86("Serving API<br/><small>222 nodes</small>")
     class SERVE_API_35EC8E86 module;
-    COMMUNITY_1_3073A0DB("Community 1<br/><small>52 nodes</small>")
+    COMMUNITY_1_3073A0DB("Community 1<br/><small>49 nodes</small>")
     class COMMUNITY_1_3073A0DB module;
     COMMUNITY_4_AC2DC2A9("Community 4<br/><small>38 nodes</small>")
     class COMMUNITY_4_AC2DC2A9 module;
+    COMMUNITY_28_3AE3708D("Community 28<br/><small>12 nodes</small>")
+    class COMMUNITY_28_3AE3708D module;
+    COMMUNITY_29_DAB74D83("Community 29<br/><small>9 nodes</small>")
+    class COMMUNITY_29_DAB74D83 module;
+    COMMUNITY_30_9CA2CA2E("Community 30<br/><small>8 nodes</small>")
+    class COMMUNITY_30_9CA2CA2E module;
+    COMMUNITY_31_2075BEB2("Community 31<br/><small>7 nodes</small>")
+    class COMMUNITY_31_2075BEB2 module;
+    COMMUNITY_32_4867BAA9("Community 32<br/><small>7 nodes</small>")
+    class COMMUNITY_32_4867BAA9 module;
     COMMUNITY_17_648F8D7C("Community 17<br/><small>5 nodes</small>")
     class COMMUNITY_17_648F8D7C module;
+    COMMUNITY_33_03CF07C5("Community 33<br/><small>5 nodes</small>")
+    class COMMUNITY_33_03CF07C5 module;
     COMMUNITY_20_C86C0F59("Community 20<br/><small>2 nodes</small>")
     class COMMUNITY_20_C86C0F59 module;
-    COMMUNITY_21_47BA4108("Community 21<br/><small>2 nodes</small>")
-    class COMMUNITY_21_47BA4108 module;
-    COMMUNITY_22_65038249("Community 22<br/><small>2 nodes</small>")
-    class COMMUNITY_22_65038249 module;
-    COMMUNITY_23_58D9DE5D("Community 23<br/><small>2 nodes</small>")
-    class COMMUNITY_23_58D9DE5D module;
-    COMMUNITY_24_ECF60D36("Community 24<br/><small>2 nodes</small>")
-    class COMMUNITY_24_ECF60D36 module;
-    COMMUNITY_25_B1CFFD78("Community 25<br/><small>1 nodes</small>")
-    class COMMUNITY_25_B1CFFD78 module;
-    COMMUNITY_26_029F571A("Community 26<br/><small>1 nodes</small>")
-    class COMMUNITY_26_029F571A module;
+    OTHER_D0941E68("Other<br/><small>10 nodes</small>")
+    class OTHER_D0941E68 module;
     COMMUNITY_4_AC2DC2A9 -->|imports x12| SERVE_API_35EC8E86
-    COMMUNITY_1_3073A0DB -->|imports x11| SERVE_API_35EC8E86
-    SERVE_API_35EC8E86 -->|imports x8| COMMUNITY_1_3073A0DB
+    SERVE_API_35EC8E86 -->|imports x10| COMMUNITY_1_3073A0DB
+    COMMUNITY_1_3073A0DB -->|imports x9| SERVE_API_35EC8E86
     COMMUNITY_4_AC2DC2A9 -->|imports x4| COMMUNITY_1_3073A0DB
+    COMMUNITY_28_3AE3708D -->|imports x2| SERVE_API_35EC8E86
     SERVE_API_35EC8E86 -->|contains x2| COMMUNITY_4_AC2DC2A9
-    SERVE_API_35EC8E86 -->|contains| EXTRACT_PIPELINE_5F350230
+    COMMUNITY_29_DAB74D83 -->|contains| COMMUNITY_33_03CF07C5
+    COMMUNITY_29_DAB74D83 -->|contains| SERVE_API_35EC8E86
+    COMMUNITY_29_DAB74D83 -->|contains| EXTRACT_PIPELINE_5F350230
+    COMMUNITY_29_DAB74D83 -->|contains| COMMUNITY_30_9CA2CA2E
+    COMMUNITY_29_DAB74D83 -->|contains| COMMUNITY_32_4867BAA9
+    COMMUNITY_29_DAB74D83 -->|contains| COMMUNITY_31_2075BEB2
     classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
     classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
     classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
@@ -137,19 +146,19 @@ flowchart LR
     <h4>Architecture Layers</h4>
     <table style="width:100%;font-size:0.85rem;">
       <tr><th>Layer</th><th>Nodes</th><th>Communities</th></tr>
-      <tr><td>Extraction Pipeline</td><td>13</td><td><code>13</code></td></tr><tr><td>Graph Build</td><td>66</td><td><code>9, 10, 15, 16, 18</code></td></tr><tr><td>CLI &amp; Skill Installers</td><td>114</td><td><code>3, 5, 11, 14, 19, 27</code></td></tr><tr><td>Serving API</td><td>259</td><td><code>0, 12, 2, 6, 7, 8</code></td></tr><tr><td>Community 1</td><td>52</td><td><code>1</code></td></tr><tr><td>Community 4</td><td>38</td><td><code>4</code></td></tr><tr><td>Community 17</td><td>5</td><td><code>17</code></td></tr><tr><td>Community 20</td><td>2</td><td><code>20</code></td></tr><tr><td>Community 21</td><td>2</td><td><code>21</code></td></tr><tr><td>Community 22</td><td>2</td><td><code>22</code></td></tr><tr><td>Community 23</td><td>2</td><td><code>23</code></td></tr><tr><td>Community 24</td><td>2</td><td><code>24</code></td></tr><tr><td>Community 25</td><td>1</td><td><code>25</code></td></tr><tr><td>Community 26</td><td>1</td><td><code>26</code></td></tr>
+      <tr><td>Extraction Pipeline</td><td>13</td><td><code>13</code></td></tr><tr><td>Graph Build</td><td>66</td><td><code>9, 10, 15, 16, 18</code></td></tr><tr><td>CLI &amp; Skill Installers</td><td>114</td><td><code>3, 5, 11, 14, 19, 27</code></td></tr><tr><td>Serving API</td><td>222</td><td><code>0, 12, 6, 7, 8, 2</code></td></tr><tr><td>Community 1</td><td>49</td><td><code>1</code></td></tr><tr><td>Community 4</td><td>38</td><td><code>4</code></td></tr><tr><td>Community 28</td><td>12</td><td><code>28</code></td></tr><tr><td>Community 29</td><td>9</td><td><code>29</code></td></tr><tr><td>Community 30</td><td>8</td><td><code>30</code></td></tr><tr><td>Community 31</td><td>7</td><td><code>31</code></td></tr><tr><td>Community 32</td><td>7</td><td><code>32</code></td></tr><tr><td>Community 17</td><td>5</td><td><code>17</code></td></tr><tr><td>Community 33</td><td>5</td><td><code>33</code></td></tr><tr><td>Community 20</td><td>2</td><td><code>20</code></td></tr><tr><td>Other</td><td>10</td><td><code>21, 22, 23, 24, 25, 26</code></td></tr>
     </table>
   </div>
   <div class="card">
     <h4>Core Flow</h4>
-    <div class="arrow-chain">Graph Build -&gt; Extraction Pipeline -&gt; CLI &amp; Skill Installers -&gt; Serving API -&gt; Community 1 -&gt; Community 4 -&gt; Community 17</div>
+    <div class="arrow-chain">Graph Build -&gt; Extraction Pipeline -&gt; CLI &amp; Skill Installers -&gt; Serving API -&gt; Community 1 -&gt; Community 4 -&gt; Community 28</div>
   </div>
 </div>
 <div class="grid">
   <div class="card">
     <h4>Graph Report Highlights</h4>
     <ul>
-      <li>559 nodes · 805 edges · 28 communities (22 shown, 6 thin omitted)</li>
+      <li>567 nodes · 813 edges · 34 communities (28 shown, 6 thin omitted)</li>
       <li>Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 15 edges (avg confidence: 0.8)</li>
       <li>Token cost: 0 input · 0 output</li>
       <li>1. `getSteamHeaderUrl()` - 20 edges</li>
@@ -1044,12 +1053,12 @@ flowchart LR
 
 <!-- ====== 5. Serving API ====== -->
 <h2 id="serve-api">5. Serving API</h2>
-<p>Serving API groups implementation around api, app, components, pagetsx, mostly in KNOWLEDGE.md, kokopay/koko-payment-api-docs.md, src/components/SearchClient.tsx. This section covers 259 nodes and 429 internal edges; the diagram shows only representative relationships to stay readable.</p>
+<p>Serving API groups implementation around api, app, components, pagetsx, mostly in kokopay/koko-payment-api-docs.md, src/components/SearchClient.tsx, app/admin/page.tsx. This section covers 222 nodes and 392 internal edges; the diagram shows only representative relationships to stay readable.</p>
 
 <div class="mermaid">
 %%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
 flowchart LR
-    %% Section: Serving API (259 nodes, 429 edges)
+    %% Section: Serving API (222 nodes, 392 edges)
     subgraph serve_api_email_worker_src_templates_ts_9f01839e["email-worker/src/templates.ts"]
         src_templates_render_1f8baf34("render()<br/><small>email-worker/src/templates.ts</small>")
         src_templates_signuptemplate_c1085739("signupTemplate()<br/><small>email-worker/src/templates.ts</small>")
@@ -1093,7 +1102,7 @@ flowchart LR
     src_types_game_ts_68711cb1 -->|imports| src_app_page_tsx_72040640
     types_game_gameitem_6f6c6d58 -->|imports| src_app_page_tsx_72040640
     src_app_page_tsx_72040640 -->|imports| utils_images_getsteamheaderurl_cb80f96b
-    %% Omitted for readability: 241 nodes, 0 edges
+    %% Omitted for readability: 204 nodes, 0 edges
     class src_templates_render_1f8baf34 function;
     class src_templates_signuptemplate_c1085739 function;
     class src_templates_recoverytemplate_6ee8103b function;
@@ -1345,7 +1354,7 @@ flowchart LR
   <td>27</td>
   <td><code>verifyAndEnrichGames()</code><br><small style="color:var(--muted)">src/utils/priceEngine.ts</small></td>
   <td><span class="tag tag-func">Function</span></td>
-  <td><code>GET()</code><br><small style="color:var(--muted)">genre/[genre]/route.ts</small><br><code>GET()</code><br><small style="color:var(--muted)">api/search/route.ts</small><br><code>HomePage()</code><br><small style="color:var(--muted)">src/app/page.tsx</small><br>+5 more</td>
+  <td><code>GET()</code><br><small style="color:var(--muted)">api/search/route.ts</small><br><code>GET()</code><br><small style="color:var(--muted)">genre/[genre]/route.ts</small><br><code>HomePage()</code><br><small style="color:var(--muted)">src/app/page.tsx</small><br>+5 more</td>
   <td>No direct outbound edge</td>
   <td>verifyAndEnrichGames() node in src/utils/priceEngine.ts.</td>
 </tr>
@@ -1380,11 +1389,11 @@ flowchart LR
     <h4>Key Files</h4>
     <table style="width:100%;font-size:0.85rem;">
       <tr><th>File</th><th>Coverage</th></tr>
-      <tr><td><code>KNOWLEDGE.md</code></td><td>45 nodes</td></tr>
-<tr><td><code>kokopay/koko-payment-api-docs.md</code></td><td>44 nodes</td></tr>
+      <tr><td><code>kokopay/koko-payment-api-docs.md</code></td><td>44 nodes</td></tr>
 <tr><td><code>src/components/SearchClient.tsx</code></td><td>14 nodes</td></tr>
-<tr><td><code>orders/[id]/page.tsx</code></td><td>9 nodes</td></tr>
-<tr><td><code>app/admin/page.tsx</code></td><td>8 nodes</td></tr>
+<tr><td><code>KNOWLEDGE.md</code></td><td>9 nodes</td></tr>
+<tr><td><code>app/admin/page.tsx</code></td><td>9 nodes</td></tr>
+<tr><td><code>admin/orders/page.tsx</code></td><td>7 nodes</td></tr>
 <tr><td><code>src/components/AuthModal.tsx</code></td><td>7 nodes</td></tr>
 <tr><td><code>email-worker/src/index.ts</code></td><td>6 nodes</td></tr>
 <tr><td><code>email-worker/src/templates.ts</code></td><td>6 nodes</td></tr>
@@ -1392,19 +1401,19 @@ flowchart LR
   </div>
   <div class="card">
     <h4>Design Notes</h4>
-    <p>This section comes from graphify community clustering. Relationship summary: contains x214, imports x80, imports x69, calls x55. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+    <p>This section comes from graphify community clustering. Relationship summary: contains x177, imports x80, imports x69, calls x55. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
   </div>
 </div>
 <hr>
 
 <!-- ====== 6. Community 1 ====== -->
 <h2 id="community-1">6. Community 1</h2>
-<p>Community 1 groups implementation around app, pagetsx, components, layouttsx, mostly in src/contexts/AuthContext.tsx, app/orders/page.tsx, src/components/Navbar.tsx. This section covers 52 nodes and 75 internal edges; the diagram shows only representative relationships to stay readable.</p>
+<p>Community 1 groups implementation around app, pagetsx, components, layouttsx, mostly in src/contexts/AuthContext.tsx, app/orders/page.tsx, src/components/Navbar.tsx. This section covers 49 nodes and 71 internal edges; the diagram shows only representative relationships to stay readable.</p>
 
 <div class="mermaid">
 %%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
 flowchart LR
-    %% Section: Community 1 (52 nodes, 75 edges)
+    %% Section: Community 1 (49 nodes, 71 edges)
     subgraph community_1_src_components_Navbar_tsx_12b05df8["src/components/Navbar.tsx"]
         components_navbar_loadrecent_c71702bf("loadRecent()<br/><small>src/components/Navbar.tsx</small>")
         components_navbar_cartitem_26d3922d("CartItem<br/><small>src/components/Navbar.tsx</small>")
@@ -1414,13 +1423,17 @@ flowchart LR
     end
     subgraph community_1_app_checkout_page_tsx_13612355["app/checkout/page.tsx"]
         src_app_checkout_page_tsx_dcaf4811("page.tsx")
-        checkout_page_checkoutpage_8beb8fe9("CheckoutPage()<br/><small>app/checkout/page.tsx</small>")
         checkout_page_fmt_9fd0e5b4("fmt()<br/><small>app/checkout/page.tsx</small>")
+        checkout_page_checkoutpage_8beb8fe9("CheckoutPage()<br/><small>app/checkout/page.tsx</small>")
     end
     subgraph community_1_app_orders_page_tsx_344ebd79["app/orders/page.tsx"]
         src_app_orders_page_tsx_orders_page_orderspage_b0f76662("OrdersPage()<br/><small>app/orders/page.tsx</small>")
         orders_page_orderspage_4e020e1f("OrdersPage()<br/><small>app/orders/page.tsx</small>")
         src_app_orders_page_tsx_2abad229("page.tsx")
+    end
+    subgraph community_1_app_account_page_tsx_bd979dff["app/account/page.tsx"]
+        account_page_accountpage_36697565("AccountPage()<br/><small>app/account/page.tsx</small>")
+        src_app_account_page_tsx_0c730873("page.tsx")
     end
     subgraph community_1_app_admin_layout_tsx_60d364cb["app/admin/layout.tsx"]
         admin_layout_adminlayout_c354855a("AdminLayout()<br/><small>app/admin/layout.tsx</small>")
@@ -1430,8 +1443,6 @@ flowchart LR
         contexts_authcontext_useauth_88d39795("useAuth()<br/><small>src/contexts/AuthContext.tsx</small>")
         src_contexts_authcontext_tsx_c784114c("AuthContext.tsx")
     end
-    account_page_accountpage_36697565("AccountPage()<br/><small>app/account/page.tsx</small>")
-    src_app_auth_forgot_password_page_tsx_0d94f2df("page.tsx")
     src_app_layout_tsx_27d7cc35("layout.tsx")
     contexts_authcontext_useauth_88d39795 -->|calls| admin_layout_adminlayout_c354855a
     contexts_authcontext_useauth_88d39795 -->|calls| checkout_page_checkoutpage_8beb8fe9
@@ -1446,28 +1457,30 @@ flowchart LR
     src_contexts_authcontext_tsx_c784114c -->|imports| src_app_admin_layout_tsx_3e0e8b19
     src_contexts_authcontext_tsx_c784114c -->|imports| src_app_checkout_page_tsx_dcaf4811
     src_contexts_authcontext_tsx_c784114c -->|imports| src_app_orders_page_tsx_2abad229
+    src_contexts_authcontext_tsx_c784114c -->|imports| src_app_account_page_tsx_0c730873
     contexts_authcontext_useauth_88d39795 -->|imports| src_app_admin_layout_tsx_3e0e8b19
     contexts_authcontext_useauth_88d39795 -->|imports| src_app_checkout_page_tsx_dcaf4811
     contexts_authcontext_useauth_88d39795 -->|imports| src_app_orders_page_tsx_2abad229
+    contexts_authcontext_useauth_88d39795 -->|imports| src_app_account_page_tsx_0c730873
     src_app_checkout_page_tsx_dcaf4811 -->|imports| components_navbar_cartitem_26d3922d
-    %% Omitted for readability: 34 nodes, 0 edges
+    %% Omitted for readability: 31 nodes, 0 edges
     class components_navbar_loadrecent_c71702bf ui;
     class components_navbar_cartitem_26d3922d ui;
     class components_navbar_navbar_17342590 ui;
     class components_navbar_saverecent_f53754d6 ui;
     class components_navbar_removerecent_b3b0b0da ui;
     class src_app_checkout_page_tsx_dcaf4811 ui;
-    class checkout_page_checkoutpage_8beb8fe9 ui;
     class checkout_page_fmt_9fd0e5b4 ui;
+    class checkout_page_checkoutpage_8beb8fe9 ui;
     class src_app_orders_page_tsx_orders_page_orderspage_b0f76662 ui;
     class orders_page_orderspage_4e020e1f ui;
     class src_app_orders_page_tsx_2abad229 ui;
+    class account_page_accountpage_36697565 ui;
+    class src_app_account_page_tsx_0c730873 ui;
     class admin_layout_adminlayout_c354855a ui;
     class src_app_admin_layout_tsx_3e0e8b19 ui;
     class contexts_authcontext_useauth_88d39795 ui;
     class src_contexts_authcontext_tsx_c784114c ui;
-    class account_page_accountpage_36697565 ui;
-    class src_app_auth_forgot_password_page_tsx_0d94f2df ui;
     class src_app_layout_tsx_27d7cc35 ui;
     classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
     classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
@@ -1596,30 +1609,6 @@ flowchart LR
 </tr>
 <tr>
   <td>14</td>
-  <td><code>page.tsx</code><br><small style="color:var(--muted)">auth/forgot-password/page.tsx</small></td>
-  <td><span class="tag tag-hook">UI</span></td>
-  <td>External entry / no inbound edge</td>
-  <td><code>Footer.tsx</code><br><small style="color:var(--muted)">src/components/Footer.tsx</small><br><code>Navbar.tsx</code><br><small style="color:var(--muted)">src/components/Navbar.tsx</small></td>
-  <td>Module file in auth/forgot-password/page.tsx.</td>
-</tr>
-<tr>
-  <td>15</td>
-  <td><code>LOGS_SEQUENCE</code><br><small style="color:var(--muted)">auth/forgot-password/page.tsx</small></td>
-  <td><span class="tag tag-hook">UI</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>LOGS_SEQUENCE node in auth/forgot-password/page.tsx.</td>
-</tr>
-<tr>
-  <td>16</td>
-  <td><code>ForgotPasswordPage()</code><br><small style="color:var(--muted)">auth/forgot-password/page.tsx</small></td>
-  <td><span class="tag tag-hook">UI</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>Organizes documentation pages, navigation, or content lookup.</td>
-</tr>
-<tr>
-  <td>17</td>
   <td><code>layout.tsx</code><br><small style="color:var(--muted)">app/admin/layout.tsx</small></td>
   <td><span class="tag tag-hook">UI</span></td>
   <td><code>AuthContext.tsx</code><br><small style="color:var(--muted)">src/contexts/AuthContext.tsx</small><br><code>useAuth()</code><br><small style="color:var(--muted)">src/contexts/AuthContext.tsx</small></td>
@@ -1627,7 +1616,7 @@ flowchart LR
   <td>Module file in app/admin/layout.tsx.</td>
 </tr>
 <tr>
-  <td>18</td>
+  <td>15</td>
   <td><code>NAV</code><br><small style="color:var(--muted)">app/admin/layout.tsx</small></td>
   <td><span class="tag tag-hook">UI</span></td>
   <td>External entry / no inbound edge</td>
@@ -1635,7 +1624,7 @@ flowchart LR
   <td>NAV node in app/admin/layout.tsx.</td>
 </tr>
 <tr>
-  <td>19</td>
+  <td>16</td>
   <td><code>AdminLayout()</code><br><small style="color:var(--muted)">app/admin/layout.tsx</small></td>
   <td><span class="tag tag-hook">UI</span></td>
   <td><code>useAuth()</code><br><small style="color:var(--muted)">src/contexts/AuthContext.tsx</small></td>
@@ -1643,7 +1632,7 @@ flowchart LR
   <td>AdminLayout() node in app/admin/layout.tsx.</td>
 </tr>
 <tr>
-  <td>20</td>
+  <td>17</td>
   <td><code>page.tsx</code><br><small style="color:var(--muted)">app/checkout/page.tsx</small></td>
   <td><span class="tag tag-hook">UI</span></td>
   <td><code>AuthContext.tsx</code><br><small style="color:var(--muted)">src/contexts/AuthContext.tsx</small><br><code>useAuth()</code><br><small style="color:var(--muted)">src/contexts/AuthContext.tsx</small></td>
@@ -1651,7 +1640,7 @@ flowchart LR
   <td>Module file in app/checkout/page.tsx.</td>
 </tr>
 <tr>
-  <td>21</td>
+  <td>18</td>
   <td><code>getKokoInstallment()</code><br><small style="color:var(--muted)">app/checkout/page.tsx</small></td>
   <td><span class="tag tag-hook">UI</span></td>
   <td>External entry / no inbound edge</td>
@@ -1659,7 +1648,7 @@ flowchart LR
   <td>getKokoInstallment() node in app/checkout/page.tsx.</td>
 </tr>
 <tr>
-  <td>22</td>
+  <td>19</td>
   <td><code>fmt()</code><br><small style="color:var(--muted)">app/checkout/page.tsx</small></td>
   <td><span class="tag tag-hook">UI</span></td>
   <td>External entry / no inbound edge</td>
@@ -1667,7 +1656,7 @@ flowchart LR
   <td>fmt() node in app/checkout/page.tsx.</td>
 </tr>
 <tr>
-  <td>23</td>
+  <td>20</td>
   <td><code>parseLKR()</code><br><small style="color:var(--muted)">app/checkout/page.tsx</small></td>
   <td><span class="tag tag-hook">UI</span></td>
   <td>External entry / no inbound edge</td>
@@ -1675,7 +1664,7 @@ flowchart LR
   <td>parseLKR() node in app/checkout/page.tsx.</td>
 </tr>
 <tr>
-  <td>24</td>
+  <td>21</td>
   <td><code>CheckoutPage()</code><br><small style="color:var(--muted)">app/checkout/page.tsx</small></td>
   <td><span class="tag tag-hook">UI</span></td>
   <td><code>fmt()</code><br><small style="color:var(--muted)">app/checkout/page.tsx</small><br><code>useAuth()</code><br><small style="color:var(--muted)">src/contexts/AuthContext.tsx</small></td>
@@ -1683,7 +1672,7 @@ flowchart LR
   <td>Organizes documentation pages, navigation, or content lookup.</td>
 </tr>
 <tr>
-  <td>25</td>
+  <td>22</td>
   <td><code>page.tsx</code><br><small style="color:var(--muted)">app/orders/page.tsx</small></td>
   <td><span class="tag tag-hook">UI</span></td>
   <td><code>AuthContext.tsx</code><br><small style="color:var(--muted)">src/contexts/AuthContext.tsx</small><br><code>useAuth()</code><br><small style="color:var(--muted)">src/contexts/AuthContext.tsx</small></td>
@@ -1691,7 +1680,7 @@ flowchart LR
   <td>Module file in app/orders/page.tsx.</td>
 </tr>
 <tr>
-  <td>26</td>
+  <td>23</td>
   <td><code>OrderItem</code><br><small style="color:var(--muted)">app/orders/page.tsx</small></td>
   <td><span class="tag tag-hook">UI</span></td>
   <td>External entry / no inbound edge</td>
@@ -1699,7 +1688,7 @@ flowchart LR
   <td>OrderItem node in app/orders/page.tsx.</td>
 </tr>
 <tr>
-  <td>27</td>
+  <td>24</td>
   <td><code>Order</code><br><small style="color:var(--muted)">app/orders/page.tsx</small></td>
   <td><span class="tag tag-hook">UI</span></td>
   <td>External entry / no inbound edge</td>
@@ -1707,7 +1696,7 @@ flowchart LR
   <td>Order node in app/orders/page.tsx.</td>
 </tr>
 <tr>
-  <td>28</td>
+  <td>25</td>
   <td><code>StatusBadge()</code><br><small style="color:var(--muted)">app/orders/page.tsx</small></td>
   <td><span class="tag tag-hook">UI</span></td>
   <td>External entry / no inbound edge</td>
@@ -1715,7 +1704,7 @@ flowchart LR
   <td>StatusBadge() node in app/orders/page.tsx.</td>
 </tr>
 <tr>
-  <td>29</td>
+  <td>26</td>
   <td><code>fmt()</code><br><small style="color:var(--muted)">app/orders/page.tsx</small></td>
   <td><span class="tag tag-hook">UI</span></td>
   <td>External entry / no inbound edge</td>
@@ -1723,12 +1712,36 @@ flowchart LR
   <td>fmt() node in app/orders/page.tsx.</td>
 </tr>
 <tr>
-  <td>30</td>
+  <td>27</td>
   <td><code>OrdersPage()</code><br><small style="color:var(--muted)">app/orders/page.tsx</small></td>
   <td><span class="tag tag-hook">UI</span></td>
   <td><code>useAuth()</code><br><small style="color:var(--muted)">src/contexts/AuthContext.tsx</small></td>
   <td>No direct outbound edge</td>
   <td>Organizes documentation pages, navigation, or content lookup.</td>
+</tr>
+<tr>
+  <td>28</td>
+  <td><code>page.tsx</code><br><small style="color:var(--muted)">app/account/page.tsx</small></td>
+  <td><span class="tag tag-hook">UI</span></td>
+  <td><code>AuthContext.tsx</code><br><small style="color:var(--muted)">src/contexts/AuthContext.tsx</small><br><code>useAuth()</code><br><small style="color:var(--muted)">src/contexts/AuthContext.tsx</small></td>
+  <td><code>Footer.tsx</code><br><small style="color:var(--muted)">src/components/Footer.tsx</small><br><code>Navbar.tsx</code><br><small style="color:var(--muted)">src/components/Navbar.tsx</small></td>
+  <td>Module file in app/account/page.tsx.</td>
+</tr>
+<tr>
+  <td>29</td>
+  <td><code>SectionHeader()</code><br><small style="color:var(--muted)">app/account/page.tsx</small></td>
+  <td><span class="tag tag-hook">UI</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>SectionHeader() node in app/account/page.tsx.</td>
+</tr>
+<tr>
+  <td>30</td>
+  <td><code>CARD</code><br><small style="color:var(--muted)">app/account/page.tsx</small></td>
+  <td><span class="tag tag-hook">UI</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>CARD node in app/account/page.tsx.</td>
 </tr>
 </table>
 
@@ -1744,12 +1757,12 @@ flowchart LR
 <tr><td><code>app/checkout/page.tsx</code></td><td>5 nodes</td></tr>
 <tr><td><code>src/app/layout.tsx</code></td><td>5 nodes</td></tr>
 <tr><td><code>app/admin/layout.tsx</code></td><td>3 nodes</td></tr>
-<tr><td><code>auth/forgot-password/page.tsx</code></td><td>3 nodes</td></tr>
+<tr><td><code>src/components/AddToCartButton.tsx</code></td><td>3 nodes</td></tr>
     </table>
   </div>
   <div class="card">
     <h4>Design Notes</h4>
-    <p>This section comes from graphify community clustering. Relationship summary: contains x41, imports x16, imports x9, calls x9. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+    <p>This section comes from graphify community clustering. Relationship summary: contains x39, imports x14, imports x9, calls x9. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
   </div>
 </div>
 <hr>
@@ -2099,8 +2112,706 @@ flowchart LR
 </div>
 <hr>
 
-<!-- ====== 8. Community 17 ====== -->
-<h2 id="community-17">8. Community 17</h2>
+<!-- ====== 8. Community 28 ====== -->
+<h2 id="community-28">8. Community 28</h2>
+<p>Community 28 groups implementation around pagetsx, app, admin, orders, mostly in orders/[id]/page.tsx. This section covers 12 nodes and 11 internal edges; the diagram shows only representative relationships to stay readable.</p>
+
+<div class="mermaid">
+%%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
+flowchart LR
+    %% Section: Community 28 (12 nodes, 11 edges)
+    src_app_admin_orders_id_page_tsx_b9083dab("page.tsx")
+    id_page_statuses_2f3f6a5c("STATUSES<br/><small>orders/[id]/page.tsx</small>")
+    id_page_status_colors_7b014715("STATUS_COLORS<br/><small>orders/[id]/page.tsx</small>")
+    src_app_admin_orders_id_page_tsx_id_page_card_7bf76033("CARD<br/><small>orders/[id]/page.tsx</small>")
+    id_page_orderdetailpage_442f8f61("OrderDetailPage()<br/><small>orders/[id]/page.tsx</small>")
+    id_page_label_d982d7b4("Label()<br/><small>orders/[id]/page.tsx</small>")
+    id_page_row_ff9a980c("Row()<br/><small>orders/[id]/page.tsx</small>")
+    id_page_badge_1171976c("Badge()<br/><small>orders/[id]/page.tsx</small>")
+    id_page_deeplink_d60eb618("DeepLink()<br/><small>orders/[id]/page.tsx</small>")
+    id_page_steamicon_f51bfe87("SteamIcon()<br/><small>orders/[id]/page.tsx</small>")
+    id_page_sectiontitle_63ad22a8("SectionTitle()<br/><small>orders/[id]/page.tsx</small>")
+    id_page_statusbadge_cc63c2db("StatusBadge()<br/><small>orders/[id]/page.tsx</small>")
+    src_app_admin_orders_id_page_tsx_b9083dab -->|contains| id_page_statuses_2f3f6a5c
+    src_app_admin_orders_id_page_tsx_b9083dab -->|contains| id_page_status_colors_7b014715
+    src_app_admin_orders_id_page_tsx_b9083dab -->|contains| src_app_admin_orders_id_page_tsx_id_page_card_7bf76033
+    src_app_admin_orders_id_page_tsx_b9083dab -->|contains| id_page_orderdetailpage_442f8f61
+    src_app_admin_orders_id_page_tsx_b9083dab -->|contains| id_page_label_d982d7b4
+    src_app_admin_orders_id_page_tsx_b9083dab -->|contains| id_page_row_ff9a980c
+    src_app_admin_orders_id_page_tsx_b9083dab -->|contains| id_page_badge_1171976c
+    src_app_admin_orders_id_page_tsx_b9083dab -->|contains| id_page_deeplink_d60eb618
+    src_app_admin_orders_id_page_tsx_b9083dab -->|contains| id_page_steamicon_f51bfe87
+    src_app_admin_orders_id_page_tsx_b9083dab -->|contains| id_page_sectiontitle_63ad22a8
+    src_app_admin_orders_id_page_tsx_b9083dab -->|contains| id_page_statusbadge_cc63c2db
+    class src_app_admin_orders_id_page_tsx_b9083dab ui;
+    class id_page_statuses_2f3f6a5c ui;
+    class id_page_status_colors_7b014715 ui;
+    class src_app_admin_orders_id_page_tsx_id_page_card_7bf76033 ui;
+    class id_page_orderdetailpage_442f8f61 ui;
+    class id_page_label_d982d7b4 ui;
+    class id_page_row_ff9a980c ui;
+    class id_page_badge_1171976c ui;
+    class id_page_deeplink_d60eb618 ui;
+    class id_page_steamicon_f51bfe87 ui;
+    class id_page_sectiontitle_63ad22a8 ui;
+    class id_page_statusbadge_cc63c2db ui;
+    classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
+    classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
+    classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
+    classDef klass fill:#064e3b,stroke:#34d399,color:#d1fae5,stroke-width:1px;
+    classDef ui fill:#831843,stroke:#f472b6,color:#fce7f3,stroke-width:1px;
+    classDef module fill:#172554,stroke:#60a5fa,color:#dbeafe,stroke-width:1px;
+    classDef test fill:#3f3f46,stroke:#a1a1aa,color:#f4f4f5,stroke-width:1px;
+    classDef concept fill:#292524,stroke:#a8a29e,color:#fafaf9,stroke-dasharray:4 3;
+    classDef function fill:#0f172a,stroke:#38bdf8,color:#e0f2fe,stroke-width:1px;
+</div>
+
+<h3>Call Details</h3>
+<table class="call-table">
+<tr>
+  <th style="width:5%">#</th>
+  <th style="width:28%">Node</th>
+  <th style="width:10%">Type</th>
+  <th style="width:17%">Caller</th>
+  <th style="width:20%">Callees</th>
+  <th style="width:20%">Description</th>
+</tr>
+<tr>
+  <td>1</td>
+  <td><code>page.tsx</code><br><small style="color:var(--muted)">orders/[id]/page.tsx</small></td>
+  <td><span class="tag tag-hook">UI</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Module file in orders/[id]/page.tsx.</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td><code>STATUSES</code><br><small style="color:var(--muted)">orders/[id]/page.tsx</small></td>
+  <td><span class="tag tag-hook">UI</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>STATUSES node in orders/[id]/page.tsx.</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td><code>STATUS_COLORS</code><br><small style="color:var(--muted)">orders/[id]/page.tsx</small></td>
+  <td><span class="tag tag-hook">UI</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>STATUS_COLORS node in orders/[id]/page.tsx.</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td><code>CARD</code><br><small style="color:var(--muted)">orders/[id]/page.tsx</small></td>
+  <td><span class="tag tag-hook">UI</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>CARD node in orders/[id]/page.tsx.</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td><code>OrderDetailPage()</code><br><small style="color:var(--muted)">orders/[id]/page.tsx</small></td>
+  <td><span class="tag tag-hook">UI</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Organizes documentation pages, navigation, or content lookup.</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td><code>Label()</code><br><small style="color:var(--muted)">orders/[id]/page.tsx</small></td>
+  <td><span class="tag tag-hook">UI</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Label() node in orders/[id]/page.tsx.</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td><code>Row()</code><br><small style="color:var(--muted)">orders/[id]/page.tsx</small></td>
+  <td><span class="tag tag-hook">UI</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Row() node in orders/[id]/page.tsx.</td>
+</tr>
+<tr>
+  <td>8</td>
+  <td><code>Badge()</code><br><small style="color:var(--muted)">orders/[id]/page.tsx</small></td>
+  <td><span class="tag tag-hook">UI</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Badge() node in orders/[id]/page.tsx.</td>
+</tr>
+<tr>
+  <td>9</td>
+  <td><code>DeepLink()</code><br><small style="color:var(--muted)">orders/[id]/page.tsx</small></td>
+  <td><span class="tag tag-hook">UI</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>DeepLink() node in orders/[id]/page.tsx.</td>
+</tr>
+<tr>
+  <td>10</td>
+  <td><code>SteamIcon()</code><br><small style="color:var(--muted)">orders/[id]/page.tsx</small></td>
+  <td><span class="tag tag-hook">UI</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>SteamIcon() node in orders/[id]/page.tsx.</td>
+</tr>
+<tr>
+  <td>11</td>
+  <td><code>SectionTitle()</code><br><small style="color:var(--muted)">orders/[id]/page.tsx</small></td>
+  <td><span class="tag tag-hook">UI</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>SectionTitle() node in orders/[id]/page.tsx.</td>
+</tr>
+<tr>
+  <td>12</td>
+  <td><code>StatusBadge()</code><br><small style="color:var(--muted)">orders/[id]/page.tsx</small></td>
+  <td><span class="tag tag-hook">UI</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>StatusBadge() node in orders/[id]/page.tsx.</td>
+</tr>
+</table>
+
+<div class="grid">
+  <div class="card">
+    <h4>Key Files</h4>
+    <table style="width:100%;font-size:0.85rem;">
+      <tr><th>File</th><th>Coverage</th></tr>
+      <tr><td><code>orders/[id]/page.tsx</code></td><td>12 nodes</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h4>Design Notes</h4>
+    <p>This section comes from graphify community clustering. Relationship summary: contains x11. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+  </div>
+</div>
+<hr>
+
+<!-- ====== 9. Community 29 ====== -->
+<h2 id="community-29">9. Community 29</h2>
+<p>Community 29 groups implementation around knowledgemd, project, gamevault, knowledge, mostly in KNOWLEDGE.md. This section covers 9 nodes and 8 internal edges; the diagram shows only representative relationships to stay readable.</p>
+
+<div class="mermaid">
+%%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
+flowchart LR
+    %% Section: Community 29 (9 nodes, 8 edges)
+    gaming_store_knowledge_gamevault_lk_project_know_c56a07fc("GameVault LK — Project Knowledge Base<br/><small>KNOWLEDGE.md</small>")
+    knowledge_md_8bac8d41("KNOWLEDGE.md")
+    gaming_store_knowledge_environment_variables_ded84d86("Environment Variables<br/><small>KNOWLEDGE.md</small>")
+    gaming_store_knowledge_file_structure_822fe4aa("File Structure<br/><small>KNOWLEDGE.md</small>")
+    gaming_store_knowledge_project_identity_bdfc29f6("Project Identity<br/><small>KNOWLEDGE.md</small>")
+    gaming_store_knowledge_cloudflare_email_worker_d5cd424c("Cloudflare Email Worker<br/><small>KNOWLEDGE.md</small>")
+    gaming_store_knowledge_known_quirks_ca0e4f91("Known Quirks<br/><small>KNOWLEDGE.md</small>")
+    gaming_store_knowledge_codeblock_14_eb9b2b35("code:bash ( Required — Supabase)<br/><small>KNOWLEDGE.md</small>")
+    gaming_store_knowledge_codeblock_1_98e7484a("code:block1 (gaming_store/)<br/><small>KNOWLEDGE.md</small>")
+    knowledge_md_8bac8d41 -->|contains| gaming_store_knowledge_gamevault_lk_project_know_c56a07fc
+    gaming_store_knowledge_gamevault_lk_project_know_c56a07fc -->|contains| gaming_store_knowledge_project_identity_bdfc29f6
+    gaming_store_knowledge_gamevault_lk_project_know_c56a07fc -->|contains| gaming_store_knowledge_file_structure_822fe4aa
+    gaming_store_knowledge_gamevault_lk_project_know_c56a07fc -->|contains| gaming_store_knowledge_cloudflare_email_worker_d5cd424c
+    gaming_store_knowledge_gamevault_lk_project_know_c56a07fc -->|contains| gaming_store_knowledge_environment_variables_ded84d86
+    gaming_store_knowledge_gamevault_lk_project_know_c56a07fc -->|contains| gaming_store_knowledge_known_quirks_ca0e4f91
+    gaming_store_knowledge_file_structure_822fe4aa -->|contains| gaming_store_knowledge_codeblock_1_98e7484a
+    gaming_store_knowledge_environment_variables_ded84d86 -->|contains| gaming_store_knowledge_codeblock_14_eb9b2b35
+    class gaming_store_knowledge_gamevault_lk_project_know_c56a07fc concept;
+    class knowledge_md_8bac8d41 concept;
+    class gaming_store_knowledge_environment_variables_ded84d86 concept;
+    class gaming_store_knowledge_file_structure_822fe4aa concept;
+    class gaming_store_knowledge_project_identity_bdfc29f6 concept;
+    class gaming_store_knowledge_cloudflare_email_worker_d5cd424c concept;
+    class gaming_store_knowledge_known_quirks_ca0e4f91 concept;
+    class gaming_store_knowledge_codeblock_14_eb9b2b35 concept;
+    class gaming_store_knowledge_codeblock_1_98e7484a concept;
+    classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
+    classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
+    classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
+    classDef klass fill:#064e3b,stroke:#34d399,color:#d1fae5,stroke-width:1px;
+    classDef ui fill:#831843,stroke:#f472b6,color:#fce7f3,stroke-width:1px;
+    classDef module fill:#172554,stroke:#60a5fa,color:#dbeafe,stroke-width:1px;
+    classDef test fill:#3f3f46,stroke:#a1a1aa,color:#f4f4f5,stroke-width:1px;
+    classDef concept fill:#292524,stroke:#a8a29e,color:#fafaf9,stroke-dasharray:4 3;
+    classDef function fill:#0f172a,stroke:#38bdf8,color:#e0f2fe,stroke-width:1px;
+</div>
+
+<h3>Call Details</h3>
+<table class="call-table">
+<tr>
+  <th style="width:5%">#</th>
+  <th style="width:28%">Node</th>
+  <th style="width:10%">Type</th>
+  <th style="width:17%">Caller</th>
+  <th style="width:20%">Callees</th>
+  <th style="width:20%">Description</th>
+</tr>
+<tr>
+  <td>1</td>
+  <td><code>KNOWLEDGE.md</code><br><small style="color:var(--muted)">KNOWLEDGE.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing KNOWLEDGE.md.</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td><code>GameVault LK — Project Knowledge Base</code><br><small style="color:var(--muted)">KNOWLEDGE.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing GameVault LK — Project Knowledge Base.</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td><code>Project Identity</code><br><small style="color:var(--muted)">KNOWLEDGE.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing Project Identity.</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td><code>File Structure</code><br><small style="color:var(--muted)">KNOWLEDGE.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing File Structure.</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td><code>code:block1 (gaming_store/)</code><br><small style="color:var(--muted)">KNOWLEDGE.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing code:block1 (gaming_store/).</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td><code>Cloudflare Email Worker</code><br><small style="color:var(--muted)">KNOWLEDGE.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing Cloudflare Email Worker.</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td><code>Environment Variables</code><br><small style="color:var(--muted)">KNOWLEDGE.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing Environment Variables.</td>
+</tr>
+<tr>
+  <td>8</td>
+  <td><code>code:bash (# Required — Supabase)</code><br><small style="color:var(--muted)">KNOWLEDGE.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing code:bash (# Required — Supabase).</td>
+</tr>
+<tr>
+  <td>9</td>
+  <td><code>Known Quirks</code><br><small style="color:var(--muted)">KNOWLEDGE.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing Known Quirks.</td>
+</tr>
+</table>
+
+<div class="grid">
+  <div class="card">
+    <h4>Key Files</h4>
+    <table style="width:100%;font-size:0.85rem;">
+      <tr><th>File</th><th>Coverage</th></tr>
+      <tr><td><code>KNOWLEDGE.md</code></td><td>9 nodes</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h4>Design Notes</h4>
+    <p>This section comes from graphify community clustering. Relationship summary: contains x8. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+  </div>
+</div>
+<hr>
+
+<!-- ====== 10. Community 30 ====== -->
+<h2 id="community-30">10. Community 30</h2>
+<p>Community 30 groups implementation around knowledgemd, components, gamingimagetsx, codetsx, mostly in KNOWLEDGE.md. This section covers 8 nodes and 7 internal edges; the diagram shows only representative relationships to stay readable.</p>
+
+<div class="mermaid">
+%%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
+flowchart LR
+    %% Section: Community 30 (8 nodes, 7 edges)
+    gaming_store_knowledge_components_bf3d79c3("Components<br/><small>KNOWLEDGE.md</small>")
+    gaming_store_knowledge_gamingimage_tsx_129d6862("GamingImage.tsx<br/><small>KNOWLEDGE.md</small>")
+    gaming_store_knowledge_specialoffershero_tsx_35fb43fd("SpecialOffersHero.tsx<br/><small>KNOWLEDGE.md</small>")
+    gaming_store_knowledge_authcontext_tsx_authmodal_3091380e("AuthContext.tsx + AuthModal.tsx<br/><small>KNOWLEDGE.md</small>")
+    gaming_store_knowledge_navbar_tsx_c7342471("Navbar.tsx<br/><small>KNOWLEDGE.md</small>")
+    gaming_store_knowledge_lazygenresection_tsx_ae209c75("LazyGenreSection.tsx<br/><small>KNOWLEDGE.md</small>")
+    gaming_store_knowledge_addtocartbutton_tsx_b80a191c("AddToCartButton.tsx<br/><small>KNOWLEDGE.md</small>")
+    gaming_store_knowledge_codeblock_10_3e22d954("code:tsx (&lt;GamingImage)<br/><small>KNOWLEDGE.md</small>")
+    gaming_store_knowledge_components_bf3d79c3 -->|contains| gaming_store_knowledge_gamingimage_tsx_129d6862
+    gaming_store_knowledge_components_bf3d79c3 -->|contains| gaming_store_knowledge_specialoffershero_tsx_35fb43fd
+    gaming_store_knowledge_components_bf3d79c3 -->|contains| gaming_store_knowledge_authcontext_tsx_authmodal_3091380e
+    gaming_store_knowledge_components_bf3d79c3 -->|contains| gaming_store_knowledge_navbar_tsx_c7342471
+    gaming_store_knowledge_components_bf3d79c3 -->|contains| gaming_store_knowledge_lazygenresection_tsx_ae209c75
+    gaming_store_knowledge_components_bf3d79c3 -->|contains| gaming_store_knowledge_addtocartbutton_tsx_b80a191c
+    gaming_store_knowledge_gamingimage_tsx_129d6862 -->|contains| gaming_store_knowledge_codeblock_10_3e22d954
+    class gaming_store_knowledge_components_bf3d79c3 concept;
+    class gaming_store_knowledge_gamingimage_tsx_129d6862 concept;
+    class gaming_store_knowledge_specialoffershero_tsx_35fb43fd concept;
+    class gaming_store_knowledge_authcontext_tsx_authmodal_3091380e concept;
+    class gaming_store_knowledge_navbar_tsx_c7342471 concept;
+    class gaming_store_knowledge_lazygenresection_tsx_ae209c75 concept;
+    class gaming_store_knowledge_addtocartbutton_tsx_b80a191c concept;
+    class gaming_store_knowledge_codeblock_10_3e22d954 concept;
+    classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
+    classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
+    classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
+    classDef klass fill:#064e3b,stroke:#34d399,color:#d1fae5,stroke-width:1px;
+    classDef ui fill:#831843,stroke:#f472b6,color:#fce7f3,stroke-width:1px;
+    classDef module fill:#172554,stroke:#60a5fa,color:#dbeafe,stroke-width:1px;
+    classDef test fill:#3f3f46,stroke:#a1a1aa,color:#f4f4f5,stroke-width:1px;
+    classDef concept fill:#292524,stroke:#a8a29e,color:#fafaf9,stroke-dasharray:4 3;
+    classDef function fill:#0f172a,stroke:#38bdf8,color:#e0f2fe,stroke-width:1px;
+</div>
+
+<h3>Call Details</h3>
+<table class="call-table">
+<tr>
+  <th style="width:5%">#</th>
+  <th style="width:28%">Node</th>
+  <th style="width:10%">Type</th>
+  <th style="width:17%">Caller</th>
+  <th style="width:20%">Callees</th>
+  <th style="width:20%">Description</th>
+</tr>
+<tr>
+  <td>1</td>
+  <td><code>Components</code><br><small style="color:var(--muted)">KNOWLEDGE.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing Components.</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td><code>`GamingImage.tsx`</code><br><small style="color:var(--muted)">KNOWLEDGE.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing `GamingImage.tsx`.</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td><code>code:tsx (&lt;GamingImage)</code><br><small style="color:var(--muted)">KNOWLEDGE.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing code:tsx (&lt;GamingImage).</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td><code>`SpecialOffersHero.tsx`</code><br><small style="color:var(--muted)">KNOWLEDGE.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing `SpecialOffersHero.tsx`.</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td><code>`AuthContext.tsx` + `AuthModal.tsx`</code><br><small style="color:var(--muted)">KNOWLEDGE.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing `AuthContext.tsx` + `AuthModal.tsx`.</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td><code>`Navbar.tsx`</code><br><small style="color:var(--muted)">KNOWLEDGE.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing `Navbar.tsx`.</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td><code>`LazyGenreSection.tsx`</code><br><small style="color:var(--muted)">KNOWLEDGE.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing `LazyGenreSection.tsx`.</td>
+</tr>
+<tr>
+  <td>8</td>
+  <td><code>`AddToCartButton.tsx`</code><br><small style="color:var(--muted)">KNOWLEDGE.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing `AddToCartButton.tsx`.</td>
+</tr>
+</table>
+
+<div class="grid">
+  <div class="card">
+    <h4>Key Files</h4>
+    <table style="width:100%;font-size:0.85rem;">
+      <tr><th>File</th><th>Coverage</th></tr>
+      <tr><td><code>KNOWLEDGE.md</code></td><td>8 nodes</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h4>Design Notes</h4>
+    <p>This section comes from graphify community clustering. Relationship summary: contains x7. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+  </div>
+</div>
+<hr>
+
+<!-- ====== 11. Community 31 ====== -->
+<h2 id="community-31">11. Community 31</h2>
+<p>Community 31 groups implementation around knowledgemd, key, patterns, conventions, mostly in KNOWLEDGE.md. This section covers 7 nodes and 6 internal edges; the diagram shows only representative relationships to stay readable.</p>
+
+<div class="mermaid">
+%%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
+flowchart LR
+    %% Section: Community 31 (7 nodes, 6 edges)
+    gaming_store_knowledge_key_patterns_conventions_4c81c8c8("Key Patterns &amp; Conventions<br/><small>KNOWLEDGE.md</small>")
+    gaming_store_knowledge_cart_storage_7034de5b("Cart Storage<br/><small>KNOWLEDGE.md</small>")
+    gaming_store_knowledge_prices_always_in_usd_cent_bc2af42d("Prices Always in USD Cents<br/><small>KNOWLEDGE.md</small>")
+    gaming_store_knowledge_is_free_guard_09ccc377("is_free Guard<br/><small>KNOWLEDGE.md</small>")
+    gaming_store_knowledge_image_url_priority_1405dab5("Image URL Priority<br/><small>KNOWLEDGE.md</small>")
+    gaming_store_knowledge_server_vs_client_componen_7f7ffbb8("Server vs Client Components<br/><small>KNOWLEDGE.md</small>")
+    gaming_store_knowledge_revalidation_strategy_37a7a11b("Revalidation Strategy<br/><small>KNOWLEDGE.md</small>")
+    gaming_store_knowledge_key_patterns_conventions_4c81c8c8 -->|contains| gaming_store_knowledge_cart_storage_7034de5b
+    gaming_store_knowledge_key_patterns_conventions_4c81c8c8 -->|contains| gaming_store_knowledge_prices_always_in_usd_cent_bc2af42d
+    gaming_store_knowledge_key_patterns_conventions_4c81c8c8 -->|contains| gaming_store_knowledge_is_free_guard_09ccc377
+    gaming_store_knowledge_key_patterns_conventions_4c81c8c8 -->|contains| gaming_store_knowledge_image_url_priority_1405dab5
+    gaming_store_knowledge_key_patterns_conventions_4c81c8c8 -->|contains| gaming_store_knowledge_server_vs_client_componen_7f7ffbb8
+    gaming_store_knowledge_key_patterns_conventions_4c81c8c8 -->|contains| gaming_store_knowledge_revalidation_strategy_37a7a11b
+    class gaming_store_knowledge_key_patterns_conventions_4c81c8c8 concept;
+    class gaming_store_knowledge_cart_storage_7034de5b concept;
+    class gaming_store_knowledge_prices_always_in_usd_cent_bc2af42d concept;
+    class gaming_store_knowledge_is_free_guard_09ccc377 concept;
+    class gaming_store_knowledge_image_url_priority_1405dab5 concept;
+    class gaming_store_knowledge_server_vs_client_componen_7f7ffbb8 concept;
+    class gaming_store_knowledge_revalidation_strategy_37a7a11b concept;
+    classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
+    classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
+    classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
+    classDef klass fill:#064e3b,stroke:#34d399,color:#d1fae5,stroke-width:1px;
+    classDef ui fill:#831843,stroke:#f472b6,color:#fce7f3,stroke-width:1px;
+    classDef module fill:#172554,stroke:#60a5fa,color:#dbeafe,stroke-width:1px;
+    classDef test fill:#3f3f46,stroke:#a1a1aa,color:#f4f4f5,stroke-width:1px;
+    classDef concept fill:#292524,stroke:#a8a29e,color:#fafaf9,stroke-dasharray:4 3;
+    classDef function fill:#0f172a,stroke:#38bdf8,color:#e0f2fe,stroke-width:1px;
+</div>
+
+<h3>Call Details</h3>
+<table class="call-table">
+<tr>
+  <th style="width:5%">#</th>
+  <th style="width:28%">Node</th>
+  <th style="width:10%">Type</th>
+  <th style="width:17%">Caller</th>
+  <th style="width:20%">Callees</th>
+  <th style="width:20%">Description</th>
+</tr>
+<tr>
+  <td>1</td>
+  <td><code>Key Patterns &amp; Conventions</code><br><small style="color:var(--muted)">KNOWLEDGE.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing Key Patterns &amp; Conventions.</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td><code>Cart Storage</code><br><small style="color:var(--muted)">KNOWLEDGE.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing Cart Storage.</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td><code>Prices Always in USD Cents</code><br><small style="color:var(--muted)">KNOWLEDGE.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing Prices Always in USD Cents.</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td><code>`is_free` Guard</code><br><small style="color:var(--muted)">KNOWLEDGE.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing `is_free` Guard.</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td><code>Image URL Priority</code><br><small style="color:var(--muted)">KNOWLEDGE.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing Image URL Priority.</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td><code>Server vs Client Components</code><br><small style="color:var(--muted)">KNOWLEDGE.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing Server vs Client Components.</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td><code>Revalidation Strategy</code><br><small style="color:var(--muted)">KNOWLEDGE.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing Revalidation Strategy.</td>
+</tr>
+</table>
+
+<div class="grid">
+  <div class="card">
+    <h4>Key Files</h4>
+    <table style="width:100%;font-size:0.85rem;">
+      <tr><th>File</th><th>Coverage</th></tr>
+      <tr><td><code>KNOWLEDGE.md</code></td><td>7 nodes</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h4>Design Notes</h4>
+    <p>This section comes from graphify community clustering. Relationship summary: contains x6. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+  </div>
+</div>
+<hr>
+
+<!-- ====== 12. Community 32 ====== -->
+<h2 id="community-32">12. Community 32</h2>
+<p>Community 32 groups implementation around knowledgemd, table, codesql, uuid, mostly in KNOWLEDGE.md. This section covers 7 nodes and 6 internal edges; the diagram shows only representative relationships to stay readable.</p>
+
+<div class="mermaid">
+%%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
+flowchart LR
+    %% Section: Community 32 (7 nodes, 6 edges)
+    gaming_store_knowledge_database_schema_886135cc("Database Schema<br/><small>KNOWLEDGE.md</small>")
+    gaming_store_knowledge_orders_table_efe4b35c("orders table<br/><small>KNOWLEDGE.md</small>")
+    gaming_store_knowledge_products_table_f449aa0f("products table<br/><small>KNOWLEDGE.md</small>")
+    gaming_store_knowledge_profiles_table_daeb9fa6("profiles table<br/><small>KNOWLEDGE.md</small>")
+    gaming_store_knowledge_codeblock_11_071626af("code:sql (id INT PRIMARY KEY -- Steam A...<br/><small>KNOWLEDGE.md</small>")
+    gaming_store_knowledge_codeblock_12_b9a96797("code:sql (id UUID REFERENCES auth.users...<br/><small>KNOWLEDGE.md</small>")
+    gaming_store_knowledge_codeblock_13_11001104("code:sql (id UUID DEFAULT gen_random_uu...<br/><small>KNOWLEDGE.md</small>")
+    gaming_store_knowledge_database_schema_886135cc -->|contains| gaming_store_knowledge_products_table_f449aa0f
+    gaming_store_knowledge_database_schema_886135cc -->|contains| gaming_store_knowledge_profiles_table_daeb9fa6
+    gaming_store_knowledge_database_schema_886135cc -->|contains| gaming_store_knowledge_orders_table_efe4b35c
+    gaming_store_knowledge_products_table_f449aa0f -->|contains| gaming_store_knowledge_codeblock_11_071626af
+    gaming_store_knowledge_profiles_table_daeb9fa6 -->|contains| gaming_store_knowledge_codeblock_12_b9a96797
+    gaming_store_knowledge_orders_table_efe4b35c -->|contains| gaming_store_knowledge_codeblock_13_11001104
+    class gaming_store_knowledge_database_schema_886135cc concept;
+    class gaming_store_knowledge_orders_table_efe4b35c concept;
+    class gaming_store_knowledge_products_table_f449aa0f concept;
+    class gaming_store_knowledge_profiles_table_daeb9fa6 concept;
+    class gaming_store_knowledge_codeblock_11_071626af concept;
+    class gaming_store_knowledge_codeblock_12_b9a96797 concept;
+    class gaming_store_knowledge_codeblock_13_11001104 concept;
+    classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
+    classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
+    classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
+    classDef klass fill:#064e3b,stroke:#34d399,color:#d1fae5,stroke-width:1px;
+    classDef ui fill:#831843,stroke:#f472b6,color:#fce7f3,stroke-width:1px;
+    classDef module fill:#172554,stroke:#60a5fa,color:#dbeafe,stroke-width:1px;
+    classDef test fill:#3f3f46,stroke:#a1a1aa,color:#f4f4f5,stroke-width:1px;
+    classDef concept fill:#292524,stroke:#a8a29e,color:#fafaf9,stroke-dasharray:4 3;
+    classDef function fill:#0f172a,stroke:#38bdf8,color:#e0f2fe,stroke-width:1px;
+</div>
+
+<h3>Call Details</h3>
+<table class="call-table">
+<tr>
+  <th style="width:5%">#</th>
+  <th style="width:28%">Node</th>
+  <th style="width:10%">Type</th>
+  <th style="width:17%">Caller</th>
+  <th style="width:20%">Callees</th>
+  <th style="width:20%">Description</th>
+</tr>
+<tr>
+  <td>1</td>
+  <td><code>Database Schema</code><br><small style="color:var(--muted)">KNOWLEDGE.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing Database Schema.</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td><code>`products` table</code><br><small style="color:var(--muted)">KNOWLEDGE.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing `products` table.</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td><code>code:sql (id                  INT PRIMARY KEY         -- Steam App ID)</code><br><small style="color:var(--muted)">KNOWLEDGE.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing code:sql (id                  INT PRIMARY KEY         -- Steam App ID).</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td><code>`profiles` table</code><br><small style="color:var(--muted)">KNOWLEDGE.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing `profiles` table.</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td><code>code:sql (id              UUID REFERENCES auth.users(id))</code><br><small style="color:var(--muted)">KNOWLEDGE.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing code:sql (id              UUID REFERENCES auth.users(id)).</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td><code>`orders` table</code><br><small style="color:var(--muted)">KNOWLEDGE.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing `orders` table.</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td><code>code:sql (id              UUID DEFAULT gen_random_uuid())</code><br><small style="color:var(--muted)">KNOWLEDGE.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing code:sql (id              UUID DEFAULT gen_random_uuid()).</td>
+</tr>
+</table>
+
+<div class="grid">
+  <div class="card">
+    <h4>Key Files</h4>
+    <table style="width:100%;font-size:0.85rem;">
+      <tr><th>File</th><th>Coverage</th></tr>
+      <tr><td><code>KNOWLEDGE.md</code></td><td>7 nodes</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h4>Design Notes</h4>
+    <p>This section comes from graphify community clustering. Relationship summary: contains x6. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+  </div>
+</div>
+<hr>
+
+<!-- ====== 13. Community 17 ====== -->
+<h2 id="community-17">13. Community 17</h2>
 <p>Community 17 groups implementation around readmemd, getting, started, codebash, mostly in README.md. This section covers 5 nodes and 4 internal edges; the diagram shows only representative relationships to stay readable.</p>
 
 <div class="mermaid">
@@ -2199,8 +2910,108 @@ flowchart LR
 </div>
 <hr>
 
-<!-- ====== 9. Community 20 ====== -->
-<h2 id="community-20">9. Community 20</h2>
+<!-- ====== 14. Community 33 ====== -->
+<h2 id="community-33">14. Community 33</h2>
+<p>Community 33 groups implementation around knowledgemd, concepts, sri, lanka, mostly in KNOWLEDGE.md. This section covers 5 nodes and 4 internal edges; the diagram shows only representative relationships to stay readable.</p>
+
+<div class="mermaid">
+%%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
+flowchart LR
+    %% Section: Community 33 (5 nodes, 4 edges)
+    gaming_store_knowledge_core_concepts_5d3e3dfc("Core Concepts<br/><small>KNOWLEDGE.md</small>")
+    gaming_store_knowledge_sri_lanka_pricing_164e09f6("Sri Lanka Pricing<br/><small>KNOWLEDGE.md</small>")
+    gaming_store_knowledge_koko_pay_integration_3bb86148("Koko Pay Integration<br/><small>KNOWLEDGE.md</small>")
+    gaming_store_knowledge_dual_caching_architecture_49d4c960("Dual Caching Architecture<br/><small>KNOWLEDGE.md</small>")
+    gaming_store_knowledge_image_resilience_a60d5b33("Image Resilience<br/><small>KNOWLEDGE.md</small>")
+    gaming_store_knowledge_core_concepts_5d3e3dfc -->|contains| gaming_store_knowledge_sri_lanka_pricing_164e09f6
+    gaming_store_knowledge_core_concepts_5d3e3dfc -->|contains| gaming_store_knowledge_koko_pay_integration_3bb86148
+    gaming_store_knowledge_core_concepts_5d3e3dfc -->|contains| gaming_store_knowledge_dual_caching_architecture_49d4c960
+    gaming_store_knowledge_core_concepts_5d3e3dfc -->|contains| gaming_store_knowledge_image_resilience_a60d5b33
+    class gaming_store_knowledge_core_concepts_5d3e3dfc concept;
+    class gaming_store_knowledge_sri_lanka_pricing_164e09f6 concept;
+    class gaming_store_knowledge_koko_pay_integration_3bb86148 concept;
+    class gaming_store_knowledge_dual_caching_architecture_49d4c960 concept;
+    class gaming_store_knowledge_image_resilience_a60d5b33 concept;
+    classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
+    classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
+    classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
+    classDef klass fill:#064e3b,stroke:#34d399,color:#d1fae5,stroke-width:1px;
+    classDef ui fill:#831843,stroke:#f472b6,color:#fce7f3,stroke-width:1px;
+    classDef module fill:#172554,stroke:#60a5fa,color:#dbeafe,stroke-width:1px;
+    classDef test fill:#3f3f46,stroke:#a1a1aa,color:#f4f4f5,stroke-width:1px;
+    classDef concept fill:#292524,stroke:#a8a29e,color:#fafaf9,stroke-dasharray:4 3;
+    classDef function fill:#0f172a,stroke:#38bdf8,color:#e0f2fe,stroke-width:1px;
+</div>
+
+<h3>Call Details</h3>
+<table class="call-table">
+<tr>
+  <th style="width:5%">#</th>
+  <th style="width:28%">Node</th>
+  <th style="width:10%">Type</th>
+  <th style="width:17%">Caller</th>
+  <th style="width:20%">Callees</th>
+  <th style="width:20%">Description</th>
+</tr>
+<tr>
+  <td>1</td>
+  <td><code>Core Concepts</code><br><small style="color:var(--muted)">KNOWLEDGE.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing Core Concepts.</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td><code>Sri Lanka Pricing</code><br><small style="color:var(--muted)">KNOWLEDGE.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing Sri Lanka Pricing.</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td><code>Koko Pay Integration</code><br><small style="color:var(--muted)">KNOWLEDGE.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing Koko Pay Integration.</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td><code>Dual Caching Architecture</code><br><small style="color:var(--muted)">KNOWLEDGE.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing Dual Caching Architecture.</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td><code>Image Resilience</code><br><small style="color:var(--muted)">KNOWLEDGE.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing Image Resilience.</td>
+</tr>
+</table>
+
+<div class="grid">
+  <div class="card">
+    <h4>Key Files</h4>
+    <table style="width:100%;font-size:0.85rem;">
+      <tr><th>File</th><th>Coverage</th></tr>
+      <tr><td><code>KNOWLEDGE.md</code></td><td>5 nodes</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h4>Design Notes</h4>
+    <p>This section comes from graphify community clustering. Relationship summary: contains x4. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+  </div>
+</div>
+<hr>
+
+<!-- ====== 15. Community 20 ====== -->
+<h2 id="community-20">15. Community 20</h2>
 <p>Community 20 groups implementation around agentsmd, not, nextjs, you, mostly in AGENTS.md. This section covers 2 nodes and 1 internal edges; the diagram shows only representative relationships to stay readable.</p>
 
 <div class="mermaid">
@@ -2266,19 +3077,46 @@ flowchart LR
 </div>
 <hr>
 
-<!-- ====== 10. Community 21 ====== -->
-<h2 id="community-21">10. Community 21</h2>
-<p>Community 21 groups implementation around eslintconfigmjs, eslintconfig, mostly in eslint.config.mjs. This section covers 2 nodes and 1 internal edges; the diagram shows only representative relationships to stay readable.</p>
+<!-- ====== 16. Other ====== -->
+<h2 id="other">16. Other</h2>
+<p>Other groups implementation around kokopay, eslintconfigmjs, postcssconfigmjs, phpqaphp, mostly in eslint.config.mjs, postcss.config.mjs, kokopay/phpqa.php. This section covers 10 nodes and 4 internal edges; the diagram shows only representative relationships to stay readable.</p>
 
 <div class="mermaid">
 %%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
 flowchart LR
-    %% Section: Community 21 (2 nodes, 1 edges)
-    eslint_config_mjs_5834d137("eslint.config.mjs")
-    gaming_store_eslint_config_eslintconfig_a1ccd579("eslintConfig<br/><small>eslint.config.mjs</small>")
+    %% Section: Other (10 nodes, 4 edges)
+    subgraph other_eslint_config_mjs_2d8a3a4c["eslint.config.mjs"]
+        eslint_config_mjs_5834d137("eslint.config.mjs")
+        gaming_store_eslint_config_eslintconfig_a1ccd579("eslintConfig<br/><small>eslint.config.mjs</small>")
+    end
+    subgraph other_kokopay_phpqa_php_4a91371f["kokopay/phpqa.php"]
+        kokopay_phpqa_php_c9694174("phpqa.php")
+        kokopay_phpqa_kokopay_736a5770("kokopay()<br/><small>kokopay/phpqa.php</small>")
+    end
+    subgraph other_next_config_ts_1b204a5f["next.config.ts"]
+        next_config_ts_b60869ca("next.config.ts")
+        gaming_store_next_config_nextconfig_83fd32f1("nextConfig<br/><small>next.config.ts</small>")
+    end
+    subgraph other_postcss_config_mjs_8a50bb24["postcss.config.mjs"]
+        postcss_config_mjs_e6e1d5ef("postcss.config.mjs")
+        gaming_store_postcss_config_config_6245716a("config<br/><small>postcss.config.mjs</small>")
+    end
+    kokopay_koko_php_8eecd5b3("koko.php")
+    next_env_d_ts_cd308084("next-env.d.ts")
+    postcss_config_mjs_e6e1d5ef -->|contains| gaming_store_postcss_config_config_6245716a
     eslint_config_mjs_5834d137 -->|contains| gaming_store_eslint_config_eslintconfig_a1ccd579
+    next_config_ts_b60869ca -->|contains| gaming_store_next_config_nextconfig_83fd32f1
+    kokopay_phpqa_php_c9694174 -->|contains| kokopay_phpqa_kokopay_736a5770
     class eslint_config_mjs_5834d137 function;
     class gaming_store_eslint_config_eslintconfig_a1ccd579 function;
+    class kokopay_phpqa_php_c9694174 module;
+    class kokopay_phpqa_kokopay_736a5770 function;
+    class next_config_ts_b60869ca module;
+    class gaming_store_next_config_nextconfig_83fd32f1 function;
+    class postcss_config_mjs_e6e1d5ef function;
+    class gaming_store_postcss_config_config_6245716a function;
+    class kokopay_koko_php_8eecd5b3 module;
+    class next_env_d_ts_cd308084 module;
     classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
     classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
     classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
@@ -2316,59 +3154,8 @@ flowchart LR
   <td>No direct outbound edge</td>
   <td>Reads, resolves, or persists project configuration.</td>
 </tr>
-</table>
-
-<div class="grid">
-  <div class="card">
-    <h4>Key Files</h4>
-    <table style="width:100%;font-size:0.85rem;">
-      <tr><th>File</th><th>Coverage</th></tr>
-      <tr><td><code>eslint.config.mjs</code></td><td>2 nodes</td></tr>
-    </table>
-  </div>
-  <div class="card">
-    <h4>Design Notes</h4>
-    <p>This section comes from graphify community clustering. Relationship summary: contains x1. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
-  </div>
-</div>
-<hr>
-
-<!-- ====== 11. Community 22 ====== -->
-<h2 id="community-22">11. Community 22</h2>
-<p>Community 22 groups implementation around postcssconfigmjs, config, mostly in postcss.config.mjs. This section covers 2 nodes and 1 internal edges; the diagram shows only representative relationships to stay readable.</p>
-
-<div class="mermaid">
-%%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
-flowchart LR
-    %% Section: Community 22 (2 nodes, 1 edges)
-    postcss_config_mjs_e6e1d5ef("postcss.config.mjs")
-    gaming_store_postcss_config_config_6245716a("config<br/><small>postcss.config.mjs</small>")
-    postcss_config_mjs_e6e1d5ef -->|contains| gaming_store_postcss_config_config_6245716a
-    class postcss_config_mjs_e6e1d5ef function;
-    class gaming_store_postcss_config_config_6245716a function;
-    classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
-    classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
-    classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
-    classDef klass fill:#064e3b,stroke:#34d399,color:#d1fae5,stroke-width:1px;
-    classDef ui fill:#831843,stroke:#f472b6,color:#fce7f3,stroke-width:1px;
-    classDef module fill:#172554,stroke:#60a5fa,color:#dbeafe,stroke-width:1px;
-    classDef test fill:#3f3f46,stroke:#a1a1aa,color:#f4f4f5,stroke-width:1px;
-    classDef concept fill:#292524,stroke:#a8a29e,color:#fafaf9,stroke-dasharray:4 3;
-    classDef function fill:#0f172a,stroke:#38bdf8,color:#e0f2fe,stroke-width:1px;
-</div>
-
-<h3>Call Details</h3>
-<table class="call-table">
 <tr>
-  <th style="width:5%">#</th>
-  <th style="width:28%">Node</th>
-  <th style="width:10%">Type</th>
-  <th style="width:17%">Caller</th>
-  <th style="width:20%">Callees</th>
-  <th style="width:20%">Description</th>
-</tr>
-<tr>
-  <td>1</td>
+  <td>3</td>
   <td><code>postcss.config.mjs</code><br><small style="color:var(--muted)">postcss.config.mjs</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
@@ -2376,66 +3163,15 @@ flowchart LR
   <td>Reads, resolves, or persists project configuration.</td>
 </tr>
 <tr>
-  <td>2</td>
+  <td>4</td>
   <td><code>config</code><br><small style="color:var(--muted)">postcss.config.mjs</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
   <td>Reads, resolves, or persists project configuration.</td>
 </tr>
-</table>
-
-<div class="grid">
-  <div class="card">
-    <h4>Key Files</h4>
-    <table style="width:100%;font-size:0.85rem;">
-      <tr><th>File</th><th>Coverage</th></tr>
-      <tr><td><code>postcss.config.mjs</code></td><td>2 nodes</td></tr>
-    </table>
-  </div>
-  <div class="card">
-    <h4>Design Notes</h4>
-    <p>This section comes from graphify community clustering. Relationship summary: contains x1. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
-  </div>
-</div>
-<hr>
-
-<!-- ====== 12. Community 23 ====== -->
-<h2 id="community-23">12. Community 23</h2>
-<p>Community 23 groups implementation around phpqaphp, kokopay, mostly in kokopay/phpqa.php. This section covers 2 nodes and 1 internal edges; the diagram shows only representative relationships to stay readable.</p>
-
-<div class="mermaid">
-%%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
-flowchart LR
-    %% Section: Community 23 (2 nodes, 1 edges)
-    kokopay_phpqa_php_c9694174("phpqa.php")
-    kokopay_phpqa_kokopay_736a5770("kokopay()<br/><small>kokopay/phpqa.php</small>")
-    kokopay_phpqa_php_c9694174 -->|contains| kokopay_phpqa_kokopay_736a5770
-    class kokopay_phpqa_php_c9694174 module;
-    class kokopay_phpqa_kokopay_736a5770 function;
-    classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
-    classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
-    classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
-    classDef klass fill:#064e3b,stroke:#34d399,color:#d1fae5,stroke-width:1px;
-    classDef ui fill:#831843,stroke:#f472b6,color:#fce7f3,stroke-width:1px;
-    classDef module fill:#172554,stroke:#60a5fa,color:#dbeafe,stroke-width:1px;
-    classDef test fill:#3f3f46,stroke:#a1a1aa,color:#f4f4f5,stroke-width:1px;
-    classDef concept fill:#292524,stroke:#a8a29e,color:#fafaf9,stroke-dasharray:4 3;
-    classDef function fill:#0f172a,stroke:#38bdf8,color:#e0f2fe,stroke-width:1px;
-</div>
-
-<h3>Call Details</h3>
-<table class="call-table">
 <tr>
-  <th style="width:5%">#</th>
-  <th style="width:28%">Node</th>
-  <th style="width:10%">Type</th>
-  <th style="width:17%">Caller</th>
-  <th style="width:20%">Callees</th>
-  <th style="width:20%">Description</th>
-</tr>
-<tr>
-  <td>1</td>
+  <td>5</td>
   <td><code>phpqa.php</code><br><small style="color:var(--muted)">kokopay/phpqa.php</small></td>
   <td><span class="tag tag-class">Module</span></td>
   <td>External entry / no inbound edge</td>
@@ -2443,66 +3179,15 @@ flowchart LR
   <td>phpqa.php node in kokopay/phpqa.php.</td>
 </tr>
 <tr>
-  <td>2</td>
+  <td>6</td>
   <td><code>kokopay()</code><br><small style="color:var(--muted)">kokopay/phpqa.php</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
   <td>kokopay() node in kokopay/phpqa.php.</td>
 </tr>
-</table>
-
-<div class="grid">
-  <div class="card">
-    <h4>Key Files</h4>
-    <table style="width:100%;font-size:0.85rem;">
-      <tr><th>File</th><th>Coverage</th></tr>
-      <tr><td><code>kokopay/phpqa.php</code></td><td>2 nodes</td></tr>
-    </table>
-  </div>
-  <div class="card">
-    <h4>Design Notes</h4>
-    <p>This section comes from graphify community clustering. Relationship summary: contains x1. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
-  </div>
-</div>
-<hr>
-
-<!-- ====== 13. Community 24 ====== -->
-<h2 id="community-24">13. Community 24</h2>
-<p>Community 24 groups implementation around nextconfigts, nextconfig, mostly in next.config.ts. This section covers 2 nodes and 1 internal edges; the diagram shows only representative relationships to stay readable.</p>
-
-<div class="mermaid">
-%%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
-flowchart LR
-    %% Section: Community 24 (2 nodes, 1 edges)
-    next_config_ts_b60869ca("next.config.ts")
-    gaming_store_next_config_nextconfig_83fd32f1("nextConfig<br/><small>next.config.ts</small>")
-    next_config_ts_b60869ca -->|contains| gaming_store_next_config_nextconfig_83fd32f1
-    class next_config_ts_b60869ca module;
-    class gaming_store_next_config_nextconfig_83fd32f1 function;
-    classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
-    classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
-    classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
-    classDef klass fill:#064e3b,stroke:#34d399,color:#d1fae5,stroke-width:1px;
-    classDef ui fill:#831843,stroke:#f472b6,color:#fce7f3,stroke-width:1px;
-    classDef module fill:#172554,stroke:#60a5fa,color:#dbeafe,stroke-width:1px;
-    classDef test fill:#3f3f46,stroke:#a1a1aa,color:#f4f4f5,stroke-width:1px;
-    classDef concept fill:#292524,stroke:#a8a29e,color:#fafaf9,stroke-dasharray:4 3;
-    classDef function fill:#0f172a,stroke:#38bdf8,color:#e0f2fe,stroke-width:1px;
-</div>
-
-<h3>Call Details</h3>
-<table class="call-table">
 <tr>
-  <th style="width:5%">#</th>
-  <th style="width:28%">Node</th>
-  <th style="width:10%">Type</th>
-  <th style="width:17%">Caller</th>
-  <th style="width:20%">Callees</th>
-  <th style="width:20%">Description</th>
-</tr>
-<tr>
-  <td>1</td>
+  <td>7</td>
   <td><code>next.config.ts</code><br><small style="color:var(--muted)">next.config.ts</small></td>
   <td><span class="tag tag-class">Module</span></td>
   <td>External entry / no inbound edge</td>
@@ -2510,119 +3195,23 @@ flowchart LR
   <td>Module file in next.config.ts.</td>
 </tr>
 <tr>
-  <td>2</td>
+  <td>8</td>
   <td><code>nextConfig</code><br><small style="color:var(--muted)">next.config.ts</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
   <td>Reads, resolves, or persists project configuration.</td>
 </tr>
-</table>
-
-<div class="grid">
-  <div class="card">
-    <h4>Key Files</h4>
-    <table style="width:100%;font-size:0.85rem;">
-      <tr><th>File</th><th>Coverage</th></tr>
-      <tr><td><code>next.config.ts</code></td><td>2 nodes</td></tr>
-    </table>
-  </div>
-  <div class="card">
-    <h4>Design Notes</h4>
-    <p>This section comes from graphify community clustering. Relationship summary: contains x1. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
-  </div>
-</div>
-<hr>
-
-<!-- ====== 14. Community 25 ====== -->
-<h2 id="community-25">14. Community 25</h2>
-<p>Community 25 groups implementation around next, envdts, mostly in next-env.d.ts. This section covers 1 nodes and 0 internal edges; the diagram shows only representative relationships to stay readable.</p>
-
-<div class="mermaid">
-%%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
-flowchart LR
-    %% Section: Community 25 (1 nodes, 0 edges)
-    next_env_d_ts_cd308084("next-env.d.ts")
-    class next_env_d_ts_cd308084 module;
-    classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
-    classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
-    classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
-    classDef klass fill:#064e3b,stroke:#34d399,color:#d1fae5,stroke-width:1px;
-    classDef ui fill:#831843,stroke:#f472b6,color:#fce7f3,stroke-width:1px;
-    classDef module fill:#172554,stroke:#60a5fa,color:#dbeafe,stroke-width:1px;
-    classDef test fill:#3f3f46,stroke:#a1a1aa,color:#f4f4f5,stroke-width:1px;
-    classDef concept fill:#292524,stroke:#a8a29e,color:#fafaf9,stroke-dasharray:4 3;
-    classDef function fill:#0f172a,stroke:#38bdf8,color:#e0f2fe,stroke-width:1px;
-</div>
-
-<h3>Call Details</h3>
-<table class="call-table">
 <tr>
-  <th style="width:5%">#</th>
-  <th style="width:28%">Node</th>
-  <th style="width:10%">Type</th>
-  <th style="width:17%">Caller</th>
-  <th style="width:20%">Callees</th>
-  <th style="width:20%">Description</th>
-</tr>
-<tr>
-  <td>1</td>
+  <td>9</td>
   <td><code>next-env.d.ts</code><br><small style="color:var(--muted)">next-env.d.ts</small></td>
   <td><span class="tag tag-class">Module</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
   <td>Module file in next-env.d.ts.</td>
 </tr>
-</table>
-
-<div class="grid">
-  <div class="card">
-    <h4>Key Files</h4>
-    <table style="width:100%;font-size:0.85rem;">
-      <tr><th>File</th><th>Coverage</th></tr>
-      <tr><td><code>next-env.d.ts</code></td><td>1 nodes</td></tr>
-    </table>
-  </div>
-  <div class="card">
-    <h4>Design Notes</h4>
-    <p>This section comes from graphify community clustering. Relationship summary: No high-confidence call edges detected. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
-  </div>
-</div>
-<hr>
-
-<!-- ====== 15. Community 26 ====== -->
-<h2 id="community-26">15. Community 26</h2>
-<p>Community 26 groups implementation around kokophp, kokopay, mostly in kokopay/koko.php. This section covers 1 nodes and 0 internal edges; the diagram shows only representative relationships to stay readable.</p>
-
-<div class="mermaid">
-%%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
-flowchart LR
-    %% Section: Community 26 (1 nodes, 0 edges)
-    kokopay_koko_php_8eecd5b3("koko.php")
-    class kokopay_koko_php_8eecd5b3 module;
-    classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
-    classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
-    classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
-    classDef klass fill:#064e3b,stroke:#34d399,color:#d1fae5,stroke-width:1px;
-    classDef ui fill:#831843,stroke:#f472b6,color:#fce7f3,stroke-width:1px;
-    classDef module fill:#172554,stroke:#60a5fa,color:#dbeafe,stroke-width:1px;
-    classDef test fill:#3f3f46,stroke:#a1a1aa,color:#f4f4f5,stroke-width:1px;
-    classDef concept fill:#292524,stroke:#a8a29e,color:#fafaf9,stroke-dasharray:4 3;
-    classDef function fill:#0f172a,stroke:#38bdf8,color:#e0f2fe,stroke-width:1px;
-</div>
-
-<h3>Call Details</h3>
-<table class="call-table">
 <tr>
-  <th style="width:5%">#</th>
-  <th style="width:28%">Node</th>
-  <th style="width:10%">Type</th>
-  <th style="width:17%">Caller</th>
-  <th style="width:20%">Callees</th>
-  <th style="width:20%">Description</th>
-</tr>
-<tr>
-  <td>1</td>
+  <td>10</td>
   <td><code>koko.php</code><br><small style="color:var(--muted)">kokopay/koko.php</small></td>
   <td><span class="tag tag-class">Module</span></td>
   <td>External entry / no inbound edge</td>
@@ -2636,12 +3225,17 @@ flowchart LR
     <h4>Key Files</h4>
     <table style="width:100%;font-size:0.85rem;">
       <tr><th>File</th><th>Coverage</th></tr>
-      <tr><td><code>kokopay/koko.php</code></td><td>1 nodes</td></tr>
+      <tr><td><code>eslint.config.mjs</code></td><td>2 nodes</td></tr>
+<tr><td><code>kokopay/phpqa.php</code></td><td>2 nodes</td></tr>
+<tr><td><code>next.config.ts</code></td><td>2 nodes</td></tr>
+<tr><td><code>postcss.config.mjs</code></td><td>2 nodes</td></tr>
+<tr><td><code>kokopay/koko.php</code></td><td>1 nodes</td></tr>
+<tr><td><code>next-env.d.ts</code></td><td>1 nodes</td></tr>
     </table>
   </div>
   <div class="card">
     <h4>Design Notes</h4>
-    <p>This section comes from graphify community clustering. Relationship summary: No high-confidence call edges detected. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+    <p>This section comes from graphify community clustering. Relationship summary: contains x4. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
   </div>
 </div>
 <hr>
@@ -2652,17 +3246,17 @@ flowchart LR
   <div class="card">
     <h4>Graph</h4>
     <table style="width:100%;font-size:0.85rem;">
-      <tr><td>Nodes</td><td>559</td></tr>
-      <tr><td>Edges</td><td>805</td></tr>
+      <tr><td>Nodes</td><td>567</td></tr>
+      <tr><td>Edges</td><td>813</td></tr>
       <tr><td>Hyperedges</td><td>0</td></tr>
-      <tr><td>Communities</td><td>28</td></tr>
-      <tr><td>Documented Sections</td><td>14</td></tr>
+      <tr><td>Communities</td><td>34</td></tr>
+      <tr><td>Documented Sections</td><td>15</td></tr>
     </table>
   </div>
   <div class="card">
     <h4>Edge Confidence</h4>
     <table style="width:100%;font-size:0.85rem;">
-      <tr><td>EXTRACTED</td><td>790</td></tr>
+      <tr><td>EXTRACTED</td><td>798</td></tr>
       <tr><td>INFERRED</td><td>15</td></tr>
       <tr><td>AMBIGUOUS</td><td>0</td></tr>
     </table>
@@ -2671,7 +3265,7 @@ flowchart LR
 
 <div style="text-align:center; padding:40px 0; color: var(--muted); font-size:0.9rem;">
   <p>gaming_store — Architecture Documentation</p>
-  <p>Generated: 2026-05-22 16:03 UTC · graphify callflow-html</p>
+  <p>Generated: 2026-05-22 16:09 UTC · graphify callflow-html</p>
 </div>
 
 </div><!-- .container -->

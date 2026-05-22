@@ -1,16 +1,16 @@
 # Graph Report - gaming_store  (2026-05-22)
 
 ## Corpus Check
-- 82 files · ~50,494 words
+- 79 files · ~49,756 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 559 nodes · 805 edges · 28 communities (22 shown, 6 thin omitted)
+- 567 nodes · 813 edges · 34 communities (28 shown, 6 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 15 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `8e6fbf81`
+- Built from commit: `7f8a87a6`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -39,6 +39,12 @@
 - [[_COMMUNITY_Community 21|Community 21]]
 - [[_COMMUNITY_Community 22|Community 22]]
 - [[_COMMUNITY_Community 24|Community 24]]
+- [[_COMMUNITY_Community 28|Community 28]]
+- [[_COMMUNITY_Community 29|Community 29]]
+- [[_COMMUNITY_Community 30|Community 30]]
+- [[_COMMUNITY_Community 31|Community 31]]
+- [[_COMMUNITY_Community 32|Community 32]]
+- [[_COMMUNITY_Community 33|Community 33]]
 
 ## God Nodes (most connected - your core abstractions)
 1. `getSteamHeaderUrl()` - 20 edges
@@ -64,7 +70,7 @@
 - `GET()` --calls--> `fetch()`  [INFERRED]
   src/app/api/search/route.ts → cloudflare/email-worker/src/index.ts
 
-## Communities (28 total, 6 thin omitted)
+## Communities (34 total, 6 thin omitted)
 
 ### Community 0 - "Community 0"
 Cohesion: 0.07
@@ -72,11 +78,11 @@ Nodes (42): getData(), HomePage(), normSearch(), SearchItem, GameCard(), Props, 
 
 ### Community 1 - "Community 1"
 Cohesion: 0.06
-Nodes (28): AccountPage(), CARD, inputStyle, AdminLayout(), NAV, barlow, bc, metadata (+20 more)
+Nodes (27): AccountPage(), CARD, inputStyle, AdminLayout(), NAV, barlow, bc, metadata (+19 more)
 
 ### Community 2 - "Community 2"
-Cohesion: 0.04
-Nodes (44): `AddToCartButton.tsx`, API Routes, `AuthContext.tsx` + `AuthModal.tsx`, Cart Storage, Cloudflare Email Worker, code:block1 (gaming_store/), code:tsx (<GamingImage), code:sql (id                  INT PRIMARY KEY         -- Steam App ID) (+36 more)
+Cohesion: 0.22
+Nodes (9): API Routes, code:sql (SELECT * FROM products), code:json ({), `GET /api/exchange-rate`, `GET /api/featured`, `GET /api/game/[id]`, `GET /api/genre/[genre]`, `GET /api/search` (+1 more)
 
 ### Community 3 - "Community 3"
 Cohesion: 0.05
@@ -115,8 +121,8 @@ Cohesion: 0.15
 Nodes (15): BM25, detect_domain(), _load_csv(), Lowercase, split, remove punctuation, filter short words, Build BM25 index from documents, Score all documents against query, Load CSV and return list of dicts, Core search function using BM25 (+7 more)
 
 ### Community 12 - "Community 12"
-Cohesion: 0.05
-Nodes (20): CARD, Stats, STATUS_COLORS, AuthModalProps, LOGS_LOGIN, LOGS_REGISTER, STATUS_COLORS, STATUSES (+12 more)
+Cohesion: 0.06
+Nodes (18): CARD, Stats, STATUS_COLORS, AuthModalProps, LOGS_LOGIN, LOGS_REGISTER, LOGS_SEQUENCE, CARD (+10 more)
 
 ### Community 13 - "Community 13"
 Cohesion: 0.15
@@ -138,6 +144,30 @@ Nodes (9): compilerOptions, lib, module, moduleResolution, noEmit, strict, targe
 Cohesion: 0.40
 Nodes (4): code:bash (npm run dev), Deploy on Vercel, Getting Started, Learn More
 
+### Community 28 - "Community 28"
+Cohesion: 0.17
+Nodes (3): STATUS_COLORS, STATUSES, CARD
+
+### Community 29 - "Community 29"
+Cohesion: 0.22
+Nodes (8): Cloudflare Email Worker, code:block1 (gaming_store/), code:bash (# Required — Supabase), Environment Variables, File Structure, GameVault LK — Project Knowledge Base, Known Quirks, Project Identity
+
+### Community 30 - "Community 30"
+Cohesion: 0.25
+Nodes (8): `AddToCartButton.tsx`, `AuthContext.tsx` + `AuthModal.tsx`, code:tsx (<GamingImage), Components, `GamingImage.tsx`, `LazyGenreSection.tsx`, `Navbar.tsx`, `SpecialOffersHero.tsx`
+
+### Community 31 - "Community 31"
+Cohesion: 0.29
+Nodes (7): Cart Storage, Image URL Priority, `is_free` Guard, Key Patterns & Conventions, Prices Always in USD Cents, Revalidation Strategy, Server vs Client Components
+
+### Community 32 - "Community 32"
+Cohesion: 0.29
+Nodes (7): code:sql (id                  INT PRIMARY KEY         -- Steam App ID), code:sql (id              UUID REFERENCES auth.users(id)), code:sql (id              UUID DEFAULT gen_random_uuid()), Database Schema, `orders` table, `products` table, `profiles` table
+
+### Community 33 - "Community 33"
+Cohesion: 0.40
+Nodes (5): Core Concepts, Dual Caching Architecture, Image Resilience, Koko Pay Integration, Sri Lanka Pricing
+
 ## Knowledge Gaps
 - **235 isolated node(s):** `config`, `name`, `version`, `private`, `dev` (+230 more)
   These have ≤1 connection - possible missing edges or undocumented components.
@@ -146,8 +176,8 @@ Nodes (4): code:bash (npm run dev), Deploy on Vercel, Getting Started, Learn Mor
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `supabase` connect `Community 12` to `Community 0`, `Community 1`, `Community 4`?**
-  _High betweenness centrality (0.030) - this node is a cross-community bridge._
+- **Why does `supabase` connect `Community 12` to `Community 0`, `Community 1`, `Community 28`, `Community 4`?**
+  _High betweenness centrality (0.034) - this node is a cross-community bridge._
 - **Why does `fetch()` connect `Community 8` to `Community 0`, `Community 4`, `Community 7`?**
   _High betweenness centrality (0.027) - this node is a cross-community bridge._
 - **Why does `getExchangeRate()` connect `Community 7` to `Community 0`, `Community 8`, `Community 4`?**
@@ -159,4 +189,4 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `Community 0` be split into smaller, more focused modules?**
   _Cohesion score 0.07111501316944688 - nodes in this community are weakly interconnected._
 - **Should `Community 1` be split into smaller, more focused modules?**
-  _Cohesion score 0.05656108597285068 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06037414965986394 - nodes in this community are weakly interconnected._

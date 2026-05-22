@@ -1503,7 +1503,7 @@
       "source_file": "src/app/auth/forgot-password/page.tsx",
       "source_location": "L1",
       "id": "src_app_auth_forgot_password_page_tsx",
-      "community": 1,
+      "community": 12,
       "norm_label": "page.tsx"
     },
     {
@@ -1512,7 +1512,7 @@
       "source_file": "src/app/auth/forgot-password/page.tsx",
       "source_location": "L9",
       "id": "forgot_password_page_logs_sequence",
-      "community": 1,
+      "community": 12,
       "norm_label": "logs_sequence"
     },
     {
@@ -1521,7 +1521,7 @@
       "source_file": "src/app/auth/forgot-password/page.tsx",
       "source_location": "L17",
       "id": "forgot_password_page_forgotpasswordpage",
-      "community": 1,
+      "community": 12,
       "norm_label": "forgotpasswordpage()"
     },
     {
@@ -1615,19 +1615,10 @@
       "norm_label": "page.tsx"
     },
     {
-      "label": "Stats",
-      "file_type": "code",
-      "source_file": "src/app/admin/page.tsx",
-      "source_location": "L7",
-      "id": "admin_page_stats",
-      "community": 12,
-      "norm_label": "stats"
-    },
-    {
       "label": "CARD",
       "file_type": "code",
       "source_file": "src/app/admin/page.tsx",
-      "source_location": "L17",
+      "source_location": "L7",
       "id": "admin_page_card",
       "community": 12,
       "norm_label": "card"
@@ -1636,7 +1627,7 @@
       "label": "STATUS_COLORS",
       "file_type": "code",
       "source_file": "src/app/admin/page.tsx",
-      "source_location": "L24",
+      "source_location": "L14",
       "id": "admin_page_status_colors",
       "community": 12,
       "norm_label": "status_colors"
@@ -1645,37 +1636,28 @@
       "label": "AdminDashboard()",
       "file_type": "code",
       "source_file": "src/app/admin/page.tsx",
-      "source_location": "L31",
+      "source_location": "L18",
       "id": "admin_page_admindashboard",
       "community": 12,
       "norm_label": "admindashboard()"
     },
     {
+      "label": "Shell()",
+      "file_type": "code",
+      "source_file": "src/app/admin/page.tsx",
+      "source_location": "L114",
+      "id": "admin_page_shell",
+      "community": 12,
+      "norm_label": "shell()"
+    },
+    {
       "label": "StatusBadge()",
       "file_type": "code",
       "source_file": "src/app/admin/page.tsx",
-      "source_location": "L130",
+      "source_location": "L123",
       "id": "admin_page_statusbadge",
       "community": 12,
       "norm_label": "statusbadge()"
-    },
-    {
-      "label": "PageShell()",
-      "file_type": "code",
-      "source_file": "src/app/admin/page.tsx",
-      "source_location": "L141",
-      "id": "admin_page_pageshell",
-      "community": 12,
-      "norm_label": "pageshell()"
-    },
-    {
-      "label": "Skeleton()",
-      "file_type": "code",
-      "source_file": "src/app/admin/page.tsx",
-      "source_location": "L150",
-      "id": "admin_page_skeleton",
-      "community": 12,
-      "norm_label": "skeleton()"
     },
     {
       "label": "page.tsx",
@@ -1699,7 +1681,7 @@
       "label": "CARD",
       "file_type": "code",
       "source_file": "src/app/admin/products/page.tsx",
-      "source_location": "L19",
+      "source_location": "L13",
       "id": "products_page_card",
       "community": 12,
       "norm_label": "card"
@@ -1708,10 +1690,28 @@
       "label": "ProductsPage()",
       "file_type": "code",
       "source_file": "src/app/admin/products/page.tsx",
-      "source_location": "L25",
+      "source_location": "L21",
       "id": "products_page_productspage",
       "community": 12,
       "norm_label": "productspage()"
+    },
+    {
+      "label": "Spinner()",
+      "file_type": "code",
+      "source_file": "src/app/admin/products/page.tsx",
+      "source_location": "L191",
+      "id": "products_page_spinner",
+      "community": 12,
+      "norm_label": "spinner()"
+    },
+    {
+      "label": "PageBtn()",
+      "file_type": "code",
+      "source_file": "src/app/admin/products/page.tsx",
+      "source_location": "L195",
+      "id": "products_page_pagebtn",
+      "community": 12,
+      "norm_label": "pagebtn()"
     },
     {
       "label": "page.tsx",
@@ -1735,7 +1735,7 @@
       "label": "CARD",
       "file_type": "code",
       "source_file": "src/app/admin/orders/page.tsx",
-      "source_location": "L14",
+      "source_location": "L11",
       "id": "orders_page_card",
       "community": 12,
       "norm_label": "card"
@@ -1744,19 +1744,28 @@
       "label": "OrdersPage()",
       "file_type": "code",
       "source_file": "src/app/admin/orders/page.tsx",
-      "source_location": "L20",
+      "source_location": "L19",
       "id": "src_app_admin_orders_page_tsx_orders_page_orderspage",
       "community": 12,
       "norm_label": "orderspage()"
     },
     {
-      "label": "StatusBadge()",
+      "label": "Badge()",
       "file_type": "code",
       "source_file": "src/app/admin/orders/page.tsx",
-      "source_location": "L141",
-      "id": "src_app_admin_orders_page_tsx_orders_page_statusbadge",
+      "source_location": "L118",
+      "id": "orders_page_badge",
       "community": 12,
-      "norm_label": "statusbadge()"
+      "norm_label": "badge()"
+    },
+    {
+      "label": "Btn()",
+      "file_type": "code",
+      "source_file": "src/app/admin/orders/page.tsx",
+      "source_location": "L123",
+      "id": "orders_page_btn",
+      "community": 12,
+      "norm_label": "btn()"
     },
     {
       "label": "page.tsx",
@@ -1764,7 +1773,7 @@
       "source_file": "src/app/admin/orders/[id]/page.tsx",
       "source_location": "L1",
       "id": "src_app_admin_orders_id_page_tsx",
-      "community": 12,
+      "community": 28,
       "norm_label": "page.tsx"
     },
     {
@@ -1773,70 +1782,79 @@
       "source_file": "src/app/admin/orders/[id]/page.tsx",
       "source_location": "L8",
       "id": "id_page_statuses",
-      "community": 12,
+      "community": 28,
       "norm_label": "statuses"
     },
     {
       "label": "STATUS_COLORS",
       "file_type": "code",
       "source_file": "src/app/admin/orders/[id]/page.tsx",
-      "source_location": "L10",
+      "source_location": "L9",
       "id": "id_page_status_colors",
-      "community": 12,
+      "community": 28,
       "norm_label": "status_colors"
     },
     {
       "label": "CARD",
       "file_type": "code",
       "source_file": "src/app/admin/orders/[id]/page.tsx",
-      "source_location": "L17",
+      "source_location": "L12",
       "id": "src_app_admin_orders_id_page_tsx_id_page_card",
-      "community": 12,
+      "community": 28,
       "norm_label": "card"
     },
     {
       "label": "OrderDetailPage()",
       "file_type": "code",
       "source_file": "src/app/admin/orders/[id]/page.tsx",
-      "source_location": "L24",
+      "source_location": "L18",
       "id": "id_page_orderdetailpage",
-      "community": 12,
+      "community": 28,
       "norm_label": "orderdetailpage()"
     },
     {
-      "label": "SectionTitle()",
+      "label": "Label()",
       "file_type": "code",
       "source_file": "src/app/admin/orders/[id]/page.tsx",
-      "source_location": "L263",
-      "id": "id_page_sectiontitle",
-      "community": 12,
-      "norm_label": "sectiontitle()"
+      "source_location": "L188",
+      "id": "id_page_label",
+      "community": 28,
+      "norm_label": "label()"
     },
     {
       "label": "Row()",
       "file_type": "code",
       "source_file": "src/app/admin/orders/[id]/page.tsx",
-      "source_location": "L267",
+      "source_location": "L191",
       "id": "id_page_row",
-      "community": 12,
+      "community": 28,
       "norm_label": "row()"
     },
     {
-      "label": "StatusBadge()",
+      "label": "Badge()",
       "file_type": "code",
       "source_file": "src/app/admin/orders/[id]/page.tsx",
-      "source_location": "L276",
-      "id": "id_page_statusbadge",
-      "community": 12,
-      "norm_label": "statusbadge()"
+      "source_location": "L199",
+      "id": "id_page_badge",
+      "community": 28,
+      "norm_label": "badge()"
+    },
+    {
+      "label": "DeepLink()",
+      "file_type": "code",
+      "source_file": "src/app/admin/orders/[id]/page.tsx",
+      "source_location": "L203",
+      "id": "id_page_deeplink",
+      "community": 28,
+      "norm_label": "deeplink()"
     },
     {
       "label": "SteamIcon()",
       "file_type": "code",
       "source_file": "src/app/admin/orders/[id]/page.tsx",
-      "source_location": "L286",
+      "source_location": "L214",
       "id": "id_page_steamicon",
-      "community": 12,
+      "community": 28,
       "norm_label": "steamicon()"
     },
     {
@@ -2121,87 +2139,6 @@
     {
       "label": "route.ts",
       "file_type": "code",
-      "source_file": "src/app/api/admin/products/route.ts",
-      "source_location": "L1",
-      "id": "src_app_api_admin_products_route_ts",
-      "community": 12,
-      "norm_label": "route.ts"
-    },
-    {
-      "label": "GET()",
-      "file_type": "code",
-      "source_file": "src/app/api/admin/products/route.ts",
-      "source_location": "L5",
-      "id": "products_route_get",
-      "community": 12,
-      "norm_label": "get()"
-    },
-    {
-      "label": "route.ts",
-      "file_type": "code",
-      "source_file": "src/app/api/admin/products/[id]/route.ts",
-      "source_location": "L1",
-      "id": "src_app_api_admin_products_id_route_ts",
-      "community": 12,
-      "norm_label": "route.ts"
-    },
-    {
-      "label": "PATCH()",
-      "file_type": "code",
-      "source_file": "src/app/api/admin/products/[id]/route.ts",
-      "source_location": "L5",
-      "id": "src_app_api_admin_products_id_route_ts_id_route_patch",
-      "community": 12,
-      "norm_label": "patch()"
-    },
-    {
-      "label": "route.ts",
-      "file_type": "code",
-      "source_file": "src/app/api/admin/orders/route.ts",
-      "source_location": "L1",
-      "id": "src_app_api_admin_orders_route_ts",
-      "community": 12,
-      "norm_label": "route.ts"
-    },
-    {
-      "label": "GET()",
-      "file_type": "code",
-      "source_file": "src/app/api/admin/orders/route.ts",
-      "source_location": "L5",
-      "id": "orders_route_get",
-      "community": 12,
-      "norm_label": "get()"
-    },
-    {
-      "label": "route.ts",
-      "file_type": "code",
-      "source_file": "src/app/api/admin/orders/[id]/route.ts",
-      "source_location": "L1",
-      "id": "src_app_api_admin_orders_id_route_ts",
-      "community": 12,
-      "norm_label": "route.ts"
-    },
-    {
-      "label": "GET()",
-      "file_type": "code",
-      "source_file": "src/app/api/admin/orders/[id]/route.ts",
-      "source_location": "L5",
-      "id": "src_app_api_admin_orders_id_route_ts_id_route_get",
-      "community": 12,
-      "norm_label": "get()"
-    },
-    {
-      "label": "PATCH()",
-      "file_type": "code",
-      "source_file": "src/app/api/admin/orders/[id]/route.ts",
-      "source_location": "L13",
-      "id": "src_app_api_admin_orders_id_route_ts_id_route_patch",
-      "community": 12,
-      "norm_label": "patch()"
-    },
-    {
-      "label": "route.ts",
-      "file_type": "code",
       "source_file": "src/app/api/admin/sync/route.ts",
       "source_location": "L1",
       "id": "src_app_api_admin_sync_route_ts",
@@ -2231,7 +2168,7 @@
       "file_type": "code",
       "source_file": "src/app/api/game/[id]/route.ts",
       "source_location": "L3",
-      "id": "src_app_api_game_id_route_ts_id_route_get",
+      "id": "id_route_get",
       "community": 8,
       "norm_label": "get()"
     },
@@ -2402,7 +2339,7 @@
       "file_type": "code",
       "source_file": "src/app/orders/page.tsx",
       "source_location": "L28",
-      "id": "src_app_orders_page_tsx_orders_page_statusbadge",
+      "id": "orders_page_statusbadge",
       "community": 1,
       "norm_label": "statusbadge()"
     },
@@ -3510,7 +3447,7 @@
       "source_file": "KNOWLEDGE.md",
       "source_location": "L1",
       "id": "knowledge_md",
-      "community": 2,
+      "community": 29,
       "norm_label": "knowledge.md"
     },
     {
@@ -3519,7 +3456,7 @@
       "source_file": "KNOWLEDGE.md",
       "source_location": "L1",
       "id": "gaming_store_knowledge_gamevault_lk_project_knowledge_base",
-      "community": 2,
+      "community": 29,
       "norm_label": "gamevault lk \u2014 project knowledge base"
     },
     {
@@ -3528,7 +3465,7 @@
       "source_file": "KNOWLEDGE.md",
       "source_location": "L8",
       "id": "gaming_store_knowledge_project_identity",
-      "community": 2,
+      "community": 29,
       "norm_label": "project identity"
     },
     {
@@ -3537,7 +3474,7 @@
       "source_file": "KNOWLEDGE.md",
       "source_location": "L20",
       "id": "gaming_store_knowledge_core_concepts",
-      "community": 2,
+      "community": 33,
       "norm_label": "core concepts"
     },
     {
@@ -3546,7 +3483,7 @@
       "source_file": "KNOWLEDGE.md",
       "source_location": "L22",
       "id": "gaming_store_knowledge_sri_lanka_pricing",
-      "community": 2,
+      "community": 33,
       "norm_label": "sri lanka pricing"
     },
     {
@@ -3555,7 +3492,7 @@
       "source_file": "KNOWLEDGE.md",
       "source_location": "L25",
       "id": "gaming_store_knowledge_koko_pay_integration",
-      "community": 2,
+      "community": 33,
       "norm_label": "koko pay integration"
     },
     {
@@ -3564,7 +3501,7 @@
       "source_file": "KNOWLEDGE.md",
       "source_location": "L30",
       "id": "gaming_store_knowledge_dual_caching_architecture",
-      "community": 2,
+      "community": 33,
       "norm_label": "dual caching architecture"
     },
     {
@@ -3573,7 +3510,7 @@
       "source_file": "KNOWLEDGE.md",
       "source_location": "L35",
       "id": "gaming_store_knowledge_image_resilience",
-      "community": 2,
+      "community": 33,
       "norm_label": "image resilience"
     },
     {
@@ -3582,7 +3519,7 @@
       "source_file": "KNOWLEDGE.md",
       "source_location": "L40",
       "id": "gaming_store_knowledge_file_structure",
-      "community": 2,
+      "community": 29,
       "norm_label": "file structure"
     },
     {
@@ -3591,7 +3528,7 @@
       "source_file": "KNOWLEDGE.md",
       "source_location": "L42",
       "id": "gaming_store_knowledge_codeblock_1",
-      "community": 2,
+      "community": 29,
       "norm_label": "code:block1 (gaming_store/)"
     },
     {
@@ -3798,7 +3735,7 @@
       "source_file": "KNOWLEDGE.md",
       "source_location": "L332",
       "id": "gaming_store_knowledge_components",
-      "community": 2,
+      "community": 30,
       "norm_label": "components"
     },
     {
@@ -3807,7 +3744,7 @@
       "source_file": "KNOWLEDGE.md",
       "source_location": "L334",
       "id": "gaming_store_knowledge_gamingimage_tsx",
-      "community": 2,
+      "community": 30,
       "norm_label": "`gamingimage.tsx`"
     },
     {
@@ -3816,7 +3753,7 @@
       "source_file": "KNOWLEDGE.md",
       "source_location": "L342",
       "id": "gaming_store_knowledge_codeblock_10",
-      "community": 2,
+      "community": 30,
       "norm_label": "code:tsx (<gamingimage)"
     },
     {
@@ -3825,7 +3762,7 @@
       "source_file": "KNOWLEDGE.md",
       "source_location": "L355",
       "id": "gaming_store_knowledge_specialoffershero_tsx",
-      "community": 2,
+      "community": 30,
       "norm_label": "`specialoffershero.tsx`"
     },
     {
@@ -3834,7 +3771,7 @@
       "source_file": "KNOWLEDGE.md",
       "source_location": "L366",
       "id": "gaming_store_knowledge_authcontext_tsx_authmodal_tsx",
-      "community": 2,
+      "community": 30,
       "norm_label": "`authcontext.tsx` + `authmodal.tsx`"
     },
     {
@@ -3843,7 +3780,7 @@
       "source_file": "KNOWLEDGE.md",
       "source_location": "L379",
       "id": "gaming_store_knowledge_navbar_tsx",
-      "community": 2,
+      "community": 30,
       "norm_label": "`navbar.tsx`"
     },
     {
@@ -3852,7 +3789,7 @@
       "source_file": "KNOWLEDGE.md",
       "source_location": "L388",
       "id": "gaming_store_knowledge_lazygenresection_tsx",
-      "community": 2,
+      "community": 30,
       "norm_label": "`lazygenresection.tsx`"
     },
     {
@@ -3861,7 +3798,7 @@
       "source_file": "KNOWLEDGE.md",
       "source_location": "L393",
       "id": "gaming_store_knowledge_addtocartbutton_tsx",
-      "community": 2,
+      "community": 30,
       "norm_label": "`addtocartbutton.tsx`"
     },
     {
@@ -3870,7 +3807,7 @@
       "source_file": "KNOWLEDGE.md",
       "source_location": "L398",
       "id": "gaming_store_knowledge_database_schema",
-      "community": 2,
+      "community": 32,
       "norm_label": "database schema"
     },
     {
@@ -3879,7 +3816,7 @@
       "source_file": "KNOWLEDGE.md",
       "source_location": "L400",
       "id": "gaming_store_knowledge_products_table",
-      "community": 2,
+      "community": 32,
       "norm_label": "`products` table"
     },
     {
@@ -3888,7 +3825,7 @@
       "source_file": "KNOWLEDGE.md",
       "source_location": "L401",
       "id": "gaming_store_knowledge_codeblock_11",
-      "community": 2,
+      "community": 32,
       "norm_label": "code:sql (id                  int primary key         -- steam app id)"
     },
     {
@@ -3897,7 +3834,7 @@
       "source_file": "KNOWLEDGE.md",
       "source_location": "L423",
       "id": "gaming_store_knowledge_profiles_table",
-      "community": 2,
+      "community": 32,
       "norm_label": "`profiles` table"
     },
     {
@@ -3906,7 +3843,7 @@
       "source_file": "KNOWLEDGE.md",
       "source_location": "L424",
       "id": "gaming_store_knowledge_codeblock_12",
-      "community": 2,
+      "community": 32,
       "norm_label": "code:sql (id              uuid references auth.users(id))"
     },
     {
@@ -3915,7 +3852,7 @@
       "source_file": "KNOWLEDGE.md",
       "source_location": "L431",
       "id": "gaming_store_knowledge_orders_table",
-      "community": 2,
+      "community": 32,
       "norm_label": "`orders` table"
     },
     {
@@ -3924,7 +3861,7 @@
       "source_file": "KNOWLEDGE.md",
       "source_location": "L432",
       "id": "gaming_store_knowledge_codeblock_13",
-      "community": 2,
+      "community": 32,
       "norm_label": "code:sql (id              uuid default gen_random_uuid())"
     },
     {
@@ -3933,7 +3870,7 @@
       "source_file": "KNOWLEDGE.md",
       "source_location": "L449",
       "id": "gaming_store_knowledge_cloudflare_email_worker",
-      "community": 2,
+      "community": 29,
       "norm_label": "cloudflare email worker"
     },
     {
@@ -3942,7 +3879,7 @@
       "source_file": "KNOWLEDGE.md",
       "source_location": "L468",
       "id": "gaming_store_knowledge_environment_variables",
-      "community": 2,
+      "community": 29,
       "norm_label": "environment variables"
     },
     {
@@ -3951,7 +3888,7 @@
       "source_file": "KNOWLEDGE.md",
       "source_location": "L470",
       "id": "gaming_store_knowledge_codeblock_14",
-      "community": 2,
+      "community": 29,
       "norm_label": "code:bash (# required \u2014 supabase)"
     },
     {
@@ -3960,7 +3897,7 @@
       "source_file": "KNOWLEDGE.md",
       "source_location": "L482",
       "id": "gaming_store_knowledge_key_patterns_conventions",
-      "community": 2,
+      "community": 31,
       "norm_label": "key patterns & conventions"
     },
     {
@@ -3969,7 +3906,7 @@
       "source_file": "KNOWLEDGE.md",
       "source_location": "L484",
       "id": "gaming_store_knowledge_cart_storage",
-      "community": 2,
+      "community": 31,
       "norm_label": "cart storage"
     },
     {
@@ -3978,7 +3915,7 @@
       "source_file": "KNOWLEDGE.md",
       "source_location": "L489",
       "id": "gaming_store_knowledge_prices_always_in_usd_cents",
-      "community": 2,
+      "community": 31,
       "norm_label": "prices always in usd cents"
     },
     {
@@ -3987,7 +3924,7 @@
       "source_file": "KNOWLEDGE.md",
       "source_location": "L492",
       "id": "gaming_store_knowledge_is_free_guard",
-      "community": 2,
+      "community": 31,
       "norm_label": "`is_free` guard"
     },
     {
@@ -3996,7 +3933,7 @@
       "source_file": "KNOWLEDGE.md",
       "source_location": "L495",
       "id": "gaming_store_knowledge_image_url_priority",
-      "community": 2,
+      "community": 31,
       "norm_label": "image url priority"
     },
     {
@@ -4005,7 +3942,7 @@
       "source_file": "KNOWLEDGE.md",
       "source_location": "L499",
       "id": "gaming_store_knowledge_server_vs_client_components",
-      "community": 2,
+      "community": 31,
       "norm_label": "server vs client components"
     },
     {
@@ -4014,7 +3951,7 @@
       "source_file": "KNOWLEDGE.md",
       "source_location": "L504",
       "id": "gaming_store_knowledge_revalidation_strategy",
-      "community": 2,
+      "community": 31,
       "norm_label": "revalidation strategy"
     },
     {
@@ -4023,7 +3960,7 @@
       "source_file": "KNOWLEDGE.md",
       "source_location": "L517",
       "id": "gaming_store_knowledge_known_quirks",
-      "community": 2,
+      "community": 29,
       "norm_label": "known quirks"
     },
     {
@@ -4999,13 +4936,139 @@
       "norm_label": "accessibility"
     },
     {
-      "label": "CARD",
+      "label": "Stats",
       "file_type": "code",
-      "source_file": "src/app/game/[id]/page.tsx",
-      "source_location": "L134",
-      "community": 4,
-      "norm_label": "card",
-      "id": "id_page_card"
+      "source_file": "src/app/admin/page.tsx",
+      "source_location": "L7",
+      "community": 12,
+      "norm_label": "stats",
+      "id": "admin_page_stats"
+    },
+    {
+      "label": "PageShell()",
+      "file_type": "code",
+      "source_file": "src/app/admin/page.tsx",
+      "source_location": "L141",
+      "community": 12,
+      "norm_label": "pageshell()",
+      "id": "admin_page_pageshell"
+    },
+    {
+      "label": "Skeleton()",
+      "file_type": "code",
+      "source_file": "src/app/admin/page.tsx",
+      "source_location": "L150",
+      "community": 12,
+      "norm_label": "skeleton()",
+      "id": "admin_page_skeleton"
+    },
+    {
+      "label": "StatusBadge()",
+      "file_type": "code",
+      "source_file": "src/app/admin/orders/page.tsx",
+      "source_location": "L141",
+      "community": 12,
+      "norm_label": "statusbadge()",
+      "id": "src_app_admin_orders_page_tsx_orders_page_statusbadge"
+    },
+    {
+      "label": "SectionTitle()",
+      "file_type": "code",
+      "source_file": "src/app/admin/orders/[id]/page.tsx",
+      "source_location": "L263",
+      "community": 28,
+      "norm_label": "sectiontitle()",
+      "id": "id_page_sectiontitle"
+    },
+    {
+      "label": "StatusBadge()",
+      "file_type": "code",
+      "source_file": "src/app/admin/orders/[id]/page.tsx",
+      "source_location": "L276",
+      "community": 28,
+      "norm_label": "statusbadge()",
+      "id": "id_page_statusbadge"
+    },
+    {
+      "label": "route.ts",
+      "file_type": "code",
+      "source_file": "src/app/api/admin/products/route.ts",
+      "source_location": "L1",
+      "community": 12,
+      "norm_label": "route.ts",
+      "id": "src_app_api_admin_products_route_ts"
+    },
+    {
+      "label": "GET()",
+      "file_type": "code",
+      "source_file": "src/app/api/admin/products/route.ts",
+      "source_location": "L5",
+      "community": 12,
+      "norm_label": "get()",
+      "id": "products_route_get"
+    },
+    {
+      "label": "route.ts",
+      "file_type": "code",
+      "source_file": "src/app/api/admin/products/[id]/route.ts",
+      "source_location": "L1",
+      "community": 12,
+      "norm_label": "route.ts",
+      "id": "src_app_api_admin_products_id_route_ts"
+    },
+    {
+      "label": "PATCH()",
+      "file_type": "code",
+      "source_file": "src/app/api/admin/products/[id]/route.ts",
+      "source_location": "L5",
+      "community": 12,
+      "norm_label": "patch()",
+      "id": "src_app_api_admin_products_id_route_ts_id_route_patch"
+    },
+    {
+      "label": "route.ts",
+      "file_type": "code",
+      "source_file": "src/app/api/admin/orders/route.ts",
+      "source_location": "L1",
+      "community": 12,
+      "norm_label": "route.ts",
+      "id": "src_app_api_admin_orders_route_ts"
+    },
+    {
+      "label": "GET()",
+      "file_type": "code",
+      "source_file": "src/app/api/admin/orders/route.ts",
+      "source_location": "L5",
+      "community": 12,
+      "norm_label": "get()",
+      "id": "orders_route_get"
+    },
+    {
+      "label": "route.ts",
+      "file_type": "code",
+      "source_file": "src/app/api/admin/orders/[id]/route.ts",
+      "source_location": "L1",
+      "community": 12,
+      "norm_label": "route.ts",
+      "id": "src_app_api_admin_orders_id_route_ts"
+    },
+    {
+      "label": "GET()",
+      "file_type": "code",
+      "source_file": "src/app/api/admin/orders/[id]/route.ts",
+      "source_location": "L5",
+      "community": 12,
+      "norm_label": "get()",
+      "id": "src_app_api_admin_orders_id_route_ts_id_route_get"
+    },
+    {
+      "label": "PATCH()",
+      "file_type": "code",
+      "source_file": "src/app/api/admin/orders/[id]/route.ts",
+      "source_location": "L13",
+      "community": 12,
+      "norm_label": "patch()",
+      "id": "src_app_api_admin_orders_id_route_ts_id_route_patch"
     },
     {
       "label": "GET()",
@@ -5014,7 +5077,7 @@
       "source_location": "L3",
       "community": 8,
       "norm_label": "get()",
-      "id": "id_route_get"
+      "id": "src_app_api_game_id_route_ts_id_route_get"
     },
     {
       "label": "StatusBadge()",
@@ -5023,7 +5086,16 @@
       "source_location": "L28",
       "community": 1,
       "norm_label": "statusbadge()",
-      "id": "orders_page_statusbadge"
+      "id": "src_app_orders_page_tsx_orders_page_statusbadge"
+    },
+    {
+      "label": "CARD",
+      "file_type": "code",
+      "source_file": "src/app/game/[id]/page.tsx",
+      "source_location": "L134",
+      "community": 4,
+      "norm_label": "card",
+      "id": "id_page_card"
     },
     {
       "label": "OrdersPage()",
@@ -5972,7 +6044,7 @@
       "source_file": "src/app/api/game/[id]/route.ts",
       "source_location": "L14",
       "weight": 1.0,
-      "source": "src_app_api_game_id_route_ts_id_route_get",
+      "source": "id_route_get",
       "target": "src_index_fetch"
     },
     {
@@ -6060,7 +6132,7 @@
       "source_file": "src/app/api/game/[id]/route.ts",
       "source_location": "L14",
       "weight": 1.0,
-      "source": "id_route_get",
+      "source": "src_app_api_game_id_route_ts_id_route_get",
       "target": "src_index_fetch"
     },
     {
@@ -6948,9 +7020,9 @@
       "source_file": "src/app/api/admin/sync/route.ts",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_app_api_admin_sync_route_ts",
-      "target": "src_types_game_ts",
-      "confidence_score": 1.0
+      "target": "src_types_game_ts"
     },
     {
       "relation": "imports_from",
@@ -7047,9 +7119,9 @@
       "source_file": "src/app/api/admin/sync/route.ts",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_app_api_admin_sync_route_ts",
-      "target": "types_game_gameitem",
-      "confidence_score": 1.0
+      "target": "types_game_gameitem"
     },
     {
       "relation": "imports",
@@ -7238,9 +7310,9 @@
       "source_file": "src/app/admin/layout.tsx",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_app_admin_layout_tsx",
-      "target": "src_contexts_authcontext_tsx",
-      "confidence_score": 1.0
+      "target": "src_contexts_authcontext_tsx"
     },
     {
       "relation": "imports_from",
@@ -7304,9 +7376,9 @@
       "source_file": "src/app/admin/layout.tsx",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_app_admin_layout_tsx",
-      "target": "contexts_authcontext_useauth",
-      "confidence_score": 1.0
+      "target": "contexts_authcontext_useauth"
     },
     {
       "relation": "imports",
@@ -7938,9 +8010,9 @@
       "source_file": "src/app/admin/layout.tsx",
       "source_location": "L10",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_app_admin_layout_tsx",
-      "target": "admin_layout_nav",
-      "confidence_score": 1.0
+      "target": "admin_layout_nav"
     },
     {
       "relation": "contains",
@@ -7948,9 +8020,9 @@
       "source_file": "src/app/admin/layout.tsx",
       "source_location": "L16",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_app_admin_layout_tsx",
-      "target": "admin_layout_adminlayout",
-      "confidence_score": 1.0
+      "target": "admin_layout_adminlayout"
     },
     {
       "relation": "imports_from",
@@ -7959,9 +8031,9 @@
       "source_file": "src/app/admin/page.tsx",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_app_admin_page_tsx",
-      "target": "src_utils_supabase_ts",
-      "confidence_score": 1.0
+      "target": "src_utils_supabase_ts"
     },
     {
       "relation": "imports",
@@ -7970,19 +8042,9 @@
       "source_file": "src/app/admin/page.tsx",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_app_admin_page_tsx",
-      "target": "utils_supabase_supabase",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/admin/page.tsx",
-      "source_location": "L7",
-      "weight": 1.0,
-      "source": "src_app_admin_page_tsx",
-      "target": "admin_page_stats",
-      "confidence_score": 1.0
+      "target": "utils_supabase_supabase"
     },
     {
       "relation": "contains",
@@ -7990,9 +8052,9 @@
       "source_file": "src/app/admin/page.tsx",
       "source_location": "L17",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_app_admin_page_tsx",
-      "target": "admin_page_card",
-      "confidence_score": 1.0
+      "target": "admin_page_card"
     },
     {
       "relation": "contains",
@@ -8000,9 +8062,9 @@
       "source_file": "src/app/admin/page.tsx",
       "source_location": "L24",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_app_admin_page_tsx",
-      "target": "admin_page_status_colors",
-      "confidence_score": 1.0
+      "target": "admin_page_status_colors"
     },
     {
       "relation": "contains",
@@ -8010,8 +8072,18 @@
       "source_file": "src/app/admin/page.tsx",
       "source_location": "L31",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_app_admin_page_tsx",
-      "target": "admin_page_admindashboard",
+      "target": "admin_page_admindashboard"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/page.tsx",
+      "source_location": "L114",
+      "weight": 1.0,
+      "source": "src_app_admin_page_tsx",
+      "target": "admin_page_shell",
       "confidence_score": 1.0
     },
     {
@@ -8020,9 +8092,19 @@
       "source_file": "src/app/admin/page.tsx",
       "source_location": "L130",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_app_admin_page_tsx",
-      "target": "admin_page_statusbadge",
-      "confidence_score": 1.0
+      "target": "admin_page_statusbadge"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/page.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_app_admin_page_tsx",
+      "target": "admin_page_stats"
     },
     {
       "relation": "contains",
@@ -8030,9 +8112,9 @@
       "source_file": "src/app/admin/page.tsx",
       "source_location": "L141",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_app_admin_page_tsx",
-      "target": "admin_page_pageshell",
-      "confidence_score": 1.0
+      "target": "admin_page_pageshell"
     },
     {
       "relation": "contains",
@@ -8040,9 +8122,9 @@
       "source_file": "src/app/admin/page.tsx",
       "source_location": "L150",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_app_admin_page_tsx",
-      "target": "admin_page_skeleton",
-      "confidence_score": 1.0
+      "target": "admin_page_skeleton"
     },
     {
       "relation": "imports_from",
@@ -8051,9 +8133,9 @@
       "source_file": "src/app/admin/products/page.tsx",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_app_admin_products_page_tsx",
-      "target": "src_utils_supabase_ts",
-      "confidence_score": 1.0
+      "target": "src_utils_supabase_ts"
     },
     {
       "relation": "imports",
@@ -8062,9 +8144,9 @@
       "source_file": "src/app/admin/products/page.tsx",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_app_admin_products_page_tsx",
-      "target": "utils_supabase_supabase",
-      "confidence_score": 1.0
+      "target": "utils_supabase_supabase"
     },
     {
       "relation": "contains",
@@ -8072,9 +8154,9 @@
       "source_file": "src/app/admin/products/page.tsx",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_app_admin_products_page_tsx",
-      "target": "products_page_product",
-      "confidence_score": 1.0
+      "target": "products_page_product"
     },
     {
       "relation": "contains",
@@ -8082,9 +8164,9 @@
       "source_file": "src/app/admin/products/page.tsx",
       "source_location": "L19",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_app_admin_products_page_tsx",
-      "target": "products_page_card",
-      "confidence_score": 1.0
+      "target": "products_page_card"
     },
     {
       "relation": "contains",
@@ -8092,8 +8174,28 @@
       "source_file": "src/app/admin/products/page.tsx",
       "source_location": "L25",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_app_admin_products_page_tsx",
-      "target": "products_page_productspage",
+      "target": "products_page_productspage"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/products/page.tsx",
+      "source_location": "L191",
+      "weight": 1.0,
+      "source": "src_app_admin_products_page_tsx",
+      "target": "products_page_spinner",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/products/page.tsx",
+      "source_location": "L195",
+      "weight": 1.0,
+      "source": "src_app_admin_products_page_tsx",
+      "target": "products_page_pagebtn",
       "confidence_score": 1.0
     },
     {
@@ -8103,9 +8205,9 @@
       "source_file": "src/app/admin/orders/page.tsx",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_app_admin_orders_page_tsx",
-      "target": "src_utils_supabase_ts",
-      "confidence_score": 1.0
+      "target": "src_utils_supabase_ts"
     },
     {
       "relation": "imports",
@@ -8114,9 +8216,9 @@
       "source_file": "src/app/admin/orders/page.tsx",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_app_admin_orders_page_tsx",
-      "target": "utils_supabase_supabase",
-      "confidence_score": 1.0
+      "target": "utils_supabase_supabase"
     },
     {
       "relation": "contains",
@@ -8124,9 +8226,9 @@
       "source_file": "src/app/admin/orders/page.tsx",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_app_admin_orders_page_tsx",
-      "target": "orders_page_status_colors",
-      "confidence_score": 1.0
+      "target": "orders_page_status_colors"
     },
     {
       "relation": "contains",
@@ -8134,9 +8236,9 @@
       "source_file": "src/app/admin/orders/page.tsx",
       "source_location": "L14",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_app_admin_orders_page_tsx",
-      "target": "orders_page_card",
-      "confidence_score": 1.0
+      "target": "orders_page_card"
     },
     {
       "relation": "contains",
@@ -8144,8 +8246,28 @@
       "source_file": "src/app/admin/orders/page.tsx",
       "source_location": "L20",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_app_admin_orders_page_tsx",
-      "target": "src_app_admin_orders_page_tsx_orders_page_orderspage",
+      "target": "src_app_admin_orders_page_tsx_orders_page_orderspage"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/orders/page.tsx",
+      "source_location": "L118",
+      "weight": 1.0,
+      "source": "src_app_admin_orders_page_tsx",
+      "target": "orders_page_badge",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/orders/page.tsx",
+      "source_location": "L123",
+      "weight": 1.0,
+      "source": "src_app_admin_orders_page_tsx",
+      "target": "orders_page_btn",
       "confidence_score": 1.0
     },
     {
@@ -8154,9 +8276,9 @@
       "source_file": "src/app/admin/orders/page.tsx",
       "source_location": "L141",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_app_admin_orders_page_tsx",
-      "target": "src_app_admin_orders_page_tsx_orders_page_statusbadge",
-      "confidence_score": 1.0
+      "target": "src_app_admin_orders_page_tsx_orders_page_statusbadge"
     },
     {
       "relation": "imports_from",
@@ -8165,9 +8287,9 @@
       "source_file": "src/app/admin/orders/[id]/page.tsx",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_app_admin_orders_id_page_tsx",
-      "target": "src_utils_supabase_ts",
-      "confidence_score": 1.0
+      "target": "src_utils_supabase_ts"
     },
     {
       "relation": "imports",
@@ -8176,9 +8298,9 @@
       "source_file": "src/app/admin/orders/[id]/page.tsx",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_app_admin_orders_id_page_tsx",
-      "target": "utils_supabase_supabase",
-      "confidence_score": 1.0
+      "target": "utils_supabase_supabase"
     },
     {
       "relation": "contains",
@@ -8186,9 +8308,9 @@
       "source_file": "src/app/admin/orders/[id]/page.tsx",
       "source_location": "L8",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_app_admin_orders_id_page_tsx",
-      "target": "id_page_statuses",
-      "confidence_score": 1.0
+      "target": "id_page_statuses"
     },
     {
       "relation": "contains",
@@ -8196,9 +8318,9 @@
       "source_file": "src/app/admin/orders/[id]/page.tsx",
       "source_location": "L10",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_app_admin_orders_id_page_tsx",
-      "target": "id_page_status_colors",
-      "confidence_score": 1.0
+      "target": "id_page_status_colors"
     },
     {
       "relation": "contains",
@@ -8206,9 +8328,9 @@
       "source_file": "src/app/admin/orders/[id]/page.tsx",
       "source_location": "L17",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_app_admin_orders_id_page_tsx",
-      "target": "src_app_admin_orders_id_page_tsx_id_page_card",
-      "confidence_score": 1.0
+      "target": "src_app_admin_orders_id_page_tsx_id_page_card"
     },
     {
       "relation": "contains",
@@ -8216,18 +8338,18 @@
       "source_file": "src/app/admin/orders/[id]/page.tsx",
       "source_location": "L24",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_app_admin_orders_id_page_tsx",
-      "target": "id_page_orderdetailpage",
-      "confidence_score": 1.0
+      "target": "id_page_orderdetailpage"
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/app/admin/orders/[id]/page.tsx",
-      "source_location": "L263",
+      "source_location": "L188",
       "weight": 1.0,
       "source": "src_app_admin_orders_id_page_tsx",
-      "target": "id_page_sectiontitle",
+      "target": "id_page_label",
       "confidence_score": 1.0
     },
     {
@@ -8236,18 +8358,28 @@
       "source_file": "src/app/admin/orders/[id]/page.tsx",
       "source_location": "L267",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_app_admin_orders_id_page_tsx",
-      "target": "id_page_row",
+      "target": "id_page_row"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/orders/[id]/page.tsx",
+      "source_location": "L199",
+      "weight": 1.0,
+      "source": "src_app_admin_orders_id_page_tsx",
+      "target": "id_page_badge",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/app/admin/orders/[id]/page.tsx",
-      "source_location": "L276",
+      "source_location": "L203",
       "weight": 1.0,
       "source": "src_app_admin_orders_id_page_tsx",
-      "target": "id_page_statusbadge",
+      "target": "id_page_deeplink",
       "confidence_score": 1.0
     },
     {
@@ -8256,9 +8388,29 @@
       "source_file": "src/app/admin/orders/[id]/page.tsx",
       "source_location": "L286",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_app_admin_orders_id_page_tsx",
-      "target": "id_page_steamicon",
-      "confidence_score": 1.0
+      "target": "id_page_steamicon"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/orders/[id]/page.tsx",
+      "source_location": "L263",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_app_admin_orders_id_page_tsx",
+      "target": "id_page_sectiontitle"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/admin/orders/[id]/page.tsx",
+      "source_location": "L276",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_app_admin_orders_id_page_tsx",
+      "target": "id_page_statusbadge"
     },
     {
       "relation": "imports_from",
@@ -8267,9 +8419,9 @@
       "source_file": "src/app/admin/login/page.tsx",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_app_admin_login_page_tsx",
-      "target": "src_utils_supabase_ts",
-      "confidence_score": 1.0
+      "target": "src_utils_supabase_ts"
     },
     {
       "relation": "imports",
@@ -8278,9 +8430,9 @@
       "source_file": "src/app/admin/login/page.tsx",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_app_admin_login_page_tsx",
-      "target": "utils_supabase_supabase",
-      "confidence_score": 1.0
+      "target": "utils_supabase_supabase"
     },
     {
       "relation": "contains",
@@ -8288,9 +8440,9 @@
       "source_file": "src/app/admin/login/page.tsx",
       "source_location": "L9",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_app_admin_login_page_tsx",
-      "target": "login_page_adminloginpage",
-      "confidence_score": 1.0
+      "target": "login_page_adminloginpage"
     },
     {
       "relation": "imports_from",
@@ -8686,9 +8838,9 @@
       "source_file": "src/app/game/[id]/page.tsx",
       "source_location": "L134",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_app_game_id_page_tsx",
-      "target": "src_app_game_id_page_tsx_id_page_card",
-      "confidence_score": 1.0
+      "target": "src_app_game_id_page_tsx_id_page_card"
     },
     {
       "relation": "contains",
@@ -9017,237 +9169,22 @@
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
-      "source_file": "src/app/api/admin/products/route.ts",
+      "source_file": "src/app/api/admin/sync/route.ts",
       "source_location": "L2",
       "weight": 1.0,
-      "source": "src_app_api_admin_products_route_ts",
-      "target": "src_utils_supabase_ts",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/api/admin/products/route.ts",
-      "source_location": "L3",
-      "weight": 1.0,
-      "source": "src_app_api_admin_products_route_ts",
-      "target": "src_utils_adminauth_ts",
-      "confidence_score": 1.0
+      "confidence_score": 1.0,
+      "source": "src_app_api_admin_sync_route_ts",
+      "target": "src_utils_adminauth_ts"
     },
     {
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
-      "source_file": "src/app/api/admin/products/route.ts",
-      "source_location": "L3",
-      "weight": 1.0,
-      "source": "src_app_api_admin_products_route_ts",
-      "target": "utils_adminauth_verifyadminrequest",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/api/admin/products/route.ts",
-      "source_location": "L5",
-      "weight": 1.0,
-      "source": "src_app_api_admin_products_route_ts",
-      "target": "products_route_get",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/app/api/admin/products/route.ts",
-      "source_location": "L6",
-      "weight": 1.0,
-      "source": "products_route_get",
-      "target": "utils_adminauth_verifyadminrequest"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/api/admin/products/[id]/route.ts",
+      "source_file": "src/app/api/admin/sync/route.ts",
       "source_location": "L2",
       "weight": 1.0,
-      "source": "src_app_api_admin_products_id_route_ts",
-      "target": "src_utils_supabase_ts",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/api/admin/products/[id]/route.ts",
-      "source_location": "L3",
-      "weight": 1.0,
-      "source": "src_app_api_admin_products_id_route_ts",
-      "target": "src_utils_adminauth_ts",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/api/admin/products/[id]/route.ts",
-      "source_location": "L3",
-      "weight": 1.0,
-      "source": "src_app_api_admin_products_id_route_ts",
-      "target": "utils_adminauth_verifyadminrequest",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/api/admin/products/[id]/route.ts",
-      "source_location": "L5",
-      "weight": 1.0,
-      "source": "src_app_api_admin_products_id_route_ts",
-      "target": "src_app_api_admin_products_id_route_ts_id_route_patch",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "src/app/api/admin/products/[id]/route.ts",
-      "source_location": "L6",
-      "weight": 1.0,
-      "source": "src_app_api_admin_products_id_route_ts_id_route_patch",
-      "target": "utils_adminauth_verifyadminrequest"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/api/admin/orders/route.ts",
-      "source_location": "L2",
-      "weight": 1.0,
-      "source": "src_app_api_admin_orders_route_ts",
-      "target": "src_utils_supabase_ts",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/api/admin/orders/route.ts",
-      "source_location": "L3",
-      "weight": 1.0,
-      "source": "src_app_api_admin_orders_route_ts",
-      "target": "src_utils_adminauth_ts",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/api/admin/orders/route.ts",
-      "source_location": "L3",
-      "weight": 1.0,
-      "source": "src_app_api_admin_orders_route_ts",
-      "target": "utils_adminauth_verifyadminrequest",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/api/admin/orders/route.ts",
-      "source_location": "L5",
-      "weight": 1.0,
-      "source": "src_app_api_admin_orders_route_ts",
-      "target": "orders_route_get",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/app/api/admin/orders/route.ts",
-      "source_location": "L6",
-      "weight": 1.0,
-      "source": "orders_route_get",
-      "target": "utils_adminauth_verifyadminrequest"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/api/admin/orders/[id]/route.ts",
-      "source_location": "L2",
-      "weight": 1.0,
-      "source": "src_app_api_admin_orders_id_route_ts",
-      "target": "src_utils_supabase_ts",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/api/admin/orders/[id]/route.ts",
-      "source_location": "L3",
-      "weight": 1.0,
-      "source": "src_app_api_admin_orders_id_route_ts",
-      "target": "src_utils_adminauth_ts",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/api/admin/orders/[id]/route.ts",
-      "source_location": "L3",
-      "weight": 1.0,
-      "source": "src_app_api_admin_orders_id_route_ts",
-      "target": "utils_adminauth_verifyadminrequest",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/api/admin/orders/[id]/route.ts",
-      "source_location": "L5",
-      "weight": 1.0,
-      "source": "src_app_api_admin_orders_id_route_ts",
-      "target": "src_app_api_admin_orders_id_route_ts_id_route_get",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/api/admin/orders/[id]/route.ts",
-      "source_location": "L13",
-      "weight": 1.0,
-      "source": "src_app_api_admin_orders_id_route_ts",
-      "target": "src_app_api_admin_orders_id_route_ts_id_route_patch",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/app/api/admin/orders/[id]/route.ts",
-      "source_location": "L6",
-      "weight": 1.0,
-      "source": "src_app_api_admin_orders_id_route_ts_id_route_get",
-      "target": "utils_adminauth_verifyadminrequest"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/app/api/admin/orders/[id]/route.ts",
-      "source_location": "L14",
-      "weight": 1.0,
-      "source": "src_app_api_admin_orders_id_route_ts_id_route_patch",
+      "source": "src_app_api_admin_sync_route_ts",
       "target": "utils_adminauth_verifyadminrequest"
     },
     {
@@ -9255,33 +9192,11 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/app/api/admin/sync/route.ts",
-      "source_location": "L2",
-      "weight": 1.0,
-      "source": "src_app_api_admin_sync_route_ts",
-      "target": "src_utils_adminauth_ts",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/api/admin/sync/route.ts",
-      "source_location": "L2",
-      "weight": 1.0,
-      "source": "src_app_api_admin_sync_route_ts",
-      "target": "utils_adminauth_verifyadminrequest",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/api/admin/sync/route.ts",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_app_api_admin_sync_route_ts",
-      "target": "src_utils_priceengine_ts",
-      "confidence_score": 1.0
+      "target": "src_utils_priceengine_ts"
     },
     {
       "relation": "imports",
@@ -9290,9 +9205,9 @@
       "source_file": "src/app/api/admin/sync/route.ts",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_app_api_admin_sync_route_ts",
-      "target": "utils_priceengine_verifyandenrichgames",
-      "confidence_score": 1.0
+      "target": "utils_priceengine_verifyandenrichgames"
     },
     {
       "relation": "imports_from",
@@ -9301,9 +9216,9 @@
       "source_file": "src/app/api/admin/sync/route.ts",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_app_api_admin_sync_route_ts",
-      "target": "src_utils_images_ts",
-      "confidence_score": 1.0
+      "target": "src_utils_images_ts"
     },
     {
       "relation": "imports",
@@ -9312,9 +9227,9 @@
       "source_file": "src/app/api/admin/sync/route.ts",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_app_api_admin_sync_route_ts",
-      "target": "utils_images_getsteamheaderurl",
-      "confidence_score": 1.0
+      "target": "utils_images_getsteamheaderurl"
     },
     {
       "relation": "contains",
@@ -9322,9 +9237,9 @@
       "source_file": "src/app/api/admin/sync/route.ts",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_app_api_admin_sync_route_ts",
-      "target": "sync_route_post",
-      "confidence_score": 1.0
+      "target": "sync_route_post"
     },
     {
       "relation": "calls",
@@ -9365,9 +9280,9 @@
       "source_file": "src/app/api/game/[id]/route.ts",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_app_api_game_id_route_ts",
-      "target": "src_app_api_game_id_route_ts_id_route_get",
-      "confidence_score": 1.0
+      "target": "id_route_get"
     },
     {
       "relation": "contains",
@@ -9377,7 +9292,7 @@
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "src_app_api_game_id_route_ts",
-      "target": "id_route_get"
+      "target": "src_app_api_game_id_route_ts_id_route_get"
     },
     {
       "relation": "imports_from",
@@ -9824,9 +9739,9 @@
       "source_file": "src/app/orders/page.tsx",
       "source_location": "L28",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_app_orders_page_tsx",
-      "target": "src_app_orders_page_tsx_orders_page_statusbadge",
-      "confidence_score": 1.0
+      "target": "orders_page_statusbadge"
     },
     {
       "relation": "contains",
@@ -9844,9 +9759,9 @@
       "source_file": "src/app/orders/page.tsx",
       "source_location": "L47",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_app_orders_page_tsx",
-      "target": "src_app_orders_page_tsx_orders_page_orderspage",
-      "confidence_score": 1.0
+      "target": "src_app_orders_page_tsx_orders_page_orderspage"
     },
     {
       "relation": "contains",
@@ -9856,7 +9771,7 @@
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "src_app_orders_page_tsx",
-      "target": "orders_page_statusbadge"
+      "target": "src_app_orders_page_tsx_orders_page_statusbadge"
     },
     {
       "relation": "contains",
@@ -10917,9 +10832,9 @@
       "source_file": "src/utils/adminAuth.ts",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_utils_adminauth_ts",
-      "target": "src_utils_supabase_ts",
-      "confidence_score": 1.0
+      "target": "src_utils_supabase_ts"
     },
     {
       "relation": "imports_from",
@@ -10930,6 +10845,50 @@
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "src_components_authmodal_tsx",
+      "target": "src_utils_supabase_ts"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/admin/products/route.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_app_api_admin_products_route_ts",
+      "target": "src_utils_supabase_ts"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/admin/products/[id]/route.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_app_api_admin_products_id_route_ts",
+      "target": "src_utils_supabase_ts"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/admin/orders/route.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_app_api_admin_orders_route_ts",
+      "target": "src_utils_supabase_ts"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/admin/orders/[id]/route.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_app_api_admin_orders_id_route_ts",
       "target": "src_utils_supabase_ts"
     },
     {
@@ -10959,9 +10918,152 @@
       "source_file": "src/utils/adminAuth.ts",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "src_utils_adminauth_ts",
-      "target": "utils_adminauth_verifyadminrequest",
-      "confidence_score": 1.0
+      "target": "utils_adminauth_verifyadminrequest"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/admin/products/route.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_app_api_admin_products_route_ts",
+      "target": "src_utils_adminauth_ts"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/admin/products/[id]/route.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_app_api_admin_products_id_route_ts",
+      "target": "src_utils_adminauth_ts"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/admin/orders/route.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_app_api_admin_orders_route_ts",
+      "target": "src_utils_adminauth_ts"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/admin/orders/[id]/route.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_app_api_admin_orders_id_route_ts",
+      "target": "src_utils_adminauth_ts"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/admin/products/route.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_app_api_admin_products_route_ts",
+      "target": "utils_adminauth_verifyadminrequest"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/app/api/admin/products/route.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "products_route_get",
+      "target": "utils_adminauth_verifyadminrequest"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/admin/products/[id]/route.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_app_api_admin_products_id_route_ts",
+      "target": "utils_adminauth_verifyadminrequest"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/app/api/admin/products/[id]/route.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "src_app_api_admin_products_id_route_ts_id_route_patch",
+      "target": "utils_adminauth_verifyadminrequest"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/admin/orders/route.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_app_api_admin_orders_route_ts",
+      "target": "utils_adminauth_verifyadminrequest"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/app/api/admin/orders/route.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "orders_route_get",
+      "target": "utils_adminauth_verifyadminrequest"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/admin/orders/[id]/route.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_app_api_admin_orders_id_route_ts",
+      "target": "utils_adminauth_verifyadminrequest"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/app/api/admin/orders/[id]/route.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "src_app_api_admin_orders_id_route_ts_id_route_get",
+      "target": "utils_adminauth_verifyadminrequest"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/app/api/admin/orders/[id]/route.ts",
+      "source_location": "L14",
+      "weight": 1.0,
+      "source": "src_app_api_admin_orders_id_route_ts_id_route_patch",
+      "target": "utils_adminauth_verifyadminrequest"
     },
     {
       "relation": "imports_from",
@@ -13410,8 +13512,58 @@
       "confidence_score": 1.0,
       "source": "ui_ux_pro_max_skill_pre_delivery_checklist",
       "target": "ui_ux_pro_max_skill_accessibility"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/admin/products/route.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_app_api_admin_products_route_ts",
+      "target": "products_route_get"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/admin/products/[id]/route.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_app_api_admin_products_id_route_ts",
+      "target": "src_app_api_admin_products_id_route_ts_id_route_patch"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/admin/orders/route.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_app_api_admin_orders_route_ts",
+      "target": "orders_route_get"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/admin/orders/[id]/route.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_app_api_admin_orders_id_route_ts",
+      "target": "src_app_api_admin_orders_id_route_ts_id_route_get"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/api/admin/orders/[id]/route.ts",
+      "source_location": "L13",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_app_api_admin_orders_id_route_ts",
+      "target": "src_app_api_admin_orders_id_route_ts_id_route_patch"
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "8e6fbf81b6c807b4100255dc1f1535842eeee5fd"
+  "built_at_commit": "7f8a87a6e30ee98aa17ec576806570d2d7761125"
 }

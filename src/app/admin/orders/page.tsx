@@ -3,6 +3,7 @@
 import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import { supabase } from "@/utils/supabase";
+import AdminShell from "@/components/AdminShell";
 
 const STATUS_COLORS: Record<string, string> = {
   pending: "#f59e0b", processing: "#3b82f6", delivered: "#22c55e", cancelled: "#ef4444",
@@ -44,6 +45,7 @@ export default function OrdersPage() {
   const totalPages = Math.ceil(total / PAGE_SIZE);
 
   return (
+    <AdminShell>
     <div style={{ padding: "28px 32px", maxWidth: 1200 }}>
       <div style={{ marginBottom: 24 }}>
         <h1 style={{ fontSize: 20, fontWeight: 700, color: "#f1f5f9", margin: 0 }}>Orders</h1>
@@ -112,6 +114,7 @@ export default function OrdersPage() {
         </div>
       )}
     </div>
+    </AdminShell>
   );
 }
 

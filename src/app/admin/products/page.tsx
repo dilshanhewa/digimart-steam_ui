@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useRef, useCallback } from "react";
 import { supabase } from "@/utils/supabase";
+import AdminShell from "@/components/AdminShell";
 
 interface Product {
   id: number; name: string; image_url: string;
@@ -80,6 +81,7 @@ export default function ProductsPage() {
   const totalPages = Math.ceil(total / PAGE_SIZE);
 
   return (
+    <AdminShell>
     <div style={{ padding: "28px 32px", maxWidth: 1200 }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 24 }}>
         <div>
@@ -185,6 +187,7 @@ export default function ProductsPage() {
         </div>
       )}
     </div>
+    </AdminShell>
   );
 }
 

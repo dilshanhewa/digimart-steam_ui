@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/utils/supabase";
+import AdminShell from "@/components/AdminShell";
 
 const CARD: React.CSSProperties = {
   background: "rgba(255,255,255,0.03)",
@@ -113,10 +114,12 @@ export default function AdminDashboard() {
 
 function Shell({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div style={{ padding: "28px 32px", maxWidth: 1100 }}>
-      <h1 style={{ fontSize: 20, fontWeight: 700, color: "#f1f5f9", marginBottom: 24, marginTop: 0 }}>{title}</h1>
-      {children}
-    </div>
+    <AdminShell>
+      <div style={{ padding: "28px 32px", maxWidth: 1100 }}>
+        <h1 style={{ fontSize: 20, fontWeight: 700, color: "#f1f5f9", marginBottom: 24, marginTop: 0 }}>{title}</h1>
+        {children}
+      </div>
+    </AdminShell>
   );
 }
 
