@@ -2,10 +2,12 @@
 
 import { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
+import { useRouter } from "next/navigation";
+import { supabase } from "@/utils/supabase";
 
 interface AuthModalProps {
   onClose: () => void;
-  onSuccess: (user: { name: string; rank: string }) => void;
+  onSuccess: () => void;
   defaultTab?: "login" | "register";
 }
 
@@ -90,14 +92,17 @@ function Field({
 }
 
 export default function AuthModal({ onClose, onSuccess, defaultTab = "login" }: AuthModalProps) {
+  const router = useRouter();
   const [tab, setTab] = useState<"login" | "register">(defaultTab);
   const [busy, setBusy] = useState(false);
   const [logs, setLogs] = useState<string[]>([]);
   const [done, setDone] = useState(false);
+  const [emailConfirmScreen, setEmailConfirmScreen] = useState(false);
+  const [error, setError] = useState("");
   const logsEndRef = useRef<HTMLDivElement>(null);
 
   // Login fields
-  const [lUser, setLUser] = useState("");
+  const [lEmail, setLEmail] = useState("");
   const [lPass, setLPass] = useState("");
 
   // Register fields
@@ -105,7 +110,6 @@ export default function AuthModal({ onClose, onSuccess, defaultTab = "login" }: 
   const [rEmail, setREmail] = useState("");
   const [rPass, setRPass] = useState("");
   const [rPass2, setRPass2] = useState("");
-  const [rError, setRError] = useState("");
 
   useEffect(() => {
     logsEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -118,38 +122,118 @@ export default function AuthModal({ onClose, onSuccess, defaultTab = "login" }: 
     return () => window.removeEventListener("keydown", fn);
   }, [onClose]);
 
-  function runAuthSequence(username: string, isRegister: boolean) {
-    setBusy(true);
+  function runTerminalSequence(
+    sequence: string[],
+    onComplete: () => void
+  ) {
     setLogs([]);
-    const sequence = isRegister ? LOGS_REGISTER : LOGS_LOGIN;
+    setBusy(true);
+    setDone(false);
+    setError("");
     sequence.forEach((line, i) => {
       setTimeout(() => {
         setLogs(prev => [...prev, line]);
         if (i === sequence.length - 1) {
           setTimeout(() => {
-            const u = { name: username.trim().toUpperCase(), rank: isRegister ? "NEW RUNNER" : "ELITE RUNNER" };
-            localStorage.setItem("gv_user", JSON.stringify(u));
-            window.dispatchEvent(new Event("gv-user-updated"));
             setDone(true);
-            setTimeout(() => onSuccess(u), 900);
+            onComplete();
           }, 400);
         }
       }, i * 320);
     });
   }
 
-  function handleLogin(e: React.FormEvent) {
+  async function handleLogin(e: React.FormEvent) {
     e.preventDefault();
-    if (!lUser.trim()) return;
-    runAuthSequence(lUser, false);
+    if (!lEmail.trim() || !lPass) return;
+    setError("");
+    setBusy(true);
+    setLogs([]);
+    setDone(false);
+
+    // Start terminal animation
+    const sequence = LOGS_LOGIN;
+    let completed = false;
+
+    // Perform actual auth in parallel with animation
+    const authPromise = supabase.auth.signInWithPassword({ email: lEmail, password: lPass });
+
+    sequence.forEach((line, i) => {
+      setTimeout(() => {
+        setLogs(prev => [...prev, line]);
+        if (i === sequence.length - 1) {
+          // Wait for auth to finish then resolve
+          authPromise.then(({ error: authError }) => {
+            if (completed) return;
+            completed = true;
+            if (authError) {
+              setBusy(false);
+              setLogs([]);
+              setError(authError.message);
+            } else {
+              setTimeout(() => {
+                setDone(true);
+                setTimeout(() => {
+                  onSuccess();
+                  onClose();
+                }, 900);
+              }, 200);
+            }
+          });
+        }
+      }, i * 320);
+    });
   }
 
-  function handleRegister(e: React.FormEvent) {
+  async function handleRegister(e: React.FormEvent) {
     e.preventDefault();
-    setRError("");
-    if (rPass !== rPass2) { setRError("Passkeys do not match."); return; }
-    if (rPass.length < 6) { setRError("Passkey must be at least 6 characters."); return; }
-    runAuthSequence(rUser, true);
+    setError("");
+    if (rPass !== rPass2) { setError("Passkeys do not match."); return; }
+    if (rPass.length < 6) { setError("Passkey must be at least 6 characters."); return; }
+    if (!rUser.trim()) { setError("Runner codename is required."); return; }
+
+    setBusy(true);
+    setLogs([]);
+    setDone(false);
+
+    const sequence = LOGS_REGISTER;
+    let completed = false;
+
+    const authPromise = supabase.auth.signUp({
+      email: rEmail,
+      password: rPass,
+      options: { data: { display_name: rUser.trim() } },
+    });
+
+    sequence.forEach((line, i) => {
+      setTimeout(() => {
+        setLogs(prev => [...prev, line]);
+        if (i === sequence.length - 1) {
+          authPromise.then(({ error: authError }) => {
+            if (completed) return;
+            completed = true;
+            if (authError) {
+              setBusy(false);
+              setLogs([]);
+              setError(authError.message);
+            } else {
+              setTimeout(() => {
+                setDone(true);
+                setTimeout(() => {
+                  setEmailConfirmScreen(true);
+                  setBusy(false);
+                }, 900);
+              }, 200);
+            }
+          });
+        }
+      }, i * 320);
+    });
+  }
+
+  function handleForgotPassword() {
+    onClose();
+    router.push("/auth/forgot-password");
   }
 
   const CARD_BG = "linear-gradient(160deg,#0e0e11,#08080a)";
@@ -192,7 +276,9 @@ export default function AuthModal({ onClose, onSuccess, defaultTab = "login" }: 
               <div className="flex items-center gap-1.5 mb-1">
                 <span className="font-black text-[11px]" style={{ fontFamily: "var(--font-bc)", color: "rgba(244,255,0,0.45)", letterSpacing: "0.1em" }}>//</span>
                 <span className="font-black text-xs uppercase tracking-[0.1em] text-white" style={{ fontFamily: "var(--font-bc)" }}>
-                  {tab === "login" ? "RUNNER AUTHENTICATION" : "CREATE RUNNER PROFILE"}
+                  {emailConfirmScreen
+                    ? "CHECK YOUR EMAIL"
+                    : tab === "login" ? "RUNNER AUTHENTICATION" : "CREATE RUNNER PROFILE"}
                 </span>
               </div>
               <p className="text-gray-700 text-[10px]" style={{ fontFamily: "var(--font-bc)" }}>
@@ -206,11 +292,40 @@ export default function AuthModal({ onClose, onSuccess, defaultTab = "login" }: 
             </button>
           </div>
 
+          {/* Email confirm screen */}
+          {emailConfirmScreen && (
+            <div className="space-y-5 text-center py-4">
+              <div className="w-16 h-16 mx-auto rounded-full flex items-center justify-center text-3xl"
+                style={{ background: "rgba(244,255,0,0.08)", border: "1px solid rgba(244,255,0,0.2)" }}>
+                📧
+              </div>
+              <div>
+                <p className="text-sm font-black text-white uppercase tracking-wider mb-2" style={{ fontFamily: "var(--font-bc)" }}>
+                  CONFIRM YOUR EMAIL
+                </p>
+                <p className="text-xs text-gray-400 leading-relaxed">
+                  A confirmation link has been sent to{" "}
+                  <span style={{ color: "#f4ff00" }}>{rEmail}</span>.
+                  Click the link to activate your runner profile.
+                </p>
+              </div>
+              <div className="p-3 rounded-xl text-[10px] font-bold uppercase tracking-wider"
+                style={{ background: "rgba(0,200,255,0.05)", border: "1px solid rgba(0,200,255,0.15)", color: "rgba(0,200,255,0.7)", fontFamily: "var(--font-bc)" }}>
+                CHECK INBOX · THEN SIGN IN
+              </div>
+              <button onClick={onClose}
+                className="w-full py-3 rounded-xl font-black uppercase tracking-widest text-sm transition-all"
+                style={{ fontFamily: "var(--font-bc)", background: "#f4ff00", color: "#000", boxShadow: "0 0 18px rgba(244,255,0,0.25)" }}>
+                CLOSE TERMINAL
+              </button>
+            </div>
+          )}
+
           {/* Tab toggle */}
-          {!busy && (
+          {!busy && !emailConfirmScreen && (
             <div className="flex rounded-xl p-1 mb-6" style={{ background: "rgba(0,0,0,0.4)", border: "1px solid rgba(255,255,255,0.05)" }}>
               {(["login", "register"] as const).map(t => (
-                <button key={t} onClick={() => { setTab(t); setLogs([]); setRError(""); }}
+                <button key={t} onClick={() => { setTab(t); setLogs([]); setError(""); }}
                   className="flex-1 py-2 text-xs font-black uppercase tracking-[0.08em] rounded-lg transition-all duration-200"
                   style={{
                     fontFamily: "var(--font-bc)",
@@ -249,7 +364,7 @@ export default function AuthModal({ onClose, onSuccess, defaultTab = "login" }: 
                 <div className="flex items-center gap-2 pt-1">
                   <span className="w-3 h-3 rounded-full bg-green-400 flex items-center justify-center text-[8px] text-black font-black">✓</span>
                   <span className="text-[10px] font-black text-green-400" style={{ fontFamily: "var(--font-bc)" }}>
-                    ACCESS GRANTED — REDIRECTING...
+                    {tab === "login" ? "ACCESS GRANTED — REDIRECTING..." : "PROFILE ACTIVATED — CONFIRM EMAIL..."}
                   </span>
                 </div>
               )}
@@ -257,14 +372,24 @@ export default function AuthModal({ onClose, onSuccess, defaultTab = "login" }: 
             </div>
           )}
 
-          {/* Forms */}
-          {!busy && tab === "login" && (
+          {/* Error display */}
+          {error && !busy && (
+            <div className="mb-4 px-3 py-2.5 rounded-xl text-xs font-bold"
+              style={{ color: "#f87171", background: "rgba(248,113,113,0.08)", border: "1px solid rgba(248,113,113,0.2)", fontFamily: "var(--font-bc)" }}>
+              ⚠ {error}
+            </div>
+          )}
+
+          {/* Login Form */}
+          {!busy && !emailConfirmScreen && tab === "login" && (
             <form onSubmit={handleLogin} className="space-y-4">
-              <Field label="RUNNER CODENAME" type="text" value={lUser} onChange={setLUser} placeholder="e.g. NEO_RUNNER" />
+              <Field label="EMAIL ADDRESS" type="email" value={lEmail} onChange={setLEmail} placeholder="you@example.com" />
               <Field label="SECURITY PASSKEY" type="password" value={lPass} onChange={setLPass} placeholder="••••••••••" />
 
               <div className="flex justify-end">
-                <button type="button" className="text-[10px] font-bold transition-colors"
+                <button type="button"
+                  onClick={handleForgotPassword}
+                  className="text-[10px] font-bold transition-colors"
                   style={{ color: "rgba(0,200,255,0.5)", fontFamily: "var(--font-bc)" }}
                   onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = "#00c8ff"}
                   onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = "rgba(0,200,255,0.5)"}>
@@ -326,18 +451,13 @@ export default function AuthModal({ onClose, onSuccess, defaultTab = "login" }: 
             </form>
           )}
 
-          {!busy && tab === "register" && (
+          {/* Register Form */}
+          {!busy && !emailConfirmScreen && tab === "register" && (
             <form onSubmit={handleRegister} className="space-y-4">
               <Field label="RUNNER CODENAME" type="text" value={rUser} onChange={setRUser} placeholder="e.g. SHADOW_RUNNER" />
               <Field label="EMAIL ADDRESS" type="email" value={rEmail} onChange={setREmail} placeholder="you@example.com" />
               <Field label="SECURITY PASSKEY" type="password" value={rPass} onChange={setRPass} placeholder="Min. 6 characters" />
               <Field label="CONFIRM PASSKEY" type="password" value={rPass2} onChange={setRPass2} placeholder="Repeat passkey" />
-
-              {rError && (
-                <p className="text-xs font-bold px-3 py-2 rounded-lg" style={{ color: "#f87171", background: "rgba(248,113,113,0.08)", border: "1px solid rgba(248,113,113,0.2)", fontFamily: "var(--font-bc)" }}>
-                  ⚠ {rError}
-                </p>
-              )}
 
               {/* Password strength meter */}
               {rPass.length > 0 && (() => {
@@ -380,9 +500,11 @@ export default function AuthModal({ onClose, onSuccess, defaultTab = "login" }: 
           )}
 
           {/* Bottom note */}
-          <p className="text-center text-[9px] text-gray-800 mt-5" style={{ fontFamily: "var(--font-bc)", letterSpacing: "0.05em" }}>
-            SECURED BY AES-256-GCM · NODE_CLUSTER: ACTIVE · GAMEVAULT LK
-          </p>
+          {!emailConfirmScreen && (
+            <p className="text-center text-[9px] text-gray-800 mt-5" style={{ fontFamily: "var(--font-bc)", letterSpacing: "0.05em" }}>
+              SECURED BY AES-256-GCM · NODE_CLUSTER: ACTIVE · GAMEVAULT LK
+            </p>
+          )}
         </div>
 
         {/* Bottom scan line */}

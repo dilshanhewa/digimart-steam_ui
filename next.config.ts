@@ -12,6 +12,8 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "media.steampowered.com" },
       { protocol: "https", hostname: "*.steamstatic.com" },
       { protocol: "https", hostname: "*.steampowered.com" },
+      { protocol: "https", hostname: "buvxpacbzyfmirxsvvgb.supabase.co" },
+      { protocol: "https", hostname: "*.supabase.co" },
     ],
     minimumCacheTTL: 86400, // cache optimized images for 24h
     formats: ["image/webp", "image/avif"],

@@ -5,6 +5,8 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { CartItem } from "@/components/Navbar";
+import { useAuth } from "@/contexts/AuthContext";
+import { supabase } from "@/utils/supabase";
 
 const WHATSAPP_NUMBER = "94XXXXXXXXX"; // replace with your WhatsApp number
 
@@ -23,18 +25,97 @@ function parseLKR(formatted: string): number {
 }
 
 export default function CheckoutPage() {
+  const { user } = useAuth();
   const [cart, setCart] = useState<CartItem[]>([]);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [validating, setValidating] = useState(true);
+  const [validationError, setValidationError] = useState<string | null>(null);
+  const [priceNotice, setPriceNotice] = useState<string | null>(null);
+  const [exchangeRate, setExchangeRate] = useState<number>(305);
+  const [validatedItems, setValidatedItems] = useState<any[]>([]);
+
+  const validateCart = async (currentCart: CartItem[]) => {
+    if (currentCart.length === 0) {
+      setValidating(false);
+      setValidatedItems([]);
+      return;
+    }
+    setValidating(true);
+    setValidationError(null);
+    try {
+      const res = await fetch("/api/checkout/validate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          items: currentCart.map((item) => ({ id: item.id, name: item.name })),
+        }),
+      });
+
+      if (!res.ok) {
+        const errData = await res.json();
+        throw new Error(errData.error || "Failed to validate latest prices.");
+      }
+
+      const data = await res.json();
+      if (data.success && data.items) {
+        let changed = false;
+        const updatedCart = currentCart.map((item) => {
+          const matched = data.items.find((vi: any) => vi.id === item.id);
+          if (matched) {
+            if (item.priceFormatted !== matched.priceFormatted) {
+              changed = true;
+            }
+            return {
+              ...item,
+              priceFormatted: matched.priceFormatted, // monthly installment
+            };
+          }
+          return item;
+        });
+
+        if (changed) {
+          setPriceNotice("Some prices adjusted to match the latest Steam LK regional rates.");
+        } else {
+          setPriceNotice("All prices verified & synchronized with Steam Store in real-time.");
+        }
+
+        setCart(updatedCart);
+        setValidatedItems(data.items);
+        setExchangeRate(data.exchangeRate || 305);
+        localStorage.setItem("gv_cart", JSON.stringify(updatedCart));
+      }
+    } catch (err: any) {
+      console.error("[Checkout Validation Error]:", err);
+      setValidationError(err.message || "Unable to sync prices with Steam Store. Please try again.");
+    } finally {
+      setValidating(false);
+    }
+  };
 
   useEffect(() => {
+    let initialCart: CartItem[] = [];
     try {
-      setCart(JSON.parse(localStorage.getItem("gv_cart") ?? "[]"));
+      initialCart = JSON.parse(localStorage.getItem("gv_cart") ?? "[]");
+      setCart(initialCart);
     } catch {}
+
+    if (initialCart.length > 0) {
+      validateCart(initialCart);
+    } else {
+      setValidating(false);
+    }
+
     const onUpdate = () => {
-      try { setCart(JSON.parse(localStorage.getItem("gv_cart") ?? "[]")); } catch {}
+      try {
+        const newCart = JSON.parse(localStorage.getItem("gv_cart") ?? "[]");
+        // Only run validation if the cart array has changed in length
+        // to prevent duplicate validation triggers
+        setCart(newCart);
+        validateCart(newCart);
+      } catch {}
     };
     window.addEventListener("gv-cart-updated", onUpdate);
     return () => window.removeEventListener("gv-cart-updated", onUpdate);
@@ -43,11 +124,31 @@ export default function CheckoutPage() {
   const removeItem = (id: number) => {
     const updated = cart.filter((c) => c.id !== id);
     localStorage.setItem("gv_cart", JSON.stringify(updated));
+    setCart(updated);
     window.dispatchEvent(new Event("gv-cart-updated"));
+    validateCart(updated);
   };
 
-  const subtotalLKR = cart.reduce((acc, item) => acc + parseLKR(item.priceFormatted) * 3, 0);
-  const { installment, total: grandTotal } = cart.length > 0 ? getKokoInstallment(subtotalLKR) : { installment: 0, total: 0 };
+  // Base game price in LKR (sum of raw priceUsd * exchangeRate for each item)
+  const baseLkrTotal = validatedItems.reduce((acc, item) => acc + (item.priceUsd * exchangeRate), 0);
+  
+  // Total profit markup across all items
+  const serviceFeeTotal = validatedItems.reduce((acc, item) => {
+    const baseLkr = item.priceUsd * exchangeRate;
+    return acc + Math.max(1000, baseLkr * 0.10);
+  }, 0);
+
+  // Subtotal (Base + Profit)
+  const subtotalLKR = baseLkrTotal + serviceFeeTotal;
+
+  // Koko Gateway Fee (14% of subtotal)
+  const gatewayFeeTotal = subtotalLKR * 0.14;
+
+  // Grand Total (Math.round to match totalLkr from API)
+  const grandTotal = Math.round(subtotalLKR + gatewayFeeTotal);
+
+  // Monthly Installment
+  const installment = grandTotal / 3;
 
   const buildWhatsAppMessage = () => {
     const lines = [
@@ -70,9 +171,29 @@ export default function CheckoutPage() {
     return encodeURIComponent(lines.join("\n"));
   };
 
-  const handleOrder = (e: React.FormEvent) => {
+  const handleOrder = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name || !phone || cart.length === 0) return;
+
+    // Save order to Supabase if user is signed in
+    if (user) {
+      try {
+        await supabase.from("orders").insert({
+          user_id: user.id,
+          items: cart.map(c => ({ id: c.id, name: c.name, priceFormatted: c.priceFormatted })),
+          grand_total: Math.round(grandTotal),
+          installment: Math.round(installment),
+          status: "pending",
+          customer_name: name,
+          customer_phone: phone,
+          customer_email: email || null,
+        });
+      } catch {
+        // Non-fatal: still open WhatsApp even if save fails
+        console.error("[Checkout] Failed to save order to database.");
+      }
+    }
+
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${buildWhatsAppMessage()}`;
     window.open(url, "_blank");
     setSubmitted(true);
@@ -85,6 +206,104 @@ export default function CheckoutPage() {
     border: "1px solid rgba(255,255,255,0.05)",
     borderRadius: 16,
   } as const;
+
+  if (validating) {
+    return (
+      <div style={{ minHeight: "100vh", backgroundColor: "#070709" }}>
+        <Navbar />
+        <main className="max-w-5xl mx-auto px-4 py-24 flex flex-col items-center justify-center gap-6">
+          <div className="relative w-80 p-6 rounded-2xl overflow-hidden"
+            style={{
+              background: "linear-gradient(160deg,#0d0d10,#080809)",
+              border: "1px solid rgba(244,255,0,0.15)",
+              boxShadow: "0 0 35px rgba(244,255,0,0.03)",
+            }}
+          >
+            {/* Top scanning accent */}
+            <div className="absolute top-0 left-0 right-0 h-[2px]" 
+              style={{
+                background: "linear-gradient(90deg,transparent,#f4ff00,transparent)",
+              }} 
+            />
+
+            {/* Micro-telemetry */}
+            <div className="flex flex-col gap-4 text-center">
+              <div className="flex justify-between items-center text-[9px] tracking-widest text-gray-500 font-bold" style={{ fontFamily: "var(--font-bc)" }}>
+                <span>SYS.LOC: CHECKOUT_VAL</span>
+                <span>STATE: RUNNING</span>
+              </div>
+
+              {/* Glowing core */}
+              <div className="relative mx-auto w-12 h-12 flex items-center justify-center">
+                <div className="absolute inset-0 rounded-full border border-dashed border-cyan-500/30 animate-spin" />
+                <div className="absolute inset-2 rounded-full border border-yellow-400/20" />
+                <div className="w-2 h-2 rounded-full bg-[#f4ff00] blur-[2px] animate-pulse" />
+              </div>
+
+              <div className="space-y-1.5 mt-2">
+                <p className="text-[11px] font-black uppercase tracking-[0.18em]" style={{ color: "#f4ff00", fontFamily: "var(--font-bc)" }}>
+                  VERIFYING LATEST PRICES
+                </p>
+                <p className="text-[9px] uppercase tracking-widest text-gray-400 font-bold" style={{ fontFamily: "var(--font-barlow)" }}>
+                  Contacting Steam Regional CDN...
+                </p>
+              </div>
+            </div>
+          </div>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
+  if (validationError) {
+    return (
+      <div style={{ minHeight: "100vh", backgroundColor: "#070709" }}>
+        <Navbar />
+        <main className="max-w-5xl mx-auto px-4 py-24 flex flex-col items-center justify-center gap-6">
+          <div className="max-w-md w-full p-6 rounded-2xl overflow-hidden text-center space-y-5 relative"
+            style={{
+              background: "linear-gradient(160deg,#0d0d10,#080809)",
+              border: "1px solid rgba(239,68,68,0.25)",
+              boxShadow: "0 0 35px rgba(239,68,68,0.04)",
+            }}
+          >
+            {/* Top red accent */}
+            <div className="absolute top-0 left-0 right-0 h-[2px] bg-red-500" />
+
+            <div className="text-4xl">⚠️</div>
+            
+            <div className="space-y-1.5">
+              <h2 className="text-sm font-black uppercase tracking-[0.15em] text-red-400" style={{ fontFamily: "var(--font-bc)" }}>
+                VERIFICATION FAILURE
+              </h2>
+              <p className="text-xs text-gray-400 leading-relaxed font-semibold">
+                {validationError}
+              </p>
+            </div>
+
+            <div className="flex gap-4 justify-center pt-2">
+              <button
+                onClick={() => validateCart(cart)}
+                className="px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest bg-red-500/10 text-red-400 hover:bg-red-500/20 transition-all border border-red-500/30 cursor-pointer"
+                style={{ fontFamily: "var(--font-bc)" }}
+              >
+                RETRY SCAN
+              </button>
+              <Link
+                href="/"
+                className="px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest bg-white/5 text-white hover:bg-white/10 transition-all border border-white/10"
+                style={{ fontFamily: "var(--font-bc)" }}
+              >
+                BACK TO STORE
+              </Link>
+            </div>
+          </div>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
 
   return (
     <div style={{ minHeight: "100vh", backgroundColor: "#070709" }}>
@@ -106,6 +325,30 @@ export default function CheckoutPage() {
             ← STORE
           </Link>
         </div>
+
+        {/* Live Price Synchronization Notice */}
+        {priceNotice && (
+          <div className="mb-6 p-3.5 rounded-xl flex items-center justify-between gap-3 text-xs font-bold uppercase tracking-wider relative overflow-hidden"
+            style={{
+              background: "rgba(0, 200, 255, 0.04)",
+              border: "1px solid rgba(0, 200, 255, 0.25)",
+              color: "#00c8ff",
+              fontFamily: "var(--font-bc)",
+            }}
+          >
+            <div className="flex items-center gap-2">
+              <span className="animate-pulse">📡</span>
+              <span>{priceNotice}</span>
+            </div>
+            <button 
+              type="button"
+              onClick={() => setPriceNotice(null)} 
+              className="text-gray-500 hover:text-white transition-colors cursor-pointer"
+            >
+              ✕
+            </button>
+          </div>
+        )}
 
         {cart.length === 0 && !submitted ? (
           <div className="flex flex-col items-center justify-center py-24 gap-5">
@@ -156,7 +399,7 @@ export default function CheckoutPage() {
                       </div>
                       <button
                         onClick={() => removeItem(item.id)}
-                        className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition-colors hover:bg-red-500/10"
+                        className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition-colors hover:bg-red-500/10 cursor-pointer"
                         style={{ border: "1px solid rgba(255,255,255,0.07)", color: "rgba(255,255,255,0.25)" }}
                         title="Remove"
                       >
@@ -204,7 +447,7 @@ export default function CheckoutPage() {
 
                   <button
                     type="submit"
-                    className="w-full py-3.5 mt-2 rounded-xl font-black uppercase tracking-widest text-sm flex items-center justify-center gap-2 transition-all"
+                    className="w-full py-3.5 mt-2 rounded-xl font-black uppercase tracking-widest text-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
                     style={{
                       fontFamily: "var(--font-bc)",
                       background: "linear-gradient(135deg,#25D366,#128C7E)",
@@ -233,9 +476,9 @@ export default function CheckoutPage() {
                   {/* Koko breakdown */}
                   <div className="space-y-3">
                     {[
-                      { label: "SUBTOTAL (LKR)", val: fmt(subtotalLKR), dim: true },
-                      { label: "SERVICE FEE (10%)", val: fmt(subtotalLKR * 0.10), dim: true },
-                      { label: "KOKO GATEWAY (14%)", val: fmt(subtotalLKR * 1.10 * 0.14), dim: true },
+                      { label: "SUBTOTAL (LKR)", val: fmt(baseLkrTotal), dim: true },
+                      { label: "SERVICE FEE (10% MIN. RS. 1,000)", val: fmt(serviceFeeTotal), dim: true },
+                      { label: "KOKO GATEWAY (14%)", val: fmt(gatewayFeeTotal), dim: true },
                     ].map(({ label, val, dim }) => (
                       <div key={label} className="flex items-center justify-between">
                         <span className="text-xs font-black uppercase tracking-[0.06em]" style={{ color: dim ? "rgba(255,255,255,0.25)" : "rgba(244,255,0,0.8)", fontFamily: "var(--font-bc)" }}>{label}</span>

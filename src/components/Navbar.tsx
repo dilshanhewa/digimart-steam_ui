@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import AuthModal from "./AuthModal";
+import { useAuth } from "@/contexts/AuthContext";
 
 const MAX_RECENT = 8;
 const STORAGE_KEY = "gv_recent_searches";
@@ -29,18 +30,15 @@ export interface CartItem {
   priceFormatted: string;
 }
 
-interface ActiveUser {
-  name: string;
-  rank: string;
-}
-
 export default function Navbar() {
+  const { user, signOut } = useAuth();
+
   const [query, setQuery]             = useState("");
   const [suggestions, setSuggestions] = useState<Suggestion[]>([]);
   const [recent, setRecent]           = useState<string[]>([]);
   const [focused, setFocused]         = useState(false);
   const router   = useRouter();
-  
+
   // Refs
   const inputRef = useRef<HTMLInputElement>(null);
   const dropRef  = useRef<HTMLDivElement>(null);
@@ -51,7 +49,6 @@ export default function Navbar() {
   // Dynamic Ecommerce States
   const [cartItems, setCartItems]     = useState<CartItem[]>([]);
   const [showCartDrop, setShowCartDrop] = useState(false);
-  const [user, setUser]               = useState<ActiveUser | null>(null);
   const [showUserDrop, setShowUserDrop] = useState(false);
   const [showLoginModal, setShowLoginModal] = useState(false);
 
@@ -66,28 +63,15 @@ export default function Navbar() {
         setCartItems([]);
       }
     };
-    const syncUser = () => {
-      try {
-        const u = localStorage.getItem("gv_user");
-        setUser(u ? JSON.parse(u) : null);
-      } catch {
-        setUser(null);
-      }
-    };
 
     syncCart();
-    syncUser();
 
     window.addEventListener("gv-cart-updated", syncCart);
-    window.addEventListener("gv-user-updated", syncUser);
-    window.addEventListener("storage", () => {
-      syncCart();
-      syncUser();
-    });
+    window.addEventListener("storage", syncCart);
 
     return () => {
       window.removeEventListener("gv-cart-updated", syncCart);
-      window.removeEventListener("gv-user-updated", syncUser);
+      window.removeEventListener("storage", syncCart);
     };
   }, []);
 
@@ -151,12 +135,14 @@ export default function Navbar() {
     router.push("/checkout");
   }
 
-  function handleLogout() {
-    localStorage.removeItem("gv_user");
-    setUser(null);
+  async function handleLogout() {
     setShowUserDrop(false);
-    window.dispatchEvent(new Event("gv-user-updated"));
+    await signOut();
   }
+
+  const displayName = user
+    ? (user.displayName || user.email?.split("@")[0].toUpperCase() || "RUNNER")
+    : null;
 
   const showDrop = focused && (suggestions.length > 0 || recent.length > 0);
 
@@ -286,7 +272,7 @@ export default function Navbar() {
 
         {/* ── Nav Links, Cart, Account ──────────────────────────────────── */}
         <div className="flex items-center gap-4 shrink-0">
-          
+
           <Link href="/shop"
             className="hidden md:block text-xs font-black uppercase tracking-widest text-gray-400 transition-colors"
             style={{fontFamily:'var(--font-bc)'}}
@@ -295,7 +281,7 @@ export default function Navbar() {
             Browse Store
           </Link>
 
-          {/* 🛒 Cart Dropper Anchor */}
+          {/* Cart Dropper Anchor */}
           <div ref={cartRef} className="relative">
             <button onClick={() => { setShowCartDrop(!showCartDrop); setShowUserDrop(false); }}
               className="flex items-center gap-2 px-3 py-2 rounded-xl border transition-all duration-200"
@@ -364,7 +350,7 @@ export default function Navbar() {
             )}
           </div>
 
-          {/* 👤 Account Menu / Login Anchor */}
+          {/* Account Menu / Login Anchor */}
           <div ref={userRef} className="relative">
             {user ? (
               <button onClick={() => { setShowUserDrop(!showUserDrop); setShowCartDrop(false); }}
@@ -374,7 +360,7 @@ export default function Navbar() {
                   borderColor: showUserDrop ? "#f4ff00" : "rgba(255,255,255,0.08)",
                 }}>
                 <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" style={{boxShadow: "0 0 6px #4ade80"}} />
-                <span className="text-xs font-black text-gray-200 uppercase tracking-widest" style={{fontFamily:'var(--font-bc)'}}>{user.name}</span>
+                <span className="text-xs font-black text-gray-200 uppercase tracking-widest" style={{fontFamily:'var(--font-bc)'}}>{displayName}</span>
                 <span className="text-[10px] text-gray-600">▼</span>
               </button>
             ) : (
@@ -395,16 +381,18 @@ export default function Navbar() {
                   <p className="text-xs font-black uppercase tracking-[0.1em] text-[#f4ff00]" style={{fontFamily:'var(--font-bc)'}}>
                     // USER TERMINAL SECURE
                   </p>
-                  <p className="text-[10px] text-gray-500 font-extrabold mt-1 uppercase" style={{fontFamily:'var(--font-bc)'}}>ROLE: {user.rank}</p>
+                  <p className="text-[10px] text-gray-500 font-extrabold mt-1 uppercase truncate" style={{fontFamily:'var(--font-bc)'}}>{user.email}</p>
                 </div>
 
                 <div className="p-2 space-y-1 text-xs">
-                  <button className="w-full text-left px-3 py-2 text-gray-300 hover:text-[#f4ff00] hover:bg-white/[0.02] transition-all rounded-lg font-semibold flex items-center gap-2">
+                  <Link href="/account" onClick={() => setShowUserDrop(false)}
+                    className="w-full text-left px-3 py-2 text-gray-300 hover:text-[#f4ff00] hover:bg-white/[0.02] transition-all rounded-lg font-semibold flex items-center gap-2">
                     <span>📡</span> <span>USER CONSOLE</span>
-                  </button>
-                  <button className="w-full text-left px-3 py-2 text-gray-300 hover:text-[#f4ff00] hover:bg-white/[0.02] transition-all rounded-lg font-semibold flex items-center gap-2">
+                  </Link>
+                  <Link href="/orders" onClick={() => setShowUserDrop(false)}
+                    className="w-full text-left px-3 py-2 text-gray-300 hover:text-[#f4ff00] hover:bg-white/[0.02] transition-all rounded-lg font-semibold flex items-center gap-2">
                     <span>⛓️</span> <span>PAYMENT LOGS</span>
-                  </button>
+                  </Link>
                   <button onClick={handleLogout}
                     className="w-full text-left px-3 py-2 text-red-400 hover:text-red-300 hover:bg-red-500/[0.05] transition-all rounded-lg font-bold flex items-center gap-2"
                     style={{borderTop: "1px solid rgba(255,255,255,0.03)", marginTop: 4}}>
@@ -415,8 +403,6 @@ export default function Navbar() {
             )}
           </div>
 
-
-
         </div>
 
       </div>
@@ -425,10 +411,7 @@ export default function Navbar() {
       {showLoginModal && (
         <AuthModal
           onClose={() => setShowLoginModal(false)}
-          onSuccess={(u) => {
-            setUser(u);
-            setShowLoginModal(false);
-          }}
+          onSuccess={() => setShowLoginModal(false)}
         />
       )}
 
