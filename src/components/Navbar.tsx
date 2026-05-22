@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import AuthModal from "./AuthModal";
 
 const MAX_RECENT = 8;
 const STORAGE_KEY = "gv_recent_searches";
@@ -53,12 +54,6 @@ export default function Navbar() {
   const [user, setUser]               = useState<ActiveUser | null>(null);
   const [showUserDrop, setShowUserDrop] = useState(false);
   const [showLoginModal, setShowLoginModal] = useState(false);
-  
-  // Login input states
-  const [usernameInput, setUsernameInput] = useState("");
-  const [passwordInput, setPasswordInput] = useState("");
-  const [isAuthorizing, setIsAuthorizing] = useState(false);
-  const [authLogs, setAuthLogs]           = useState<string[]>([]);
 
   // Synchronize dynamic client-side states
   useEffect(() => {
@@ -152,43 +147,8 @@ export default function Navbar() {
   }
 
   function handleCheckout() {
-    setIsAuthorizing(true);
     setShowCartDrop(false);
-    
-    // Cyberpunk simulated purchase flow
-    const audio = new Audio("data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YQQAAAAAAA== ");
-    audio.play().catch(() => {});
-
-    setTimeout(() => {
-      localStorage.setItem("gv_cart", "[]");
-      setCartItems([]);
-      setIsAuthorizing(false);
-      window.dispatchEvent(new Event("gv-cart-updated"));
-      alert("/// TRANSACTION GRANTED ::: SECURE NODE CONFIRMED. DECK CHARGED SUCCESSFULLY VIA KOKO BNPL GATEWAY.");
-    }, 1500);
-  }
-
-  // Auth Interactions
-  function handleLogin(e: React.FormEvent) {
-    e.preventDefault();
-    if (!usernameInput.trim()) return;
-    setIsAuthorizing(true);
-    setAuthLogs(["SYS_NET: ESTABLISHING SECURE PORTAL...", "SYS_NET: DECRYPTING TRANSACTION CREDENTIALS..."]);
-    
-    setTimeout(() => {
-      setAuthLogs(prev => [...prev, "SYS_AUTH: CHECKING ACCESS TOKENS...", "SYS_AUTH: DECK SIGNATURE VALIDATED."]);
-      setTimeout(() => {
-        const u = { name: usernameInput.trim().toUpperCase(), rank: "ELITE RUNNER" };
-        localStorage.setItem("gv_user", JSON.stringify(u));
-        setUser(u);
-        setIsAuthorizing(false);
-        setShowLoginModal(false);
-        setUsernameInput("");
-        setPasswordInput("");
-        setAuthLogs([]);
-        window.dispatchEvent(new Event("gv-user-updated"));
-      }, 1000);
-    }, 1000);
+    router.push("/checkout");
   }
 
   function handleLogout() {
@@ -394,9 +354,9 @@ export default function Navbar() {
 
                 {cartItems.length > 0 && (
                   <div className="p-4 bg-black/40 space-y-2.5" style={{borderTop: '1px solid rgba(255,255,255,0.03)'}}>
-                    <button onClick={handleCheckout} disabled={isAuthorizing}
+                    <button onClick={handleCheckout}
                       className="btn-epic w-full py-3 text-xs justify-center font-black rounded-lg">
-                      {isAuthorizing ? "SYNCHRONIZING..." : "ACCESS KOKO BNPL GATEWAY"}
+                      ACCESS KOKO BNPL GATEWAY
                     </button>
                   </div>
                 )}
@@ -461,90 +421,15 @@ export default function Navbar() {
 
       </div>
 
-      {/* ── Floating Cyberpunk Login Modal ──────────────────────────────── */}
+      {/* ── Auth Modal ──────────────────────────────────────────────────── */}
       {showLoginModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
-          <div className="w-full max-w-md p-6 rounded-2xl relative overflow-hidden text-left"
-            style={{
-              background: '#0d0d0f',
-              border: '1px solid rgba(244,255,0,0.25)',
-              boxShadow: '0 0 40px rgba(244,255,0,0.15)',
-            }}>
-            
-            {/* Top yellow tech strip */}
-            <div className="absolute top-0 left-0 right-0 h-1 bg-[#f4ff00]" />
-
-            <div className="flex justify-between items-center mb-6">
-              <h3 className="text-lg font-black uppercase tracking-[0.1em] text-white" style={{fontFamily:'var(--font-bc)'}}>
-                <span className="text-[#f4ff00] font-black">// </span>SYS_CREDENTIAL_DECK
-              </h3>
-              <button onClick={() => { setShowLoginModal(false); setAuthLogs([]); }} className="text-gray-500 hover:text-white transition-colors text-sm">✕</button>
-            </div>
-
-            <form onSubmit={handleLogin} className="space-y-4">
-              <div>
-                <label className="block text-[11px] font-black text-[#f4ff00] uppercase tracking-wider mb-1.5" style={{fontFamily:'var(--font-bc)'}}>
-                  RUNNER CODENAME
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={usernameInput}
-                  onChange={e => setUsernameInput(e.target.value)}
-                  placeholder="e.g. NEO_RUNNER"
-                  className="w-full px-4 py-2.5 text-sm text-white rounded-xl focus:outline-none"
-                  style={{
-                    background: '#060608',
-                    border: '1px solid rgba(255,255,255,0.06)',
-                    fontFamily: 'var(--font-barlow)',
-                  }}
-                />
-              </div>
-
-              <div>
-                <label className="block text-[11px] font-black text-[#f4ff00] uppercase tracking-wider mb-1.5" style={{fontFamily:'var(--font-bc)'}}>
-                  SECURITY DECK PASSKEY
-                </label>
-                <input
-                  type="password"
-                  required
-                  value={passwordInput}
-                  onChange={e => setPasswordInput(e.target.value)}
-                  placeholder="••••••••••••"
-                  className="w-full px-4 py-2.5 text-sm text-white rounded-xl focus:outline-none"
-                  style={{
-                    background: '#060608',
-                    border: '1px solid rgba(255,255,255,0.06)',
-                    fontFamily: 'var(--font-barlow)',
-                  }}
-                />
-              </div>
-
-              {authLogs.length > 0 && (
-                <div className="p-3.5 rounded-xl space-y-1.5 text-[10px]" style={{
-                  background: 'rgba(244,255,0,0.02)',
-                  border: '1px solid rgba(244,255,0,0.08)',
-                  fontFamily: 'var(--font-bc)',
-                  letterSpacing: '0.05em',
-                  color: 'rgba(244,255,0,0.7)',
-                }}>
-                  {authLogs.map((log, i) => (
-                    <div key={i} className="flex gap-1.5">
-                      <span className="text-gray-600">❯</span>
-                      <span className="font-extrabold">{log}</span>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              <button type="submit" disabled={isAuthorizing}
-                className="btn-epic w-full py-3.5 text-sm font-black justify-center rounded-xl mt-6">
-                {isAuthorizing ? "SYS_AUTHORIZING..." : "ACCESS RUNNER DECK"}
-              </button>
-            </form>
-
-          </div>
-        </div>
+        <AuthModal
+          onClose={() => setShowLoginModal(false)}
+          onSuccess={(u) => {
+            setUser(u);
+            setShowLoginModal(false);
+          }}
+        />
       )}
 
       {/* Thin yellow scan line below navbar */}
