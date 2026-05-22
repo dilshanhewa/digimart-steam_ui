@@ -60,7 +60,7 @@ hr { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
 <div class="container">
 
 <h1>gaming_store — Complete Call Flow &amp; Architecture Documentation</h1>
-<p class="subtitle">Generated from graphify knowledge graph: 511 nodes, 724 edges, 28 communities. Commit: 48ee32c</p>
+<p class="subtitle">Generated from graphify knowledge graph: 559 nodes, 805 edges, 28 communities. Commit: 8e6fbf8</p>
 
 <div class="nav">
     <a href="#overview">Architecture Overview</a>
@@ -93,11 +93,11 @@ flowchart LR
     class BUILD_GRAPH_321CBB04 module;
     CLI_SKILLS_9964CBB8("CLI &amp; Skill Installers<br/><small>114 nodes</small>")
     class CLI_SKILLS_9964CBB8 module;
-    SERVE_API_35EC8E86("Serving API<br/><small>204 nodes</small>")
+    SERVE_API_35EC8E86("Serving API<br/><small>259 nodes</small>")
     class SERVE_API_35EC8E86 module;
-    COMMUNITY_1_3073A0DB("Community 1<br/><small>60 nodes</small>")
+    COMMUNITY_1_3073A0DB("Community 1<br/><small>52 nodes</small>")
     class COMMUNITY_1_3073A0DB module;
-    COMMUNITY_4_AC2DC2A9("Community 4<br/><small>37 nodes</small>")
+    COMMUNITY_4_AC2DC2A9("Community 4<br/><small>38 nodes</small>")
     class COMMUNITY_4_AC2DC2A9 module;
     COMMUNITY_17_648F8D7C("Community 17<br/><small>5 nodes</small>")
     class COMMUNITY_17_648F8D7C module;
@@ -115,11 +115,11 @@ flowchart LR
     class COMMUNITY_25_B1CFFD78 module;
     COMMUNITY_26_029F571A("Community 26<br/><small>1 nodes</small>")
     class COMMUNITY_26_029F571A module;
-    SERVE_API_35EC8E86 -->|imports x15| COMMUNITY_1_3073A0DB
-    COMMUNITY_4_AC2DC2A9 -->|imports x10| SERVE_API_35EC8E86
-    COMMUNITY_4_AC2DC2A9 -->|imports x6| COMMUNITY_1_3073A0DB
+    COMMUNITY_4_AC2DC2A9 -->|imports x12| SERVE_API_35EC8E86
+    COMMUNITY_1_3073A0DB -->|imports x11| SERVE_API_35EC8E86
+    SERVE_API_35EC8E86 -->|imports x8| COMMUNITY_1_3073A0DB
+    COMMUNITY_4_AC2DC2A9 -->|imports x4| COMMUNITY_1_3073A0DB
     SERVE_API_35EC8E86 -->|contains x2| COMMUNITY_4_AC2DC2A9
-    COMMUNITY_1_3073A0DB -->|imports| SERVE_API_35EC8E86
     SERVE_API_35EC8E86 -->|contains| EXTRACT_PIPELINE_5F350230
     classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
     classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
@@ -137,7 +137,7 @@ flowchart LR
     <h4>Architecture Layers</h4>
     <table style="width:100%;font-size:0.85rem;">
       <tr><th>Layer</th><th>Nodes</th><th>Communities</th></tr>
-      <tr><td>Extraction Pipeline</td><td>13</td><td><code>13</code></td></tr><tr><td>Graph Build</td><td>66</td><td><code>9, 10, 15, 16, 18</code></td></tr><tr><td>CLI &amp; Skill Installers</td><td>114</td><td><code>3, 5, 11, 14, 19, 27</code></td></tr><tr><td>Serving API</td><td>204</td><td><code>0, 2, 6, 7, 8, 12</code></td></tr><tr><td>Community 1</td><td>60</td><td><code>1</code></td></tr><tr><td>Community 4</td><td>37</td><td><code>4</code></td></tr><tr><td>Community 17</td><td>5</td><td><code>17</code></td></tr><tr><td>Community 20</td><td>2</td><td><code>20</code></td></tr><tr><td>Community 21</td><td>2</td><td><code>21</code></td></tr><tr><td>Community 22</td><td>2</td><td><code>22</code></td></tr><tr><td>Community 23</td><td>2</td><td><code>23</code></td></tr><tr><td>Community 24</td><td>2</td><td><code>24</code></td></tr><tr><td>Community 25</td><td>1</td><td><code>25</code></td></tr><tr><td>Community 26</td><td>1</td><td><code>26</code></td></tr>
+      <tr><td>Extraction Pipeline</td><td>13</td><td><code>13</code></td></tr><tr><td>Graph Build</td><td>66</td><td><code>9, 10, 15, 16, 18</code></td></tr><tr><td>CLI &amp; Skill Installers</td><td>114</td><td><code>3, 5, 11, 14, 19, 27</code></td></tr><tr><td>Serving API</td><td>259</td><td><code>0, 12, 2, 6, 7, 8</code></td></tr><tr><td>Community 1</td><td>52</td><td><code>1</code></td></tr><tr><td>Community 4</td><td>38</td><td><code>4</code></td></tr><tr><td>Community 17</td><td>5</td><td><code>17</code></td></tr><tr><td>Community 20</td><td>2</td><td><code>20</code></td></tr><tr><td>Community 21</td><td>2</td><td><code>21</code></td></tr><tr><td>Community 22</td><td>2</td><td><code>22</code></td></tr><tr><td>Community 23</td><td>2</td><td><code>23</code></td></tr><tr><td>Community 24</td><td>2</td><td><code>24</code></td></tr><tr><td>Community 25</td><td>1</td><td><code>25</code></td></tr><tr><td>Community 26</td><td>1</td><td><code>26</code></td></tr>
     </table>
   </div>
   <div class="card">
@@ -149,12 +149,12 @@ flowchart LR
   <div class="card">
     <h4>Graph Report Highlights</h4>
     <ul>
-      <li>511 nodes · 724 edges · 28 communities (22 shown, 6 thin omitted)</li>
-      <li>Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 13 edges (avg confidence: 0.8)</li>
+      <li>559 nodes · 805 edges · 28 communities (22 shown, 6 thin omitted)</li>
+      <li>Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 15 edges (avg confidence: 0.8)</li>
       <li>Token cost: 0 input · 0 output</li>
-      <li>1. `getSteamHeaderUrl()` - 18 edges</li>
-      <li>2. `fetch()` - 17 edges</li>
-      <li>3. `compilerOptions` - 16 edges</li>
+      <li>1. `getSteamHeaderUrl()` - 20 edges</li>
+      <li>2. `fetch()` - 19 edges</li>
+      <li>3. `supabase` - 18 edges</li>
     </ul>
   </div>
 </div>
@@ -1044,12 +1044,12 @@ flowchart LR
 
 <!-- ====== 5. Serving API ====== -->
 <h2 id="serve-api">5. Serving API</h2>
-<p>Serving API groups implementation around api, components, payment, koko, mostly in KNOWLEDGE.md, kokopay/koko-payment-api-docs.md, src/components/SearchClient.tsx. This section covers 204 nodes and 332 internal edges; the diagram shows only representative relationships to stay readable.</p>
+<p>Serving API groups implementation around api, app, components, pagetsx, mostly in KNOWLEDGE.md, kokopay/koko-payment-api-docs.md, src/components/SearchClient.tsx. This section covers 259 nodes and 429 internal edges; the diagram shows only representative relationships to stay readable.</p>
 
 <div class="mermaid">
 %%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
 flowchart LR
-    %% Section: Serving API (204 nodes, 332 edges)
+    %% Section: Serving API (259 nodes, 429 edges)
     subgraph serve_api_email_worker_src_templates_ts_9f01839e["email-worker/src/templates.ts"]
         src_templates_render_1f8baf34("render()<br/><small>email-worker/src/templates.ts</small>")
         src_templates_signuptemplate_c1085739("signupTemplate()<br/><small>email-worker/src/templates.ts</small>")
@@ -1093,7 +1093,7 @@ flowchart LR
     src_types_game_ts_68711cb1 -->|imports| src_app_page_tsx_72040640
     types_game_gameitem_6f6c6d58 -->|imports| src_app_page_tsx_72040640
     src_app_page_tsx_72040640 -->|imports| utils_images_getsteamheaderurl_cb80f96b
-    %% Omitted for readability: 186 nodes, 0 edges
+    %% Omitted for readability: 241 nodes, 0 edges
     class src_templates_render_1f8baf34 function;
     class src_templates_signuptemplate_c1085739 function;
     class src_templates_recoverytemplate_6ee8103b function;
@@ -1138,7 +1138,7 @@ flowchart LR
   <td><code>game.ts</code><br><small style="color:var(--muted)">src/types/game.ts</small></td>
   <td><span class="tag tag-class">Module</span></td>
   <td>External entry / no inbound edge</td>
-  <td><code>LazyGenreSection.tsx</code><br><small style="color:var(--muted)">src/components/LazyGenreSection.tsx</small><br><code>page.tsx</code><br><small style="color:var(--muted)">src/app/page.tsx</small><br><code>priceEngine.ts</code><br><small style="color:var(--muted)">src/utils/priceEngine.ts</small><br>+5 more</td>
+  <td><code>LazyGenreSection.tsx</code><br><small style="color:var(--muted)">src/components/LazyGenreSection.tsx</small><br><code>page.tsx</code><br><small style="color:var(--muted)">src/app/page.tsx</small><br><code>priceEngine.ts</code><br><small style="color:var(--muted)">src/utils/priceEngine.ts</small><br>+6 more</td>
   <td>Module file in src/types/game.ts.</td>
 </tr>
 <tr>
@@ -1146,7 +1146,7 @@ flowchart LR
   <td><code>GameItem</code><br><small style="color:var(--muted)">src/types/game.ts</small></td>
   <td><span class="tag tag-class">Class</span></td>
   <td>External entry / no inbound edge</td>
-  <td><code>LazyGenreSection.tsx</code><br><small style="color:var(--muted)">src/components/LazyGenreSection.tsx</small><br><code>page.tsx</code><br><small style="color:var(--muted)">src/app/page.tsx</small><br><code>priceEngine.ts</code><br><small style="color:var(--muted)">src/utils/priceEngine.ts</small><br>+5 more</td>
+  <td><code>LazyGenreSection.tsx</code><br><small style="color:var(--muted)">src/components/LazyGenreSection.tsx</small><br><code>page.tsx</code><br><small style="color:var(--muted)">src/app/page.tsx</small><br><code>priceEngine.ts</code><br><small style="color:var(--muted)">src/utils/priceEngine.ts</small><br>+6 more</td>
   <td>GameItem node in src/types/game.ts.</td>
 </tr>
 <tr>
@@ -1199,14 +1199,30 @@ flowchart LR
 </tr>
 <tr>
   <td>9</td>
-  <td><code>route.ts</code><br><small style="color:var(--muted)">api/search/route.ts</small></td>
+  <td><code>route.ts</code><br><small style="color:var(--muted)">admin/sync/route.ts</small></td>
   <td><span class="tag tag-endpoint">API</span></td>
   <td><code>game.ts</code><br><small style="color:var(--muted)">src/types/game.ts</small><br><code>GameItem</code><br><small style="color:var(--muted)">src/types/game.ts</small></td>
-  <td><code>getSteamHeaderUrl()</code><br><small style="color:var(--muted)">src/utils/images.ts</small><br><code>images.ts</code><br><small style="color:var(--muted)">src/utils/images.ts</small><br><code>priceEngine.ts</code><br><small style="color:var(--muted)">src/utils/priceEngine.ts</small><br>+1 more</td>
-  <td>Module file in api/search/route.ts.</td>
+  <td><code>adminAuth.ts</code><br><small style="color:var(--muted)">src/utils/adminAuth.ts</small><br><code>getSteamHeaderUrl()</code><br><small style="color:var(--muted)">src/utils/images.ts</small><br><code>images.ts</code><br><small style="color:var(--muted)">src/utils/images.ts</small><br>+3 more</td>
+  <td>Module file in admin/sync/route.ts.</td>
 </tr>
 <tr>
   <td>10</td>
+  <td><code>POST()</code><br><small style="color:var(--muted)">admin/sync/route.ts</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>fetch()</code><br><small style="color:var(--muted)">email-worker/src/index.ts</small></td>
+  <td><code>getSteamHeaderUrl()</code><br><small style="color:var(--muted)">src/utils/images.ts</small><br><code>verifyAdminRequest()</code><br><small style="color:var(--muted)">src/utils/adminAuth.ts</small><br><code>verifyAndEnrichGames()</code><br><small style="color:var(--muted)">src/utils/priceEngine.ts</small></td>
+  <td>POST() node in admin/sync/route.ts.</td>
+</tr>
+<tr>
+  <td>11</td>
+  <td><code>route.ts</code><br><small style="color:var(--muted)">api/search/route.ts</small></td>
+  <td><span class="tag tag-endpoint">API</span></td>
+  <td><code>game.ts</code><br><small style="color:var(--muted)">src/types/game.ts</small><br><code>GameItem</code><br><small style="color:var(--muted)">src/types/game.ts</small></td>
+  <td><code>getSteamHeaderUrl()</code><br><small style="color:var(--muted)">src/utils/images.ts</small><br><code>images.ts</code><br><small style="color:var(--muted)">src/utils/images.ts</small><br><code>priceEngine.ts</code><br><small style="color:var(--muted)">src/utils/priceEngine.ts</small><br>+3 more</td>
+  <td>Module file in api/search/route.ts.</td>
+</tr>
+<tr>
+  <td>12</td>
   <td><code>GENRE_DB_MAPPING</code><br><small style="color:var(--muted)">api/search/route.ts</small></td>
   <td><span class="tag tag-class">Class</span></td>
   <td>External entry / no inbound edge</td>
@@ -1214,7 +1230,7 @@ flowchart LR
   <td>GENRE_DB_MAPPING node in api/search/route.ts.</td>
 </tr>
 <tr>
-  <td>11</td>
+  <td>13</td>
   <td><code>SteamGame</code><br><small style="color:var(--muted)">api/search/route.ts</small></td>
   <td><span class="tag tag-class">Class</span></td>
   <td>External entry / no inbound edge</td>
@@ -1222,7 +1238,7 @@ flowchart LR
   <td>SteamGame node in api/search/route.ts.</td>
 </tr>
 <tr>
-  <td>12</td>
+  <td>14</td>
   <td><code>GET()</code><br><small style="color:var(--muted)">api/search/route.ts</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>fetch()</code><br><small style="color:var(--muted)">email-worker/src/index.ts</small></td>
@@ -1230,15 +1246,15 @@ flowchart LR
   <td>GET() node in api/search/route.ts.</td>
 </tr>
 <tr>
-  <td>13</td>
+  <td>15</td>
   <td><code>route.ts</code><br><small style="color:var(--muted)">genre/[genre]/route.ts</small></td>
   <td><span class="tag tag-endpoint">API</span></td>
   <td><code>game.ts</code><br><small style="color:var(--muted)">src/types/game.ts</small><br><code>GameItem</code><br><small style="color:var(--muted)">src/types/game.ts</small></td>
-  <td><code>getSteamHeaderUrl()</code><br><small style="color:var(--muted)">src/utils/images.ts</small><br><code>images.ts</code><br><small style="color:var(--muted)">src/utils/images.ts</small><br><code>priceEngine.ts</code><br><small style="color:var(--muted)">src/utils/priceEngine.ts</small><br>+1 more</td>
+  <td><code>getSteamHeaderUrl()</code><br><small style="color:var(--muted)">src/utils/images.ts</small><br><code>images.ts</code><br><small style="color:var(--muted)">src/utils/images.ts</small><br><code>priceEngine.ts</code><br><small style="color:var(--muted)">src/utils/priceEngine.ts</small><br>+3 more</td>
   <td>Module file in genre/[genre]/route.ts.</td>
 </tr>
 <tr>
-  <td>14</td>
+  <td>16</td>
   <td><code>GENRE_DB_MAPPING</code><br><small style="color:var(--muted)">genre/[genre]/route.ts</small></td>
   <td><span class="tag tag-class">Class</span></td>
   <td>External entry / no inbound edge</td>
@@ -1246,7 +1262,7 @@ flowchart LR
   <td>GENRE_DB_MAPPING node in genre/[genre]/route.ts.</td>
 </tr>
 <tr>
-  <td>15</td>
+  <td>17</td>
   <td><code>GENRE_TERMS</code><br><small style="color:var(--muted)">genre/[genre]/route.ts</small></td>
   <td><span class="tag tag-class">Class</span></td>
   <td>External entry / no inbound edge</td>
@@ -1254,7 +1270,7 @@ flowchart LR
   <td>GENRE_TERMS node in genre/[genre]/route.ts.</td>
 </tr>
 <tr>
-  <td>16</td>
+  <td>18</td>
   <td><code>GET()</code><br><small style="color:var(--muted)">genre/[genre]/route.ts</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>fetch()</code><br><small style="color:var(--muted)">email-worker/src/index.ts</small></td>
@@ -1262,15 +1278,15 @@ flowchart LR
   <td>GET() node in genre/[genre]/route.ts.</td>
 </tr>
 <tr>
-  <td>17</td>
+  <td>19</td>
   <td><code>currency.ts</code><br><small style="color:var(--muted)">src/utils/currency.ts</small></td>
   <td><span class="tag tag-class">Module</span></td>
-  <td><code>page.tsx</code><br><small style="color:var(--muted)">src/app/page.tsx</small><br><code>page.tsx</code><br><small style="color:var(--muted)">app/shop/page.tsx</small><br><code>page.tsx</code><br><small style="color:var(--muted)">app/search/page.tsx</small><br>+2 more</td>
+  <td><code>page.tsx</code><br><small style="color:var(--muted)">app/search/page.tsx</small><br><code>page.tsx</code><br><small style="color:var(--muted)">src/app/page.tsx</small><br><code>page.tsx</code><br><small style="color:var(--muted)">app/shop/page.tsx</small><br>+2 more</td>
   <td><code>GameCard.tsx</code><br><small style="color:var(--muted)">src/components/GameCard.tsx</small><br><code>SectionRanked.tsx</code><br><small style="color:var(--muted)">src/components/SectionRanked.tsx</small><br><code>SectionSlider.tsx</code><br><small style="color:var(--muted)">src/components/SectionSlider.tsx</small><br>+2 more</td>
   <td>Module file in src/utils/currency.ts.</td>
 </tr>
 <tr>
-  <td>18</td>
+  <td>20</td>
   <td><code>formatLKR()</code><br><small style="color:var(--muted)">src/utils/currency.ts</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
@@ -1278,7 +1294,7 @@ flowchart LR
   <td>formatLKR() node in src/utils/currency.ts.</td>
 </tr>
 <tr>
-  <td>19</td>
+  <td>21</td>
   <td><code>getKokoInstallment()</code><br><small style="color:var(--muted)">src/utils/currency.ts</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
@@ -1286,7 +1302,7 @@ flowchart LR
   <td>getKokoInstallment() node in src/utils/currency.ts.</td>
 </tr>
 <tr>
-  <td>20</td>
+  <td>22</td>
   <td><code>formatKokoInstallment()</code><br><small style="color:var(--muted)">src/utils/currency.ts</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>getKokoInstallment()</code><br><small style="color:var(--muted)">src/utils/currency.ts</small></td>
@@ -1294,7 +1310,7 @@ flowchart LR
   <td>formatKokoInstallment() node in src/utils/currency.ts.</td>
 </tr>
 <tr>
-  <td>21</td>
+  <td>23</td>
   <td><code>formatKokoTotal()</code><br><small style="color:var(--muted)">src/utils/currency.ts</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>getKokoInstallment()</code><br><small style="color:var(--muted)">src/utils/currency.ts</small></td>
@@ -1302,15 +1318,15 @@ flowchart LR
   <td>formatKokoTotal() node in src/utils/currency.ts.</td>
 </tr>
 <tr>
-  <td>22</td>
+  <td>24</td>
   <td><code>priceEngine.ts</code><br><small style="color:var(--muted)">src/utils/priceEngine.ts</small></td>
   <td><span class="tag tag-class">Module</span></td>
-  <td><code>game.ts</code><br><small style="color:var(--muted)">src/types/game.ts</small><br><code>GameItem</code><br><small style="color:var(--muted)">src/types/game.ts</small><br><code>page.tsx</code><br><small style="color:var(--muted)">src/app/page.tsx</small><br>+3 more</td>
-  <td><code>storageEngine.ts</code><br><small style="color:var(--muted)">src/utils/storageEngine.ts</small><br><code>uploadSteamHeaderToStorage()</code><br><small style="color:var(--muted)">src/utils/storageEngine.ts</small></td>
+  <td><code>game.ts</code><br><small style="color:var(--muted)">src/types/game.ts</small><br><code>GameItem</code><br><small style="color:var(--muted)">src/types/game.ts</small><br><code>page.tsx</code><br><small style="color:var(--muted)">src/app/page.tsx</small><br>+4 more</td>
+  <td><code>storageEngine.ts</code><br><small style="color:var(--muted)">src/utils/storageEngine.ts</small><br><code>supabase</code><br><small style="color:var(--muted)">src/utils/supabase.ts</small><br><code>supabase.ts</code><br><small style="color:var(--muted)">src/utils/supabase.ts</small><br>+1 more</td>
   <td>Module file in src/utils/priceEngine.ts.</td>
 </tr>
 <tr>
-  <td>23</td>
+  <td>25</td>
   <td><code>CachedPrice</code><br><small style="color:var(--muted)">src/utils/priceEngine.ts</small></td>
   <td><span class="tag tag-class">Class</span></td>
   <td>External entry / no inbound edge</td>
@@ -1318,7 +1334,7 @@ flowchart LR
   <td>Caches analysis results or computes cache keys.</td>
 </tr>
 <tr>
-  <td>24</td>
+  <td>26</td>
   <td><code>priceCache</code><br><small style="color:var(--muted)">src/utils/priceEngine.ts</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
@@ -1326,52 +1342,36 @@ flowchart LR
   <td>Caches analysis results or computes cache keys.</td>
 </tr>
 <tr>
-  <td>25</td>
+  <td>27</td>
   <td><code>verifyAndEnrichGames()</code><br><small style="color:var(--muted)">src/utils/priceEngine.ts</small></td>
   <td><span class="tag tag-func">Function</span></td>
-  <td><code>GET()</code><br><small style="color:var(--muted)">api/search/route.ts</small><br><code>GET()</code><br><small style="color:var(--muted)">genre/[genre]/route.ts</small><br><code>HomePage()</code><br><small style="color:var(--muted)">src/app/page.tsx</small><br>+3 more</td>
+  <td><code>GET()</code><br><small style="color:var(--muted)">genre/[genre]/route.ts</small><br><code>GET()</code><br><small style="color:var(--muted)">api/search/route.ts</small><br><code>HomePage()</code><br><small style="color:var(--muted)">src/app/page.tsx</small><br>+5 more</td>
   <td>No direct outbound edge</td>
   <td>verifyAndEnrichGames() node in src/utils/priceEngine.ts.</td>
 </tr>
 <tr>
-  <td>26</td>
-  <td><code>images.ts</code><br><small style="color:var(--muted)">src/utils/images.ts</small></td>
-  <td><span class="tag tag-class">Module</span></td>
-  <td><code>page.tsx</code><br><small style="color:var(--muted)">src/app/page.tsx</small><br><code>route.ts</code><br><small style="color:var(--muted)">genre/[genre]/route.ts</small><br><code>route.ts</code><br><small style="color:var(--muted)">api/search/route.ts</small><br>+1 more</td>
-  <td><code>GameCard.tsx</code><br><small style="color:var(--muted)">src/components/GameCard.tsx</small><br><code>SearchClient.tsx</code><br><small style="color:var(--muted)">src/components/SearchClient.tsx</small><br><code>SectionRanked.tsx</code><br><small style="color:var(--muted)">src/components/SectionRanked.tsx</small><br>+2 more</td>
-  <td>Module file in src/utils/images.ts.</td>
-</tr>
-<tr>
-  <td>27</td>
-  <td><code>getSteamHeaderUrl()</code><br><small style="color:var(--muted)">src/utils/images.ts</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>GET()</code><br><small style="color:var(--muted)">api/search/route.ts</small><br><code>normSearch()</code><br><small style="color:var(--muted)">src/app/page.tsx</small><br><code>page.tsx</code><br><small style="color:var(--muted)">src/app/page.tsx</small><br>+4 more</td>
-  <td><code>BigCard()</code><br><small style="color:var(--muted)">src/components/SectionSpotlight.tsx</small><br><code>GameCard()</code><br><small style="color:var(--muted)">src/components/GameCard.tsx</small><br><code>GameCard.tsx</code><br><small style="color:var(--muted)">src/components/GameCard.tsx</small><br>+7 more</td>
-  <td>getSteamHeaderUrl() node in src/utils/images.ts.</td>
-</tr>
-<tr>
   <td>28</td>
-  <td><code>imageEngine.ts</code><br><small style="color:var(--muted)">src/utils/imageEngine.ts</small></td>
+  <td><code>seedCatalog.ts</code><br><small style="color:var(--muted)">src/utils/seedCatalog.ts</small></td>
   <td><span class="tag tag-class">Module</span></td>
   <td>External entry / no inbound edge</td>
-  <td><code>GamingImage.tsx</code><br><small style="color:var(--muted)">src/components/GamingImage.tsx</small></td>
-  <td>Module file in src/utils/imageEngine.ts.</td>
+  <td><code>getSteamHeaderUrl()</code><br><small style="color:var(--muted)">src/utils/images.ts</small><br><code>images.ts</code><br><small style="color:var(--muted)">src/utils/images.ts</small><br><code>supabase.ts</code><br><small style="color:var(--muted)">src/utils/supabase.ts</small></td>
+  <td>Module file in src/utils/seedCatalog.ts.</td>
 </tr>
 <tr>
   <td>29</td>
-  <td><code>ImageEngineChain</code><br><small style="color:var(--muted)">src/utils/imageEngine.ts</small></td>
+  <td><code>GENRE_LIST</code><br><small style="color:var(--muted)">src/utils/seedCatalog.ts</small></td>
   <td><span class="tag tag-class">Class</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
-  <td>ImageEngineChain node in src/utils/imageEngine.ts.</td>
+  <td>GENRE_LIST node in src/utils/seedCatalog.ts.</td>
 </tr>
 <tr>
   <td>30</td>
-  <td><code>getSteamImageFallbackChain()</code><br><small style="color:var(--muted)">src/utils/imageEngine.ts</small></td>
-  <td><span class="tag tag-func">Function</span></td>
+  <td><code>GENRE_TERMS</code><br><small style="color:var(--muted)">src/utils/seedCatalog.ts</small></td>
+  <td><span class="tag tag-class">Class</span></td>
   <td>External entry / no inbound edge</td>
-  <td><code>GamingImage.tsx</code><br><small style="color:var(--muted)">src/components/GamingImage.tsx</small></td>
-  <td>getSteamImageFallbackChain() node in src/utils/imageEngine.ts.</td>
+  <td>No direct outbound edge</td>
+  <td>GENRE_TERMS node in src/utils/seedCatalog.ts.</td>
 </tr>
 </table>
 
@@ -1383,31 +1383,32 @@ flowchart LR
       <tr><td><code>KNOWLEDGE.md</code></td><td>45 nodes</td></tr>
 <tr><td><code>kokopay/koko-payment-api-docs.md</code></td><td>44 nodes</td></tr>
 <tr><td><code>src/components/SearchClient.tsx</code></td><td>14 nodes</td></tr>
+<tr><td><code>orders/[id]/page.tsx</code></td><td>9 nodes</td></tr>
+<tr><td><code>app/admin/page.tsx</code></td><td>8 nodes</td></tr>
+<tr><td><code>src/components/AuthModal.tsx</code></td><td>7 nodes</td></tr>
 <tr><td><code>email-worker/src/index.ts</code></td><td>6 nodes</td></tr>
 <tr><td><code>email-worker/src/templates.ts</code></td><td>6 nodes</td></tr>
-<tr><td><code>src/app/page.tsx</code></td><td>6 nodes</td></tr>
-<tr><td><code>src/utils/currency.ts</code></td><td>6 nodes</td></tr>
-<tr><td><code>src/components/GamingImage.tsx</code></td><td>5 nodes</td></tr>
     </table>
   </div>
   <div class="card">
     <h4>Design Notes</h4>
-    <p>This section comes from graphify community clustering. Relationship summary: contains x174, imports x52, imports x50, calls x47. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+    <p>This section comes from graphify community clustering. Relationship summary: contains x214, imports x80, imports x69, calls x55. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
   </div>
 </div>
 <hr>
 
 <!-- ====== 6. Community 1 ====== -->
 <h2 id="community-1">6. Community 1</h2>
-<p>Community 1 groups implementation around pagetsx, app, components, authcontexttsx, mostly in src/contexts/AuthContext.tsx, src/components/Navbar.tsx, src/components/AuthModal.tsx. This section covers 60 nodes and 95 internal edges; the diagram shows only representative relationships to stay readable.</p>
+<p>Community 1 groups implementation around app, pagetsx, components, layouttsx, mostly in src/contexts/AuthContext.tsx, app/orders/page.tsx, src/components/Navbar.tsx. This section covers 52 nodes and 75 internal edges; the diagram shows only representative relationships to stay readable.</p>
 
 <div class="mermaid">
 %%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
 flowchart LR
-    %% Section: Community 1 (60 nodes, 95 edges)
+    %% Section: Community 1 (52 nodes, 75 edges)
     subgraph community_1_src_components_Navbar_tsx_12b05df8["src/components/Navbar.tsx"]
-        components_navbar_navbar_17342590("Navbar()<br/><small>src/components/Navbar.tsx</small>")
         components_navbar_loadrecent_c71702bf("loadRecent()<br/><small>src/components/Navbar.tsx</small>")
+        components_navbar_cartitem_26d3922d("CartItem<br/><small>src/components/Navbar.tsx</small>")
+        components_navbar_navbar_17342590("Navbar()<br/><small>src/components/Navbar.tsx</small>")
         components_navbar_saverecent_f53754d6("saveRecent()<br/><small>src/components/Navbar.tsx</small>")
         components_navbar_removerecent_b3b0b0da("removeRecent()<br/><small>src/components/Navbar.tsx</small>")
     end
@@ -1416,67 +1417,57 @@ flowchart LR
         checkout_page_checkoutpage_8beb8fe9("CheckoutPage()<br/><small>app/checkout/page.tsx</small>")
         checkout_page_fmt_9fd0e5b4("fmt()<br/><small>app/checkout/page.tsx</small>")
     end
-    subgraph community_1_app_account_page_tsx_bd979dff["app/account/page.tsx"]
-        src_app_account_page_tsx_0c730873("page.tsx")
-        account_page_accountpage_36697565("AccountPage()<br/><small>app/account/page.tsx</small>")
-    end
     subgraph community_1_app_orders_page_tsx_344ebd79["app/orders/page.tsx"]
+        src_app_orders_page_tsx_orders_page_orderspage_b0f76662("OrdersPage()<br/><small>app/orders/page.tsx</small>")
         orders_page_orderspage_4e020e1f("OrdersPage()<br/><small>app/orders/page.tsx</small>")
         src_app_orders_page_tsx_2abad229("page.tsx")
+    end
+    subgraph community_1_app_admin_layout_tsx_60d364cb["app/admin/layout.tsx"]
+        admin_layout_adminlayout_c354855a("AdminLayout()<br/><small>app/admin/layout.tsx</small>")
+        src_app_admin_layout_tsx_3e0e8b19("layout.tsx")
     end
     subgraph community_1_src_contexts_AuthContext_tsx_286b5321["src/contexts/AuthContext.tsx"]
         contexts_authcontext_useauth_88d39795("useAuth()<br/><small>src/contexts/AuthContext.tsx</small>")
         src_contexts_authcontext_tsx_c784114c("AuthContext.tsx")
     end
-    subgraph community_1_src_utils_supabase_ts_4cbdbebf["src/utils/supabase.ts"]
-        src_utils_supabase_ts_71e858ad("supabase.ts")
-        utils_supabase_supabase_c9346316("supabase<br/><small>src/utils/supabase.ts</small>")
-    end
+    account_page_accountpage_36697565("AccountPage()<br/><small>app/account/page.tsx</small>")
     src_app_auth_forgot_password_page_tsx_0d94f2df("page.tsx")
-    src_app_auth_reset_password_page_tsx_5a344133("page.tsx")
     src_app_layout_tsx_27d7cc35("layout.tsx")
+    contexts_authcontext_useauth_88d39795 -->|calls| admin_layout_adminlayout_c354855a
     contexts_authcontext_useauth_88d39795 -->|calls| checkout_page_checkoutpage_8beb8fe9
-    contexts_authcontext_useauth_88d39795 -->|calls| orders_page_orderspage_4e020e1f
+    contexts_authcontext_useauth_88d39795 -->|calls| src_app_orders_page_tsx_orders_page_orderspage_b0f76662
     contexts_authcontext_useauth_88d39795 -->|calls| account_page_accountpage_36697565
     contexts_authcontext_useauth_88d39795 -->|calls| components_navbar_navbar_17342590
+    contexts_authcontext_useauth_88d39795 -->|calls| orders_page_orderspage_4e020e1f
     checkout_page_fmt_9fd0e5b4 -->|calls| checkout_page_checkoutpage_8beb8fe9
     components_navbar_loadrecent_c71702bf -->|calls| components_navbar_saverecent_f53754d6
     components_navbar_loadrecent_c71702bf -->|calls| components_navbar_removerecent_b3b0b0da
-    src_contexts_authcontext_tsx_c784114c -->|imports| src_utils_supabase_ts_71e858ad
-    src_contexts_authcontext_tsx_c784114c -->|imports| utils_supabase_supabase_c9346316
     src_contexts_authcontext_tsx_c784114c -->|imports| src_app_layout_tsx_27d7cc35
+    src_contexts_authcontext_tsx_c784114c -->|imports| src_app_admin_layout_tsx_3e0e8b19
     src_contexts_authcontext_tsx_c784114c -->|imports| src_app_checkout_page_tsx_dcaf4811
     src_contexts_authcontext_tsx_c784114c -->|imports| src_app_orders_page_tsx_2abad229
-    src_contexts_authcontext_tsx_c784114c -->|imports| src_app_account_page_tsx_0c730873
+    contexts_authcontext_useauth_88d39795 -->|imports| src_app_admin_layout_tsx_3e0e8b19
     contexts_authcontext_useauth_88d39795 -->|imports| src_app_checkout_page_tsx_dcaf4811
     contexts_authcontext_useauth_88d39795 -->|imports| src_app_orders_page_tsx_2abad229
-    contexts_authcontext_useauth_88d39795 -->|imports| src_app_account_page_tsx_0c730873
-    src_app_auth_forgot_password_page_tsx_0d94f2df -->|imports| src_utils_supabase_ts_71e858ad
-    src_app_auth_forgot_password_page_tsx_0d94f2df -->|imports| utils_supabase_supabase_c9346316
-    src_app_auth_reset_password_page_tsx_5a344133 -->|imports| src_utils_supabase_ts_71e858ad
-    src_app_auth_reset_password_page_tsx_5a344133 -->|imports| utils_supabase_supabase_c9346316
-    src_app_checkout_page_tsx_dcaf4811 -->|imports| src_utils_supabase_ts_71e858ad
-    src_app_checkout_page_tsx_dcaf4811 -->|imports| utils_supabase_supabase_c9346316
-    src_app_orders_page_tsx_2abad229 -->|imports| src_utils_supabase_ts_71e858ad
-    src_app_orders_page_tsx_2abad229 -->|imports| utils_supabase_supabase_c9346316
-    %% Omitted for readability: 42 nodes, 2 edges
-    class components_navbar_navbar_17342590 ui;
+    src_app_checkout_page_tsx_dcaf4811 -->|imports| components_navbar_cartitem_26d3922d
+    %% Omitted for readability: 34 nodes, 0 edges
     class components_navbar_loadrecent_c71702bf ui;
+    class components_navbar_cartitem_26d3922d ui;
+    class components_navbar_navbar_17342590 ui;
     class components_navbar_saverecent_f53754d6 ui;
     class components_navbar_removerecent_b3b0b0da ui;
     class src_app_checkout_page_tsx_dcaf4811 ui;
     class checkout_page_checkoutpage_8beb8fe9 ui;
     class checkout_page_fmt_9fd0e5b4 ui;
-    class src_app_account_page_tsx_0c730873 ui;
-    class account_page_accountpage_36697565 ui;
+    class src_app_orders_page_tsx_orders_page_orderspage_b0f76662 ui;
     class orders_page_orderspage_4e020e1f ui;
     class src_app_orders_page_tsx_2abad229 ui;
+    class admin_layout_adminlayout_c354855a ui;
+    class src_app_admin_layout_tsx_3e0e8b19 ui;
     class contexts_authcontext_useauth_88d39795 ui;
     class src_contexts_authcontext_tsx_c784114c ui;
-    class src_utils_supabase_ts_71e858ad module;
-    class utils_supabase_supabase_c9346316 function;
+    class account_page_accountpage_36697565 ui;
     class src_app_auth_forgot_password_page_tsx_0d94f2df ui;
-    class src_app_auth_reset_password_page_tsx_5a344133 ui;
     class src_app_layout_tsx_27d7cc35 ui;
     classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
     classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
@@ -1504,7 +1495,7 @@ flowchart LR
   <td><code>AuthContext.tsx</code><br><small style="color:var(--muted)">src/contexts/AuthContext.tsx</small></td>
   <td><span class="tag tag-hook">UI</span></td>
   <td>External entry / no inbound edge</td>
-  <td><code>layout.tsx</code><br><small style="color:var(--muted)">src/app/layout.tsx</small><br><code>Navbar.tsx</code><br><small style="color:var(--muted)">src/components/Navbar.tsx</small><br><code>page.tsx</code><br><small style="color:var(--muted)">app/checkout/page.tsx</small><br>+4 more</td>
+  <td><code>layout.tsx</code><br><small style="color:var(--muted)">app/admin/layout.tsx</small><br><code>layout.tsx</code><br><small style="color:var(--muted)">src/app/layout.tsx</small><br><code>Navbar.tsx</code><br><small style="color:var(--muted)">src/components/Navbar.tsx</small><br>+3 more</td>
   <td>Module file in src/contexts/AuthContext.tsx.</td>
 </tr>
 <tr>
@@ -1560,7 +1551,7 @@ flowchart LR
   <td><code>useAuth()</code><br><small style="color:var(--muted)">src/contexts/AuthContext.tsx</small></td>
   <td><span class="tag tag-hook">UI</span></td>
   <td>External entry / no inbound edge</td>
-  <td><code>AccountPage()</code><br><small style="color:var(--muted)">app/account/page.tsx</small><br><code>CheckoutPage()</code><br><small style="color:var(--muted)">app/checkout/page.tsx</small><br><code>Navbar()</code><br><small style="color:var(--muted)">src/components/Navbar.tsx</small><br>+5 more</td>
+  <td><code>AccountPage()</code><br><small style="color:var(--muted)">app/account/page.tsx</small><br><code>AdminLayout()</code><br><small style="color:var(--muted)">app/admin/layout.tsx</small><br><code>CheckoutPage()</code><br><small style="color:var(--muted)">app/checkout/page.tsx</small><br>+8 more</td>
   <td>useAuth() node in src/contexts/AuthContext.tsx.</td>
 </tr>
 <tr>
@@ -1608,7 +1599,7 @@ flowchart LR
   <td><code>page.tsx</code><br><small style="color:var(--muted)">auth/forgot-password/page.tsx</small></td>
   <td><span class="tag tag-hook">UI</span></td>
   <td>External entry / no inbound edge</td>
-  <td><code>Footer.tsx</code><br><small style="color:var(--muted)">src/components/Footer.tsx</small><br><code>Navbar.tsx</code><br><small style="color:var(--muted)">src/components/Navbar.tsx</small><br><code>supabase</code><br><small style="color:var(--muted)">src/utils/supabase.ts</small><br>+1 more</td>
+  <td><code>Footer.tsx</code><br><small style="color:var(--muted)">src/components/Footer.tsx</small><br><code>Navbar.tsx</code><br><small style="color:var(--muted)">src/components/Navbar.tsx</small></td>
   <td>Module file in auth/forgot-password/page.tsx.</td>
 </tr>
 <tr>
@@ -1629,46 +1620,38 @@ flowchart LR
 </tr>
 <tr>
   <td>17</td>
-  <td><code>page.tsx</code><br><small style="color:var(--muted)">auth/reset-password/page.tsx</small></td>
+  <td><code>layout.tsx</code><br><small style="color:var(--muted)">app/admin/layout.tsx</small></td>
   <td><span class="tag tag-hook">UI</span></td>
-  <td>External entry / no inbound edge</td>
-  <td><code>Footer.tsx</code><br><small style="color:var(--muted)">src/components/Footer.tsx</small><br><code>Navbar.tsx</code><br><small style="color:var(--muted)">src/components/Navbar.tsx</small><br><code>supabase</code><br><small style="color:var(--muted)">src/utils/supabase.ts</small><br>+1 more</td>
-  <td>Module file in auth/reset-password/page.tsx.</td>
+  <td><code>AuthContext.tsx</code><br><small style="color:var(--muted)">src/contexts/AuthContext.tsx</small><br><code>useAuth()</code><br><small style="color:var(--muted)">src/contexts/AuthContext.tsx</small></td>
+  <td>No direct outbound edge</td>
+  <td>Module file in app/admin/layout.tsx.</td>
 </tr>
 <tr>
   <td>18</td>
-  <td><code>ResetPasswordPage()</code><br><small style="color:var(--muted)">auth/reset-password/page.tsx</small></td>
+  <td><code>NAV</code><br><small style="color:var(--muted)">app/admin/layout.tsx</small></td>
   <td><span class="tag tag-hook">UI</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
-  <td>Organizes documentation pages, navigation, or content lookup.</td>
+  <td>NAV node in app/admin/layout.tsx.</td>
 </tr>
 <tr>
   <td>19</td>
-  <td><code>page.tsx</code><br><small style="color:var(--muted)">auth/callback/page.tsx</small></td>
+  <td><code>AdminLayout()</code><br><small style="color:var(--muted)">app/admin/layout.tsx</small></td>
   <td><span class="tag tag-hook">UI</span></td>
-  <td>External entry / no inbound edge</td>
-  <td><code>supabase</code><br><small style="color:var(--muted)">src/utils/supabase.ts</small><br><code>supabase.ts</code><br><small style="color:var(--muted)">src/utils/supabase.ts</small></td>
-  <td>Module file in auth/callback/page.tsx.</td>
+  <td><code>useAuth()</code><br><small style="color:var(--muted)">src/contexts/AuthContext.tsx</small></td>
+  <td>No direct outbound edge</td>
+  <td>AdminLayout() node in app/admin/layout.tsx.</td>
 </tr>
 <tr>
   <td>20</td>
-  <td><code>AuthCallbackPage()</code><br><small style="color:var(--muted)">auth/callback/page.tsx</small></td>
-  <td><span class="tag tag-hook">UI</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>Organizes documentation pages, navigation, or content lookup.</td>
-</tr>
-<tr>
-  <td>21</td>
   <td><code>page.tsx</code><br><small style="color:var(--muted)">app/checkout/page.tsx</small></td>
   <td><span class="tag tag-hook">UI</span></td>
   <td><code>AuthContext.tsx</code><br><small style="color:var(--muted)">src/contexts/AuthContext.tsx</small><br><code>useAuth()</code><br><small style="color:var(--muted)">src/contexts/AuthContext.tsx</small></td>
-  <td><code>CartItem</code><br><small style="color:var(--muted)">src/components/Navbar.tsx</small><br><code>Footer.tsx</code><br><small style="color:var(--muted)">src/components/Footer.tsx</small><br><code>Navbar.tsx</code><br><small style="color:var(--muted)">src/components/Navbar.tsx</small><br>+2 more</td>
+  <td><code>CartItem</code><br><small style="color:var(--muted)">src/components/Navbar.tsx</small><br><code>Footer.tsx</code><br><small style="color:var(--muted)">src/components/Footer.tsx</small><br><code>Navbar.tsx</code><br><small style="color:var(--muted)">src/components/Navbar.tsx</small></td>
   <td>Module file in app/checkout/page.tsx.</td>
 </tr>
 <tr>
-  <td>22</td>
+  <td>21</td>
   <td><code>getKokoInstallment()</code><br><small style="color:var(--muted)">app/checkout/page.tsx</small></td>
   <td><span class="tag tag-hook">UI</span></td>
   <td>External entry / no inbound edge</td>
@@ -1676,7 +1659,7 @@ flowchart LR
   <td>getKokoInstallment() node in app/checkout/page.tsx.</td>
 </tr>
 <tr>
-  <td>23</td>
+  <td>22</td>
   <td><code>fmt()</code><br><small style="color:var(--muted)">app/checkout/page.tsx</small></td>
   <td><span class="tag tag-hook">UI</span></td>
   <td>External entry / no inbound edge</td>
@@ -1684,7 +1667,7 @@ flowchart LR
   <td>fmt() node in app/checkout/page.tsx.</td>
 </tr>
 <tr>
-  <td>24</td>
+  <td>23</td>
   <td><code>parseLKR()</code><br><small style="color:var(--muted)">app/checkout/page.tsx</small></td>
   <td><span class="tag tag-hook">UI</span></td>
   <td>External entry / no inbound edge</td>
@@ -1692,7 +1675,7 @@ flowchart LR
   <td>parseLKR() node in app/checkout/page.tsx.</td>
 </tr>
 <tr>
-  <td>25</td>
+  <td>24</td>
   <td><code>CheckoutPage()</code><br><small style="color:var(--muted)">app/checkout/page.tsx</small></td>
   <td><span class="tag tag-hook">UI</span></td>
   <td><code>fmt()</code><br><small style="color:var(--muted)">app/checkout/page.tsx</small><br><code>useAuth()</code><br><small style="color:var(--muted)">src/contexts/AuthContext.tsx</small></td>
@@ -1700,15 +1683,15 @@ flowchart LR
   <td>Organizes documentation pages, navigation, or content lookup.</td>
 </tr>
 <tr>
-  <td>26</td>
+  <td>25</td>
   <td><code>page.tsx</code><br><small style="color:var(--muted)">app/orders/page.tsx</small></td>
   <td><span class="tag tag-hook">UI</span></td>
   <td><code>AuthContext.tsx</code><br><small style="color:var(--muted)">src/contexts/AuthContext.tsx</small><br><code>useAuth()</code><br><small style="color:var(--muted)">src/contexts/AuthContext.tsx</small></td>
-  <td><code>Footer.tsx</code><br><small style="color:var(--muted)">src/components/Footer.tsx</small><br><code>Navbar.tsx</code><br><small style="color:var(--muted)">src/components/Navbar.tsx</small><br><code>supabase</code><br><small style="color:var(--muted)">src/utils/supabase.ts</small><br>+1 more</td>
+  <td><code>Footer.tsx</code><br><small style="color:var(--muted)">src/components/Footer.tsx</small><br><code>Navbar.tsx</code><br><small style="color:var(--muted)">src/components/Navbar.tsx</small></td>
   <td>Module file in app/orders/page.tsx.</td>
 </tr>
 <tr>
-  <td>27</td>
+  <td>26</td>
   <td><code>OrderItem</code><br><small style="color:var(--muted)">app/orders/page.tsx</small></td>
   <td><span class="tag tag-hook">UI</span></td>
   <td>External entry / no inbound edge</td>
@@ -1716,7 +1699,7 @@ flowchart LR
   <td>OrderItem node in app/orders/page.tsx.</td>
 </tr>
 <tr>
-  <td>28</td>
+  <td>27</td>
   <td><code>Order</code><br><small style="color:var(--muted)">app/orders/page.tsx</small></td>
   <td><span class="tag tag-hook">UI</span></td>
   <td>External entry / no inbound edge</td>
@@ -1724,7 +1707,7 @@ flowchart LR
   <td>Order node in app/orders/page.tsx.</td>
 </tr>
 <tr>
-  <td>29</td>
+  <td>28</td>
   <td><code>StatusBadge()</code><br><small style="color:var(--muted)">app/orders/page.tsx</small></td>
   <td><span class="tag tag-hook">UI</span></td>
   <td>External entry / no inbound edge</td>
@@ -1732,12 +1715,20 @@ flowchart LR
   <td>StatusBadge() node in app/orders/page.tsx.</td>
 </tr>
 <tr>
-  <td>30</td>
+  <td>29</td>
   <td><code>fmt()</code><br><small style="color:var(--muted)">app/orders/page.tsx</small></td>
   <td><span class="tag tag-hook">UI</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
   <td>fmt() node in app/orders/page.tsx.</td>
+</tr>
+<tr>
+  <td>30</td>
+  <td><code>OrdersPage()</code><br><small style="color:var(--muted)">app/orders/page.tsx</small></td>
+  <td><span class="tag tag-hook">UI</span></td>
+  <td><code>useAuth()</code><br><small style="color:var(--muted)">src/contexts/AuthContext.tsx</small></td>
+  <td>No direct outbound edge</td>
+  <td>Organizes documentation pages, navigation, or content lookup.</td>
 </tr>
 </table>
 
@@ -1746,31 +1737,31 @@ flowchart LR
     <h4>Key Files</h4>
     <table style="width:100%;font-size:0.85rem;">
       <tr><th>File</th><th>Coverage</th></tr>
-      <tr><td><code>src/contexts/AuthContext.tsx</code></td><td>8 nodes</td></tr>
-<tr><td><code>src/components/AuthModal.tsx</code></td><td>7 nodes</td></tr>
+      <tr><td><code>app/orders/page.tsx</code></td><td>8 nodes</td></tr>
+<tr><td><code>src/contexts/AuthContext.tsx</code></td><td>8 nodes</td></tr>
 <tr><td><code>src/components/Navbar.tsx</code></td><td>7 nodes</td></tr>
-<tr><td><code>app/orders/page.tsx</code></td><td>6 nodes</td></tr>
 <tr><td><code>app/account/page.tsx</code></td><td>5 nodes</td></tr>
 <tr><td><code>app/checkout/page.tsx</code></td><td>5 nodes</td></tr>
 <tr><td><code>src/app/layout.tsx</code></td><td>5 nodes</td></tr>
+<tr><td><code>app/admin/layout.tsx</code></td><td>3 nodes</td></tr>
 <tr><td><code>auth/forgot-password/page.tsx</code></td><td>3 nodes</td></tr>
     </table>
   </div>
   <div class="card">
     <h4>Design Notes</h4>
-    <p>This section comes from graphify community clustering. Relationship summary: contains x46, imports x26, imports x16, calls x7. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+    <p>This section comes from graphify community clustering. Relationship summary: contains x41, imports x16, imports x9, calls x9. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
   </div>
 </div>
 <hr>
 
 <!-- ====== 7. Community 4 ====== -->
 <h2 id="community-4">7. Community 4</h2>
-<p>Community 4 groups implementation around pagetsx, app, game, components, mostly in game/[id]/page.tsx, src/components/DescriptionLightbox.tsx, src/components/VideoPlayer.tsx. This section covers 37 nodes and 43 internal edges; the diagram shows only representative relationships to stay readable.</p>
+<p>Community 4 groups implementation around pagetsx, app, game, components, mostly in game/[id]/page.tsx, src/components/DescriptionLightbox.tsx, src/components/VideoPlayer.tsx. This section covers 38 nodes and 44 internal edges; the diagram shows only representative relationships to stay readable.</p>
 
 <div class="mermaid">
 %%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
 flowchart LR
-    %% Section: Community 4 (37 nodes, 43 edges)
+    %% Section: Community 4 (38 nodes, 44 edges)
     subgraph community_4_game_id_page_tsx_eacd5a06["game/[id]/page.tsx"]
         src_app_game_id_page_tsx_8712a510("page.tsx")
         id_page_fmtplayers_5c234cf9("fmtPlayers()<br/><small>game/[id]/page.tsx</small>")
@@ -1781,9 +1772,9 @@ flowchart LR
         id_page_gamepage_9590eab5("GamePage()<br/><small>game/[id]/page.tsx</small>")
         id_page_achievement_f01bc9a0("Achievement<br/><small>game/[id]/page.tsx</small>")
         id_page_achievementstat_989aec07("AchievementStat<br/><small>game/[id]/page.tsx</small>")
+        src_app_game_id_page_tsx_id_page_card_8d48f59b("CARD<br/><small>game/[id]/page.tsx</small>")
         id_page_card_9a11d1df("CARD<br/><small>game/[id]/page.tsx</small>")
         id_page_category_5a2a386e("Category<br/><small>game/[id]/page.tsx</small>")
-        id_page_gamedata_2c67a511("GameData<br/><small>game/[id]/page.tsx</small>")
     end
     subgraph community_4_src_utils_images_ts_492750f2["src/utils/images.ts"]
         utils_images_getsteamherourl_27bff433("getSteamHeroUrl()<br/><small>src/utils/images.ts</small>")
@@ -1806,7 +1797,7 @@ flowchart LR
     src_app_game_id_page_tsx_8712a510 -->|imports| src_components_descriptionlightbox_tsx_e14b93cd
     src_app_game_id_page_tsx_8712a510 -->|imports| utils_images_getsteamherourl_27bff433
     src_app_game_id_page_tsx_8712a510 -->|imports| utils_images_getsteamlogourl_2875b639
-    %% Omitted for readability: 19 nodes, 0 edges
+    %% Omitted for readability: 20 nodes, 0 edges
     class src_app_game_id_page_tsx_8712a510 ui;
     class id_page_fmtplayers_5c234cf9 ui;
     class id_page_getgamedata_dc564367 ui;
@@ -1816,9 +1807,9 @@ flowchart LR
     class id_page_gamepage_9590eab5 ui;
     class id_page_achievement_f01bc9a0 ui;
     class id_page_achievementstat_989aec07 ui;
+    class src_app_game_id_page_tsx_id_page_card_8d48f59b ui;
     class id_page_card_9a11d1df ui;
     class id_page_category_5a2a386e ui;
-    class id_page_gamedata_2c67a511 ui;
     class utils_images_getsteamherourl_27bff433 function;
     class utils_images_getsteamlogourl_2875b639 function;
     class src_components_descriptionlightbox_tsx_e14b93cd ui;
@@ -2093,7 +2084,7 @@ flowchart LR
     <h4>Key Files</h4>
     <table style="width:100%;font-size:0.85rem;">
       <tr><th>File</th><th>Coverage</th></tr>
-      <tr><td><code>game/[id]/page.tsx</code></td><td>22 nodes</td></tr>
+      <tr><td><code>game/[id]/page.tsx</code></td><td>23 nodes</td></tr>
 <tr><td><code>src/components/DescriptionLightbox.tsx</code></td><td>5 nodes</td></tr>
 <tr><td><code>src/components/HeroImage.tsx</code></td><td>3 nodes</td></tr>
 <tr><td><code>src/components/VideoPlayer.tsx</code></td><td>3 nodes</td></tr>
@@ -2103,7 +2094,7 @@ flowchart LR
   </div>
   <div class="card">
     <h4>Design Notes</h4>
-    <p>This section comes from graphify community clustering. Relationship summary: contains x30, calls x7, imports x4, imports x2. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+    <p>This section comes from graphify community clustering. Relationship summary: contains x31, calls x7, imports x4, imports x2. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
   </div>
 </div>
 <hr>
@@ -2661,8 +2652,8 @@ flowchart LR
   <div class="card">
     <h4>Graph</h4>
     <table style="width:100%;font-size:0.85rem;">
-      <tr><td>Nodes</td><td>511</td></tr>
-      <tr><td>Edges</td><td>724</td></tr>
+      <tr><td>Nodes</td><td>559</td></tr>
+      <tr><td>Edges</td><td>805</td></tr>
       <tr><td>Hyperedges</td><td>0</td></tr>
       <tr><td>Communities</td><td>28</td></tr>
       <tr><td>Documented Sections</td><td>14</td></tr>
@@ -2671,8 +2662,8 @@ flowchart LR
   <div class="card">
     <h4>Edge Confidence</h4>
     <table style="width:100%;font-size:0.85rem;">
-      <tr><td>EXTRACTED</td><td>711</td></tr>
-      <tr><td>INFERRED</td><td>13</td></tr>
+      <tr><td>EXTRACTED</td><td>790</td></tr>
+      <tr><td>INFERRED</td><td>15</td></tr>
       <tr><td>AMBIGUOUS</td><td>0</td></tr>
     </table>
   </div>
@@ -2680,7 +2671,7 @@ flowchart LR
 
 <div style="text-align:center; padding:40px 0; color: var(--muted); font-size:0.9rem;">
   <p>gaming_store — Architecture Documentation</p>
-  <p>Generated: 2026-05-22 15:28 UTC · graphify callflow-html</p>
+  <p>Generated: 2026-05-22 16:03 UTC · graphify callflow-html</p>
 </div>
 
 </div><!-- .container -->
