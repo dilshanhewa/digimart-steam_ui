@@ -1,0 +1,19 @@
+# Graphify ignore — only index source code that matters
+node_modules/
+.next/
+.turbo/
+graphify-out/
+cloudflare/email-worker/node_modules/
+supabase/.branches/
+supabase/.temp/
+*.lock
+*.log
+tsconfig.tsbuildinfo
+public/
+*.png
+*.jpg
+*.svg
+*.ico
+*.webp
+*.woff
+*.woff2

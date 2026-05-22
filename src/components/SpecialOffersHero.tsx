@@ -80,8 +80,8 @@ export default function SpecialOffersHero({ specials, rate }: Props) {
             src={activeGame.large_capsule_image}
             alt=""
             aria-hidden
-            className="w-full h-full object-cover filter blur-[8px] saturate-[1.4]"
-            style={{ opacity: 0.75 }}
+            className="w-full h-full object-cover filter blur-[2px] saturate-[1.3]"
+            style={{ opacity: 0.85 }}
           />
         </div>
       </div>
@@ -90,7 +90,7 @@ export default function SpecialOffersHero({ specials, rate }: Props) {
       <div
         className="absolute inset-0"
         style={{
-          background: "linear-gradient(105deg, rgba(7,7,9,0.85) 0%, rgba(7,7,9,0.65) 50%, rgba(7,7,9,0.3) 100%)",
+          background: "linear-gradient(105deg, rgba(7,7,9,0.82) 0%, rgba(7,7,9,0.5) 50%, rgba(7,7,9,0.15) 100%)",
           zIndex: 1,
         }}
       />

@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# graphify — commit graph + report, skip local-only files
+graphify-out/manifest.json
+graphify-out/cost.json
