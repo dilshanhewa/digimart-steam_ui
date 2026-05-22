@@ -18,15 +18,17 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const router = useRouter();
   const pathname = usePathname();
   const [sidebarOpen, setSidebarOpen] = useState(true);
-
-  // Login page renders standalone — no sidebar, no auth redirect
-  if (pathname === "/admin/login") return <>{children}</>;
+  const isLoginPage = pathname === "/admin/login";
 
   useEffect(() => {
+    if (isLoginPage) return;
     if (!loading && (!user || user.email !== ADMIN_EMAIL)) {
       router.replace("/admin/login");
     }
-  }, [user, loading, router]);
+  }, [user, loading, router, isLoginPage]);
+
+  // Login page renders standalone — no sidebar, no auth check
+  if (isLoginPage) return <>{children}</>;
 
   if (loading || !user || user.email !== ADMIN_EMAIL) {
     return (
