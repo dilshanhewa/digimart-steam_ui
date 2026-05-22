@@ -1,65 +1,117 @@
-import Image from "next/image";
+import Link from "next/link";
+import Navbar from "@/components/Navbar";
+import SectionSlider from "@/components/SectionSlider";
+import SectionRanked from "@/components/SectionRanked";
+import LazyGenreSection from "@/components/LazyGenreSection";
+import SpecialOffersHero, { FeaturedItem } from "@/components/SpecialOffersHero";
+import Footer from "@/components/Footer";
+import { GameItem } from "@/types/game";
 
-export default function Home() {
+import { getExchangeRate } from "@/utils/currency";
+import { verifyAndEnrichGames } from "@/utils/priceEngine";
+import { getSteamHeaderUrl } from "@/utils/images";
+
+interface SearchItem {
+  id: number; name: string; tiny_image: string;
+  price?: { currency: string; initial: number; final: number };
+  metascore?: string;
+}
+
+const normFeatured = (g: FeaturedItem): GameItem => ({
+  id: g.id, name: g.name,
+  image: g.large_capsule_image,
+  price: { initial: g.original_price, final: g.final_price },
+});
+const normSearch = (g: SearchItem): GameItem => ({
+  id: g.id, name: g.name,
+  image: g.tiny_image || (g.id ? getSteamHeaderUrl(g.id) : ""),
+  price: g.price ? { initial: g.price.initial, final: g.price.final } : undefined,
+  metascore: g.metascore,
+});
+
+async function getData() {
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000"}/api/featured`,
+    { next: { revalidate: 300 } }
+  );
+  return res.json();
+}
+
+export default async function HomePage() {
+  const [data, rate] = await Promise.all([
+    getData(),
+    getExchangeRate()
+  ]);
+
+  const { featured, topSellers } = data;
+
+  const specialsRaw: FeaturedItem[] = (featured?.specials?.items ?? []).filter((g: FeaturedItem) => g.final_price > 0);
+  const specialsMapped      = specialsRaw.map(normFeatured) as GameItem[];
+  const newReleasesMapped   = (featured?.new_releases?.items ?? [])
+    .filter((g: FeaturedItem) => g.final_price > 0)
+    .map(normFeatured) as GameItem[];
+  const featuredTopMapped   = (featured?.top_sellers?.items  ?? [])
+    .filter((g: FeaturedItem) => g.final_price > 0)
+    .map(normFeatured) as GameItem[];
+  const searchTopMapped     = (topSellers?.items             ?? [])
+    .filter((g: SearchItem) => g.price && g.price.final > 0)
+    .map(normSearch)   as GameItem[];
+  const topSellersAllMapped = [...featuredTopMapped, ...searchTopMapped]
+    .filter((v, i, arr) => arr.findIndex(x => x.id === v.id) === i)
+    .slice(0, 10);
+
+  // Run through our Ultra Data Accuracy Verification Engine
+  const [specials, newReleases, topSellersAll] = await Promise.all([
+    verifyAndEnrichGames(specialsMapped),
+    verifyAndEnrichGames(newReleasesMapped),
+    verifyAndEnrichGames(topSellersAllMapped),
+  ]);
+
+  // Reconstruct Verified FeaturedItem[] for SpecialOffersHero
+  const specialsRawVerified: FeaturedItem[] = specials.map(g => {
+    const raw = specialsRaw.find(r => r.id === g.id)!;
+    return {
+      ...raw,
+      large_capsule_image: g.image || raw.large_capsule_image,
+      original_price: g.price?.initial ?? raw.original_price,
+      final_price: g.price?.final ?? raw.final_price,
+      discount_percent: g.price ? Math.round((1 - g.price.final / g.price.initial) * 100) : raw.discount_percent,
+    };
+  });
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <div className="min-h-screen" style={{backgroundColor:'#070709'}}>
+      <Navbar />
+
+      {/* ── INTERACTIVE SPECIAL OFFERS HUD HERO ────────────────────────────── */}
+      {specialsRawVerified.length > 0 && (
+        <SpecialOffersHero specials={specialsRawVerified.slice(0, 5)} rate={rate} />
+      )}
+
+
+      <main className="max-w-7xl mx-auto px-4 py-10 space-y-16 relative z-10">
+
+        {specials.length > 0 && (
+          <SectionSlider title="SPECIAL OFFERS" emoji="🔥" accentClass="text-yellow-400" items={specials} rate={rate} />
+        )}
+
+        {topSellersAll.length > 0 && (
+          <SectionRanked title="TOP SELLERS" emoji="⭐" accentClass="text-yellow-400" items={topSellersAll} rate={rate} genre="topsellers" />
+        )}
+
+        {newReleases.length > 0 && (
+          <SectionSlider title="NEW RELEASES" emoji="✨" accentClass="text-yellow-400" items={newReleases} rate={rate} />
+        )}
+
+        <LazyGenreSection genre="action"     title="ACTION GAMES"        emoji="🎮" type="slider"    accentClass="text-yellow-400"  limit={14} rate={rate} />
+        <LazyGenreSection genre="rpg"        title="ROLE PLAYING GAMES"  emoji="🧙" type="spotlight" accentClass="text-yellow-400"  limit={5}  rate={rate} />
+        <LazyGenreSection genre="horror"     title="HORROR"              emoji="👻" type="slider"    accentClass="text-yellow-400"  limit={14} rate={rate} />
+        <LazyGenreSection genre="indie"      title="INDIE GEMS"          emoji="💎" type="slider"    accentClass="text-yellow-400"  limit={14} rate={rate} />
+        <LazyGenreSection genre="strategy"   title="STRATEGY"            emoji="♟️" type="spotlight" accentClass="text-yellow-400"  limit={5}  rate={rate} />
+
       </main>
+
+      <Footer />
     </div>
   );
 }
