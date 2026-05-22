@@ -4,6 +4,8 @@ import VideoPlayer from "@/components/VideoPlayer";
 import GameLogo from "@/components/GameLogo";
 import HeroImage from "@/components/HeroImage";
 import AddToCartButton from "@/components/AddToCartButton";
+import BuyNowButton from "@/components/BuyNowButton";
+import DescriptionLightbox from "@/components/DescriptionLightbox";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getExchangeRate, formatLKR, formatKokoInstallment, formatKokoTotal } from "@/utils/currency";
@@ -190,42 +192,12 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
               </section>
             )}
 
-            {/* Screenshots */}
-            {game.screenshots?.length > 0 && (
-              <section>
-                <SH title="SCREENSHOTS" />
-                <div className="grid grid-cols-3 gap-2">
-                  {game.screenshots.slice(0,9).map((s,i) => (
-                    <a key={s.id} href={s.path_full} target="_blank" rel="noopener noreferrer"
-                      className={`gd-screenshot block relative overflow-hidden rounded-xl group ${i===0?"col-span-2":""}`}
-                      style={{border:"1px solid rgba(255,255,255,0.04)"}}>
-                      <img src={s.path_thumbnail} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-                      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity"
-                        style={{background:"linear-gradient(135deg,rgba(244,255,0,0.08),transparent)"}} />
-                      <div className="absolute top-2 right-2 w-6 h-6 rounded-lg flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
-                        style={{background:"rgba(244,255,0,0.75)",backdropFilter:"blur(4px)"}}>
-                        <span className="text-black text-xs font-black">⤢</span>
-                      </div>
-                    </a>
-                  ))}
-                </div>
-              </section>
-            )}
-
-            {/* About */}
-            <section>
-              <SH title="ABOUT THIS GAME" />
-              <p className="text-gray-400 leading-relaxed mb-5 text-sm px-4 py-3 rounded-xl"
-                style={{background:"rgba(244,255,0,0.03)",border:"1px solid rgba(244,255,0,0.08)"}}>
-                {game.short_description}
-              </p>
-              <div className="text-gray-400 text-sm leading-relaxed
-                [&_img]:rounded-xl [&_img]:my-3 [&_img]:border [&_img]:border-white/5
-                [&_h2]:text-white [&_h2]:font-black [&_h2]:mt-6 [&_h2]:mb-2 [&_h2]:text-base
-                [&_h3]:text-white [&_h3]:font-bold [&_h3]:mt-4
-                [&_strong]:text-white [&_ul]:list-disc [&_ul]:pl-5 [&_li]:mb-1"
-                dangerouslySetInnerHTML={{ __html: game.detailed_description }} />
-            </section>
+            {/* Media Gallery & Game Description (Client-Side Lightbox Integrated) */}
+            <DescriptionLightbox
+              html={game.detailed_description}
+              screenshots={game.screenshots?.slice(0, 9)}
+              shortDescription={game.short_description}
+            />
 
             {/* Reviews */}
             {reviews && summary && (
@@ -427,6 +399,12 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
                 </div>
                 {/* CTAs */}
                 <div className="space-y-2">
+                  <BuyNowButton
+                    id={game.steam_appid}
+                    name={game.name}
+                    image={game.header_image}
+                    priceFormatted={formatKokoInstallment((game.price_overview.final / 100) * rate)}
+                  />
                   <AddToCartButton
                     id={game.steam_appid}
                     name={game.name}
