@@ -169,7 +169,7 @@ export default function SearchClient({ rate }: { rate: number }) {
   const [maxPrice,  setMaxPrice]  = useState(sp.get("maxprice") ?? "");
   const [minScore,  setMinScore]  = useState(parseInt(sp.get("minscore") ?? "0"));
   const [genre,     setGenre]     = useState(sp.get("genre") ?? "");
-  const [page,      setPage]      = useState(0);
+  const [page,      setPage]      = useState(parseInt(sp.get("page") ?? "0"));
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   /* Results state */
@@ -220,8 +220,9 @@ export default function SearchClient({ rate }: { rate: number }) {
     if (maxPrice)        url.searchParams.set("maxprice",  maxPrice);
     if (minScore > 0)    url.searchParams.set("minscore",  String(minScore));
     if (genre)           url.searchParams.set("genre",     genre);
+    if (page > 0)        url.searchParams.set("page",      String(page));
     router.replace(url.toString(), { scroll: false });
-  }, [q, sort, sale, platforms, maxPrice, minScore, genre, router]);
+  }, [q, sort, sale, platforms, maxPrice, minScore, genre, page, router]);
 
   /* Fetch */
   const fetchResults = useCallback(async (pg: number) => {
