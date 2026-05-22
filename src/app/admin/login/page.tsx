@@ -36,8 +36,6 @@ export default function AdminLoginPage() {
     // Don't call setLoading(false) on success — spinner stays until redirect fires.
   };
 
-  if (authLoading) return null; // avoid flash before auth resolves
-
   return (
     <div style={{
       minHeight: "100vh", background: "#0f172a",
