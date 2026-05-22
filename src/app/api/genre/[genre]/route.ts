@@ -52,6 +52,7 @@ export async function GET(
       .select("*")
       .contains("genres", [dbGenre])
       .eq("is_free", false)
+      .eq("is_active", true)
       .gt("final_price_usd", 0)
       .order("metascore", { ascending: false, nullsFirst: false })
       .limit(count);

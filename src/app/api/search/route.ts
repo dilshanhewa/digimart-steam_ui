@@ -53,6 +53,7 @@ export async function GET(req: Request) {
         .select("*")
         .ilike("name", `%${q}%`)
         .eq("is_free", false)
+        .eq("is_active", true)
         .gt("final_price_usd", 0);
 
       if (genre) {
@@ -171,6 +172,7 @@ export async function GET(req: Request) {
       .from("products")
       .select("*", { count: "exact" })
       .eq("is_free", false)
+      .eq("is_active", true)
       .gt("final_price_usd", 0);
 
     // Apply Category/Genre filter
