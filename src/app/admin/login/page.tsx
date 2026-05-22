@@ -5,11 +5,12 @@ import { useRouter } from "next/navigation";
 import { supabase } from "@/utils/supabase";
 
 const ADMIN_EMAIL = process.env.NEXT_PUBLIC_ADMIN_EMAIL;
+const DEV = process.env.NODE_ENV === "development";
 
 export default function AdminLoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState(DEV ? (ADMIN_EMAIL ?? "") : "");
+  const [password, setPassword] = useState(DEV ? "1234" : "");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -108,7 +109,20 @@ export default function AdminLoginPage() {
             }}>{error}</div>
           )}
 
+          {DEV && (
+            <button
+              type="button"
+              onClick={() => { setEmail(ADMIN_EMAIL ?? ""); setPassword("1234"); setTimeout(() => document.getElementById("admin-submit")?.click(), 50); }}
+              style={{
+                padding: "11px", borderRadius: 8, border: "1px dashed rgba(251,191,36,0.4)",
+                background: "rgba(251,191,36,0.06)", color: "#fbbf24",
+                fontSize: 13, fontWeight: 600, cursor: "pointer",
+              }}
+            >⚡ Dev — One Click Login</button>
+          )}
+
           <button
+            id="admin-submit"
             type="submit"
             disabled={loading}
             style={{
