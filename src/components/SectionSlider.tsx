@@ -228,7 +228,7 @@ export default function SectionSlider({ title, items, genre, rate }: Props) {
         ))}
         {/* Cards row */}
         <div ref={ref} className="flex gap-3 overflow-x-auto scrollbar-hide scroll-smooth pb-1">
-          {items.map(g => <SliderCard key={g.id} {...g} rate={rate} />)}
+          {items.filter((g, i, arr) => arr.findIndex(x => x.id === g.id) === i).map(g => <SliderCard key={g.id} {...g} rate={rate} />)}
         </div>
       </div>
     </section>

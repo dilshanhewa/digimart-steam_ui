@@ -10,6 +10,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getExchangeRate, formatLKR, formatKokoInstallment, formatKokoTotal } from "@/utils/currency";
 import { getSteamHeroUrl, getSteamLogoUrl } from "@/utils/images";
+import { supabase } from "@/utils/supabase";
 
 /* ── Types ───────────────────────────────────────────────────────────────── */
 interface Screenshot { id: number; path_thumbnail: string; path_full: string }
@@ -49,16 +50,51 @@ async function getGameData(id: string): Promise<PageData> {
     fetch(`https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v2/?gameid=${id}`, { next: { revalidate: 86400 } }),
   ]);
 
-  const gameData         = gameRes.status         === "fulfilled" ? await gameRes.value.json()         : null;
-  const priceData        = priceRes.status         === "fulfilled" ? await priceRes.value.json()        : null;
+  let gameData         = gameRes.status         === "fulfilled" ? await gameRes.value.json()         : null;
+  let priceData        = priceRes.status         === "fulfilled" ? await priceRes.value.json()        : null;
   const playersData      = playersRes.status       === "fulfilled" ? await playersRes.value.json()      : null;
   const reviewsData      = reviewsRes.status       === "fulfilled" ? await reviewsRes.value.json()      : null;
   const newsData         = newsRes.status          === "fulfilled" ? await newsRes.value.json()         : null;
   const achievementsData = achievementsRes.status  === "fulfilled" ? await achievementsRes.value.json() : null;
 
+  // If the LK-region fetch returned success:false (regional restriction or temporary Steam issue),
+  // fall back to a global fetch so the page still renders with USD pricing.
+  if (!gameData?.[id]?.success) {
+    try {
+      const r = await fetch(`https://store.steampowered.com/api/appdetails?appids=${id}`, { next: { revalidate: 3600 } });
+      const d = await r.json();
+      if (d?.[id]?.success) gameData = d;
+    } catch {}
+  }
+  if (!priceData?.[id]?.success) {
+    try {
+      const r = await fetch(`https://store.steampowered.com/api/appdetails?appids=${id}&filters=price_overview`, { next: { revalidate: 300 } });
+      const d = await r.json();
+      if (d?.[id]?.success) priceData = d;
+    } catch {}
+  }
+
   const game = gameData?.[id]?.data ?? null;
   const freshPrice = priceData?.[id]?.data?.price_overview ?? null;
   if (game && freshPrice) game.price_overview = freshPrice;
+
+  // Enrich game.header_image with the cached Supabase Storage public CDN URL if available
+  if (game) {
+    try {
+      const { data: dbRow } = await supabase
+        .from("products")
+        .select("image_url")
+        .eq("id", parseInt(id))
+        .single();
+      
+      if (dbRow && dbRow.image_url) {
+        console.log(`[Game Detail Page] Using cached Supabase CDN image for appid ${id}: ${dbRow.image_url}`);
+        game.header_image = dbRow.image_url;
+      }
+    } catch (err) {
+      console.warn(`[Game Detail Page] Failed to query cached image for appid ${id}:`, err);
+    }
+  }
 
   const rawAchievements: { name: string; percent: string | number }[] =
     achievementsData?.achievementpercentages?.achievements ?? [];

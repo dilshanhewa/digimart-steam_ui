@@ -75,7 +75,7 @@ export function GameCardSkeleton({ index }: { index: number }) {
               style={{ width: "35%", ...delayStyle }}
             />
             <div
-              className="h-4 rounded bg-[#c084fc]/5 animate-pulse border border-[#c084fc]/10"
+              className="h-4 rounded bg-[#00c8ff]/5 animate-pulse border border-[#00c8ff]/10"
               style={{ width: "20%", ...delayStyle }}
             />
           </div>
@@ -103,7 +103,7 @@ export default function ShopSkeleton() {
     <div style={{ minHeight: "calc(100vh - 60px)", backgroundColor: "#030305" }}>
       
       {/* ── Search header skeleton ── */}
-      <div style={{ background: "linear-gradient(180deg,rgba(124,58,237,0.04),transparent)", borderBottom: "1px solid rgba(124,58,237,0.06)" }}>
+      <div style={{ background: "linear-gradient(180deg,rgba(0,200,255,0.02),transparent)", borderBottom: "1px solid rgba(0,200,255,0.04)" }}>
         <div className="max-w-7xl mx-auto px-5 py-5">
           <div className="flex gap-3">
             {/* Input box */}

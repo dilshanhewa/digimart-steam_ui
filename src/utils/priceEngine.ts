@@ -1,115 +1,253 @@
 import { GameItem } from "@/types/game";
+import { supabase, supabaseAdmin } from "./supabase";
 
 interface CachedPrice {
   id: number;
+  name: string;
   initial: number;
   final: number;
   is_free: boolean;
-  timestamp: number;
+  timestamp: number; // Layer 1 (in-memory) timestamp
   header_image?: string;
-  verified: boolean; // True if successfully verified with Steam API
+  verified: boolean;
+  platforms?: { windows: boolean; mac: boolean; linux: boolean };
+  genres?: string[];
+  metascore?: number;
 }
 
-// In-memory cache for ultra-fast lookup
+// Layer 1 Cache: In-memory cache for ultra-fast lookup (sub-1ms)
 const priceCache = new Map<number, CachedPrice>();
 
-// Cache TTL: 1 hour (3600000 ms)
-const CACHE_TTL = 3600 * 1000;
+// Layer 1 Cache TTL: 1 hour
+const MEMORY_TTL = 3600 * 1000;
+
+// Layer 2 Cache TTL (Database): 12 hours
+const DATABASE_TTL_HOURS = 12;
 
 /**
- * Ultra Data Accuracy Engine
+ * Ultra Data Accuracy & Caching Engine (Double-Layer: Memory + Supabase DB)
  * Verifies and enriches pricing information for any list of games by cross-referencing
- * with the official Steam App Details API, filtering out any unverified or free games.
+ * with our Supabase Postgres cache, falling back to official Steam App Details API on cache miss.
  */
 export async function verifyAndEnrichGames(games: GameItem[]): Promise<GameItem[]> {
   if (!games || games.length === 0) return [];
 
   const now = Date.now();
-  const unverifiedIds: number[] = [];
+  const needDbResolve: number[] = [];
+  const staleFallbacks = new Map<number, CachedPrice>();
 
-  // 1. Identify which games need verification
+  // Step 1: Check Layer 1 In-Memory Cache
   for (const game of games) {
     const cached = priceCache.get(game.id);
-    if (!cached || now - cached.timestamp > CACHE_TTL) {
-      unverifiedIds.push(game.id);
+    if (!cached || now - cached.timestamp > MEMORY_TTL) {
+      needDbResolve.push(game.id);
     }
   }
 
-  // 2. Fetch missing or expired prices from the official Steam AppDetails API in batches
-  if (unverifiedIds.length > 0) {
-    // Steam appdetails supports multiple IDs in a single request (comma-separated).
-    // We batch requests to be highly resilient and avoid rate limits.
-    const batchSize = 30;
-    for (let i = 0; i < unverifiedIds.length; i += batchSize) {
-      const batch = unverifiedIds.slice(i, i + batchSize);
-      try {
-        const url = `https://store.steampowered.com/api/appdetails?appids=${batch.join(",")}&filters=price_overview,basic&cc=LK`;
-        const res = await fetch(url, { next: { revalidate: 300 } });
-        const data = await res.json();
+  // Step 2: Resolve missing/stale from Layer 2 (Supabase Postgres Cache)
+  if (needDbResolve.length > 0) {
+    try {
+      const { data: dbRows, error } = await supabase
+        .from("products")
+        .select("*")
+        .in("id", needDbResolve);
 
-        if (data && typeof data === "object") {
-          for (const id of batch) {
-            const app = data[String(id)];
-            if (app && app.success) {
-              const dataObj = app.data;
-              // A game is free if is_free is true or price_overview is missing
-              const isFree = dataObj.is_free === true || !dataObj.price_overview;
-              const price = dataObj.price_overview;
-              const headerImage = dataObj.header_image;
+      if (!error && dbRows && dbRows.length > 0) {
+        const dbCutoff = new Date(now - DATABASE_TTL_HOURS * 3600 * 1000);
 
-              priceCache.set(id, {
-                id,
-                initial: price ? price.initial : 0,
-                final: price ? price.final : 0,
-                is_free: isFree,
-                timestamp: now,
-                header_image: headerImage || undefined,
-                verified: true, // Successfully verified
-              });
+        for (const row of dbRows) {
+          const cachedAt = new Date(row.cached_at);
+          const isFresh = cachedAt > dbCutoff;
+
+          const cachedItem: CachedPrice = {
+            id: row.id,
+            name: row.name,
+            initial: row.initial_price_usd,
+            final: row.final_price_usd,
+            is_free: row.is_free,
+            header_image: row.image_url || undefined,
+            verified: true,
+            platforms: row.platforms || undefined,
+            genres: row.genres || undefined,
+            metascore: row.metascore || undefined,
+            timestamp: now, // Promoted to fresh in memory
+          };
+
+          if (isFresh) {
+            priceCache.set(row.id, cachedItem);
+            // Remove from the list of games needing Steam fetch
+            const idx = needDbResolve.indexOf(row.id);
+            if (idx > -1) needDbResolve.splice(idx, 1);
+          } else {
+            // Keep in needDbResolve to fetch fresh details, but keep as fallback if Steam fails
+            staleFallbacks.set(row.id, cachedItem);
+          }
+        }
+      }
+    } catch (err) {
+      console.error("[Price Engine] Failed to query Supabase products cache:", err);
+    }
+  }
+
+  // Step 3: Fetch missing or expired prices from official Steam API (Layer 3)
+  if (needDbResolve.length > 0) {
+    // Fetch in parallel batches of 5 to avoid rate-limiting and completely eliminate Steam's comma-separated multi-ID 400 error
+    const concurrencyLimit = 5;
+    for (let i = 0; i < needDbResolve.length; i += concurrencyLimit) {
+      const batch = needDbResolve.slice(i, i + concurrencyLimit);
+
+      await Promise.all(
+        batch.map(async (id) => {
+          const originalGame = games.find((g) => g.id === id);
+          try {
+            const url = `https://store.steampowered.com/api/appdetails?appids=${id}&filters=price_overview,basic,genres&cc=LK`;
+            const res = await fetch(url, { next: { revalidate: 300 } });
+            if (!res.ok) {
+              throw new Error(`Steam API returned status ${res.status}`);
+            }
+            const data = await res.json();
+
+            if (data && typeof data === "object") {
+              const app = data[String(id)];
+
+              if (app && app.success) {
+                const dataObj = app.data;
+                const isFree = dataObj.is_free === true || !dataObj.price_overview;
+                const price = dataObj.price_overview;
+                const headerImage = dataObj.header_image;
+                const name = dataObj.name || originalGame?.name || "Unknown Game";
+
+                const platforms = dataObj.platforms ? {
+                  windows: !!dataObj.platforms.windows,
+                  mac: !!dataObj.platforms.mac,
+                  linux: !!dataObj.platforms.linux,
+                } : { windows: true, mac: false, linux: false };
+
+                const genres = Array.isArray(dataObj.genres)
+                  ? dataObj.genres.map((g: any) => g.description)
+                  : [];
+
+                const metascore = dataObj.metacritic?.score
+                  ? parseInt(dataObj.metacritic.score)
+                  : undefined;
+
+                const cachedItem: CachedPrice = {
+                  id,
+                  name,
+                  initial: price ? price.initial : 0,
+                  final: price ? price.final : 0,
+                  is_free: isFree,
+                  header_image: headerImage || undefined,
+                  verified: true,
+                  platforms,
+                  genres,
+                  metascore,
+                  timestamp: now,
+                };
+
+                // Update in-memory
+                priceCache.set(id, cachedItem);
+
+                // Asynchronously upsert to Supabase (Layer 2 DB Cache) using service role
+                (async () => {
+                  try {
+                    const { error } = await supabaseAdmin.from("products").upsert({
+                      id,
+                      name,
+                      image_url: headerImage || null,
+                      initial_price_usd: price ? price.initial : 0,
+                      final_price_usd: price ? price.final : 0,
+                      discount_percent: price ? price.discount_percent : 0,
+                      is_free: isFree,
+                      platforms,
+                      metascore: metascore || null,
+                      genres,
+                      cached_at: new Date().toISOString()
+                    });
+                    if (error) {
+                      console.warn(`[Supabase Cache Update Failed] appid ${id}:`, error.message);
+                    }
+                  } catch (dbErr: any) {
+                    console.warn(`[Supabase Cache Update Error] appid ${id}:`, dbErr?.message || dbErr);
+                  }
+                })();
+
+              } else {
+                // Steam details request failed for this app specifically
+                const staleItem = staleFallbacks.get(id);
+                if (staleItem) {
+                  staleItem.timestamp = now - MEMORY_TTL + 300000; // Cache in memory for 5 mins as fallback grace
+                  priceCache.set(id, staleItem);
+                } else {
+                  priceCache.set(id, {
+                    id,
+                    name: originalGame?.name || "Unknown Game",
+                    initial: 0,
+                    final: 0,
+                    is_free: false,
+                    timestamp: now - MEMORY_TTL + 30000,
+                    verified: false,
+                  });
+                }
+              }
             } else {
-              // Fallback for failed details: do NOT mark as free, just mark as unverified
-              // Cache with a 30-second TTL to prevent spamming but retry soon
+              // Empty or invalid response for this ID
+              const staleItem = staleFallbacks.get(id);
+              if (staleItem) {
+                staleItem.timestamp = now - MEMORY_TTL + 300000;
+                priceCache.set(id, staleItem);
+              } else {
+                priceCache.set(id, {
+                  id,
+                  name: originalGame?.name || "Unknown Game",
+                  initial: 0,
+                  final: 0,
+                  is_free: false,
+                  timestamp: now - MEMORY_TTL + 30000,
+                  verified: false,
+                });
+              }
+            }
+          } catch (err: any) {
+            console.error(`[Price Engine] Failed to verify appid ${id} via Steam API:`, err.message || err);
+            // Resiliency fallback: use stale rows
+            const staleItem = staleFallbacks.get(id);
+            if (staleItem) {
+              staleItem.timestamp = now - MEMORY_TTL + 300000;
+              priceCache.set(id, staleItem);
+            } else {
               priceCache.set(id, {
                 id,
+                name: originalGame?.name || "Unknown Game",
                 initial: 0,
                 final: 0,
                 is_free: false,
-                timestamp: now - CACHE_TTL + 30000, // Expires in 30 seconds
+                timestamp: now - MEMORY_TTL + 30000,
                 verified: false,
               });
             }
           }
-        } else {
-          // Safe fallback: cache as unverified with 30s TTL when Steam API rate limits or returns null
-          for (const id of batch) {
-            priceCache.set(id, {
-              id,
-              initial: 0,
-              final: 0,
-              is_free: false,
-              timestamp: now - CACHE_TTL + 30000, // Expires in 30 seconds
-              verified: false,
-            });
-          }
-        }
-      } catch (err) {
-        console.error("[Price Engine] Failed to verify batch:", batch, err);
-        // Do not crash the application, leave the items unverified to fallback gracefully
+        })
+      );
+
+      // Add a tiny delay between batches to stay safe from rate limits
+      if (i + concurrencyLimit < needDbResolve.length) {
+        await new Promise((r) => setTimeout(r, 600));
       }
     }
   }
 
-  // 3. Enrich the games with verified cache data and filter out free games
+
+  // Step 4: Enrich the original list with verified prices, filtering out free items
   const enriched: GameItem[] = [];
 
   for (const game of games) {
     const cached = priceCache.get(game.id);
     if (cached && cached.verified) {
-      if (cached.is_free || cached.final === 0) {
-        // Filter out all free games from the feed completely
+      if (cached.is_free || (cached.final === 0 && !cached.is_free)) {
+        // Filter out free or invalid items
         continue;
       }
-      // Populate verified prices
       game.price = {
         initial: cached.initial,
         final: cached.final,
@@ -117,17 +255,52 @@ export async function verifyAndEnrichGames(games: GameItem[]): Promise<GameItem[
       if (cached.header_image) {
         game.image = cached.header_image;
       }
+      if (cached.metascore) {
+        game.metascore = String(cached.metascore);
+      }
       enriched.push(game);
     } else {
-      // Fallback: If verification failed or is pending, preserve the original game as long as it has a valid paid price in the feed
+      // Hard Fallback: If verification pending, preserve game only if it has solid prices in feed
       if (game.price && game.price.final > 0) {
         enriched.push(game);
       } else if (!game.price) {
-        // Keep the game if there was no pricing info in the feed to avoid dropping legitimate items
         enriched.push(game);
       }
     }
   }
 
   return enriched;
+}
+
+/**
+ * Direct Live Lookup (Bypasses all cache) for checkout verification
+ */
+export async function fetchLiveSteamPrice(appId: number): Promise<{
+  success: boolean;
+  initial?: number;
+  final?: number;
+  name?: string;
+  isFree?: boolean;
+}> {
+  try {
+    const url = `https://store.steampowered.com/api/appdetails?appids=${appId}&filters=price_overview,basic&cc=LK`;
+    const res = await fetch(url, { cache: "no-store" }); // Explicitly bypass HTTP caches
+    const data = await res.json();
+
+    if (data && data[String(appId)]?.success) {
+      const details = data[String(appId)].data;
+      const isFree = details.is_free === true || !details.price_overview;
+      const price = details.price_overview;
+      return {
+        success: true,
+        initial: price ? price.initial : 0,
+        final: price ? price.final : 0,
+        name: details.name,
+        isFree,
+      };
+    }
+  } catch (err) {
+    console.error(`[Price Engine] Failed direct live lookup for appid ${appId}:`, err);
+  }
+  return { success: false };
 }

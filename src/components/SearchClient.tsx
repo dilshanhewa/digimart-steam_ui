@@ -62,27 +62,28 @@ function loadRecent() {
 function FilterBox({ title, badge, children }: { title: string; badge?: number; children: React.ReactNode }) {
   const [open, setOpen] = useState(true);
   return (
-    <div className="py-4" style={{borderBottom: "1px solid rgba(124,58,237,0.08)"}}>
+    <div className="py-3.5" style={{borderBottom: "1px solid rgba(255,255,255,0.04)"}}>
       <button onClick={() => setOpen(v => !v)}
-        className="flex items-center justify-between w-full mb-0.5 group">
-        <div className="flex items-center gap-2">
-          <span className="text-xs font-black uppercase tracking-[0.1em]"
-            style={{color: "rgba(124,58,237,0.8)", fontFamily: "var(--font-bc)"}}>
+        className="flex items-center justify-between w-full mb-0.5 group text-left px-1.5 py-1 rounded-lg hover:bg-white/[0.02] transition-colors">
+        <div className="flex items-center">
+          <span className="font-black text-[10px] mr-1.5" style={{fontFamily: "var(--font-bc)", color: "rgba(244,255,0,0.4)"}}>//</span>
+          <span className="text-[11px] font-black uppercase tracking-[0.1em]"
+            style={{color: "rgba(255,255,255,0.85)", fontFamily: "var(--font-bc)"}}>
             {title}
           </span>
           {badge ? (
-            <span className="w-5 h-5 rounded-md flex items-center justify-center text-[10px] font-black text-white"
-              style={{background: "linear-gradient(135deg,#7c3aed,#06b6d4)"}}>
+            <span className="ml-2 w-4 h-4 rounded flex items-center justify-center text-[9px] font-black text-black"
+              style={{background: "linear-gradient(135deg,#f4ff00,#00c8ff)"}}>
               {badge}
             </span>
           ) : null}
         </div>
-        <span className="text-gray-700 group-hover:text-gray-500 transition-all text-xs"
+        <span className="text-gray-600 group-hover:text-gray-400 transition-all text-[9px]"
           style={{transform: open ? "rotate(180deg)" : "none", transition: "transform 0.2s"}}>
           ▼
         </span>
       </button>
-      {open && <div className="mt-3 space-y-0.5">{children}</div>}
+      {open && <div className="mt-3 space-y-1">{children}</div>}
     </div>
   );
 }
@@ -91,12 +92,12 @@ function RadioOpt({ label, active, onClick }: { label: string; active: boolean; 
   return (
     <button onClick={onClick}
       className="flex items-center gap-2.5 w-full px-2 py-2 rounded-xl text-left transition-all"
-      style={{background: active ? "rgba(124,58,237,0.12)" : "transparent"}}>
-      <div className="w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 transition-all"
-        style={{borderColor: active ? "#7c3aed" : "rgba(255,255,255,0.12)"}}>
-        {active && <div className="w-2 h-2 rounded-full" style={{background: "#7c3aed", boxShadow: "0 0 6px #7c3aed"}} />}
+      style={{background: active ? "rgba(244,255,0,0.06)" : "transparent"}}>
+      <div className="w-4 h-4 rounded-full border flex items-center justify-center shrink-0 transition-all"
+        style={{borderColor: active ? "#f4ff00" : "rgba(255,255,255,0.12)", borderWidth: "1.5px"}}>
+        {active && <div className="w-1.5 h-1.5 rounded-full" style={{background: "#f4ff00", boxShadow: "0 0 6px #f4ff00"}} />}
       </div>
-      <span className="text-sm transition-colors" style={{color: active ? "#c4b5fd" : "rgba(255,255,255,0.45)"}}>
+      <span className="text-xs font-semibold tracking-wide transition-colors" style={{color: active ? "#f4ff00" : "rgba(255,255,255,0.45)"}}>
         {label}
       </span>
     </button>
@@ -107,12 +108,12 @@ function CheckOpt({ label, checked, onClick }: { label: string; checked: boolean
   return (
     <button onClick={onClick}
       className="flex items-center gap-2.5 w-full px-2 py-2 rounded-xl text-left transition-all"
-      style={{background: checked ? "rgba(124,58,237,0.12)" : "transparent"}}>
-      <div className="w-4 h-4 rounded border-2 flex items-center justify-center shrink-0 transition-all"
-        style={{borderColor: checked ? "#7c3aed" : "rgba(255,255,255,0.12)", background: checked ? "#7c3aed" : "transparent"}}>
-        {checked && <span className="text-white font-black" style={{fontSize: 9, lineHeight: 1}}>✓</span>}
+      style={{background: checked ? "rgba(0,200,255,0.06)" : "transparent"}}>
+      <div className="w-4 h-4 rounded border flex items-center justify-center shrink-0 transition-all"
+        style={{borderColor: checked ? "#00c8ff" : "rgba(255,255,255,0.12)", background: checked ? "#00c8ff" : "transparent", borderWidth: "1.5px"}}>
+        {checked && <span className="text-black font-black" style={{fontSize: 9, lineHeight: 1}}>✓</span>}
       </div>
-      <span className="text-sm transition-colors" style={{color: checked ? "#c4b5fd" : "rgba(255,255,255,0.45)"}}>
+      <span className="text-xs font-semibold tracking-wide transition-colors" style={{color: checked ? "#00c8ff" : "rgba(255,255,255,0.45)"}}>
         {label}
       </span>
     </button>
@@ -124,12 +125,14 @@ function GamingToggle({ on, onClick }: { on: boolean; onClick: () => void }) {
     <button onClick={onClick}
       className="relative w-12 h-6 rounded-full transition-all shrink-0"
       style={{
-        background: on ? "linear-gradient(135deg,#7c3aed,#06b6d4)" : "rgba(255,255,255,0.07)",
-        boxShadow: on ? "0 0 12px rgba(124,58,237,0.5)" : "none",
+        background: on ? "linear-gradient(135deg,#f4ff00,#00c8ff)" : "rgba(255,255,255,0.07)",
+        boxShadow: on ? "0 0 12px rgba(244,255,0,0.3)" : "none",
         transition: "all 0.25s ease",
       }}>
-      <div className="absolute top-0.5 w-5 h-5 bg-white rounded-full shadow-md transition-all"
-        style={{left: on ? "26px" : "2px", transition: "left 0.25s ease"}} />
+      <div className="absolute top-0.5 w-5 h-5 bg-black rounded-full shadow-md transition-all flex items-center justify-center"
+        style={{left: on ? "26px" : "2px", transition: "left 0.25s ease"}}>
+        {on && <div className="w-1.5 h-1.5 rounded-full bg-[#f4ff00]" />}
+      </div>
     </button>
   );
 }
@@ -305,11 +308,11 @@ export default function SearchClient({ rate }: { rate: number }) {
     <div style={{minHeight:"calc(100vh - 60px)", backgroundColor:"#030305"}}>
 
       {/* ── Search header ─────────────────────────────────────────────────── */}
-      <div style={{background:"linear-gradient(180deg,rgba(124,58,237,0.06),transparent)", borderBottom:"1px solid rgba(124,58,237,0.1)"}}>
+      <div style={{background:"linear-gradient(180deg,rgba(0,200,255,0.03),transparent)", borderBottom:"1px solid rgba(255,255,255,0.04)"}}>
         <div className="max-w-7xl mx-auto px-5 py-5">
           <form onSubmit={e => e.preventDefault()} className="flex gap-3">
             <div className="flex-1 flex rounded-xl overflow-hidden"
-              style={{background:"linear-gradient(160deg,#0e0e1c,#08080f)",border:"1px solid rgba(124,58,237,0.2)",boxShadow:"0 0 20px rgba(124,58,237,0.05)"}}>
+              style={{background:"linear-gradient(160deg,#0a0a0f,#040407)",border:"1px solid rgba(255,255,255,0.08)",boxShadow:"0 0 20px rgba(0,0,0,0.3)"}}>
               <span className="pl-4 flex items-center text-gray-600 shrink-0">🔍</span>
               <input
                 type="text"
@@ -327,11 +330,11 @@ export default function SearchClient({ rate }: { rate: number }) {
             {/* Mobile filter toggle */}
             <button type="button" onClick={() => setSidebarOpen(v => !v)}
               className="lg:hidden flex items-center gap-2 px-4 py-3.5 rounded-xl font-black text-sm transition-all relative"
-              style={{background:"rgba(124,58,237,0.12)",border:"1px solid rgba(124,58,237,0.25)",color:"#a78bfa",fontFamily:"var(--font-bc)"}}>
+              style={{background:"rgba(244,255,0,0.08)",border:"1px solid rgba(244,255,0,0.25)",color:"#f4ff00",fontFamily:"var(--font-bc)"}}>
               ⚙ FILTERS
               {activeCount > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full text-[10px] font-black text-white flex items-center justify-center"
-                  style={{background:"linear-gradient(135deg,#7c3aed,#06b6d4)"}}>
+                <span className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full text-[10px] font-black text-black flex items-center justify-center"
+                  style={{background:"linear-gradient(135deg,#f4ff00,#00c8ff)"}}>
                   {activeCount}
                 </span>
               )}
@@ -341,11 +344,10 @@ export default function SearchClient({ rate }: { rate: number }) {
           {/* Recent searches */}
           {recent.length > 0 && !q && (
             <div className="flex flex-wrap items-center gap-2 mt-3">
-              <span className="text-xs text-gray-700 font-semibold">Recent:</span>
+              <span className="text-xs text-gray-400 font-semibold">Recent:</span>
               {recent.map(t => (
                 <button key={t} onClick={() => setQ(t)}
-                  className="text-xs px-3 py-1 rounded-full transition-all"
-                  style={{background:"rgba(124,58,237,0.08)",border:"1px solid rgba(124,58,237,0.15)",color:"rgba(255,255,255,0.35)"}}>
+                  className="text-xs px-3 py-1 rounded-full transition-all border border-[#00c8ff]/15 bg-[#00c8ff]/5 text-gray-400 hover:border-[#00c8ff]/40 hover:text-[#00c8ff] hover:bg-[#00c8ff]/10">
                   {t}
                 </button>
               ))}
@@ -354,34 +356,89 @@ export default function SearchClient({ rate }: { rate: number }) {
         </div>
       </div>
 
+      {/* ── Results count & Chips Header ── */}
+      {(results || activeCount > 0) && (
+        <div className="max-w-7xl mx-auto px-5 pt-6 pb-2 animate-fade-in">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              {loading && !allItems.length ? (
+                <p className="text-gray-500 text-sm animate-pulse">Searching...</p>
+              ) : results ? (
+                <p className="text-gray-400 text-sm">
+                  <span className="text-white font-black" style={{fontFamily:"var(--font-bc)"}}>{results.total}</span>
+                  {" "}game{results.total !== 1 ? "s" : ""} found
+                  {q && <> for <span className="text-[#00c8ff] font-bold">&ldquo;{q}&rdquo;</span></>}
+                </p>
+              ) : null}
+            </div>
+
+            {/* Active filter chips */}
+            {activeCount > 0 && (
+              <div className="flex flex-wrap gap-1.5 items-center">
+                {sort !== "relevance" && (
+                  <Chip label={SORT_OPTS.find(o=>o.value===sort)?.label ?? ""} onRemove={() => setSort("relevance")} />
+                )}
+                {sale && <Chip label="On Sale" onRemove={() => setSale(false)} />}
+                {platforms.map(p => <Chip key={p} label={p === "win" ? "Windows" : p === "mac" ? "Mac" : "Linux"} onRemove={() => togglePlatform(p)} />)}
+                {maxPrice && <Chip label={`≤ Rs. ${Math.round(parseFloat(maxPrice) * rate).toLocaleString('en-LK')}`} onRemove={() => setMaxPrice("")} />}
+                {minScore > 0 && <Chip label={`Score ${minScore}+`} onRemove={() => setMinScore(0)} />}
+                {genre && <Chip label={GENRES.find(g=>g.value===genre)?.label ?? genre} onRemove={() => setGenre("")} />}
+                <button onClick={clearAll}
+                  className="text-[10px] font-black uppercase tracking-wider transition-colors ml-1"
+                  style={{color:"rgba(239,68,68,0.75)", fontFamily: "var(--font-bc)"}}>
+                  Clear all
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
       {/* ── Body: sidebar + results ───────────────────────────────────────── */}
-      <div className="max-w-7xl mx-auto px-5 py-6 flex gap-6">
+      <div className={`max-w-7xl mx-auto px-5 flex gap-6 ${(results || activeCount > 0) ? "pt-2 pb-8" : "py-6"}`}>
 
         {/* ════ SIDEBAR ════ */}
         <aside className={`shrink-0 w-[268px] ${sidebarOpen ? "block" : "hidden"} lg:block`}>
-          <div className="sticky top-20 rounded-2xl overflow-y-auto"
-            style={{background:"linear-gradient(160deg,#0a0a18,#080810)",border:"1px solid rgba(124,58,237,0.12)",maxHeight:"calc(100vh - 90px)"}}>
+          <div className="sticky top-20 rounded-2xl overflow-y-auto animate-fade-in"
+            style={{
+              background: "linear-gradient(160deg,#0a0a0f,#06060a)",
+              border: "1px solid rgba(255,255,255,0.06)",
+              boxShadow: "0 10px 40px rgba(0,0,0,0.5)",
+              maxHeight: "calc(100vh - 90px)",
+              position: "sticky"
+            }}>
+
+            {/* Corner brackets */}
+            <div className="absolute top-2 left-2 w-3.5 h-3.5 pointer-events-none opacity-30">
+              <div className="absolute top-0 left-0 w-full h-[1.5px] bg-[#f4ff00]" />
+              <div className="absolute top-0 left-0 w-[1.5px] h-full bg-[#f4ff00]" />
+            </div>
+            <div className="absolute bottom-2 right-2 w-3.5 h-3.5 pointer-events-none opacity-30">
+              <div className="absolute bottom-0 right-0 w-full h-[1.5px] bg-[#00c8ff]" />
+              <div className="absolute bottom-0 right-0 w-[1.5px] h-full bg-[#00c8ff]" />
+            </div>
 
             {/* Top gradient line */}
-            <div className="h-[2px]" style={{background:"linear-gradient(90deg,transparent,#7c3aed 30%,#06b6d4 70%,transparent)"}} />
+            <div className="h-[2px] relative z-10" style={{background:"linear-gradient(90deg,transparent,#f4ff00 30%,#00c8ff 70%,transparent)"}} />
 
             <div className="px-4 pt-4 pb-2">
               {/* Sidebar header */}
-              <div className="flex items-center justify-between mb-1">
-                <h2 className="font-black text-white text-base uppercase tracking-[0.06em]"
+              <div className="flex items-center justify-between mb-2">
+                <h2 className="font-black text-white text-sm uppercase tracking-[0.06em] flex items-center"
                   style={{fontFamily:"var(--font-bc)"}}>
+                  <span className="text-[10px] font-black mr-1.5" style={{fontFamily: "var(--font-bc)", color: "rgba(244,255,0,0.6)"}}>//</span>
                   Filters
                   {activeCount > 0 && (
-                    <span className="ml-2 text-xs w-5 h-5 rounded-md inline-flex items-center justify-center font-black text-white"
-                      style={{background:"linear-gradient(135deg,#7c3aed,#06b6d4)"}}>
+                    <span className="ml-2 text-[10px] w-4.5 h-4.5 rounded inline-flex items-center justify-center font-black text-black"
+                      style={{background:"linear-gradient(135deg,#f4ff00,#00c8ff)"}}>
                       {activeCount}
                     </span>
                   )}
                 </h2>
                 {activeCount > 0 && (
                   <button onClick={clearAll}
-                    className="text-xs font-black uppercase tracking-wider transition-colors"
-                    style={{color:"rgba(124,58,237,0.7)",fontFamily:"var(--font-bc)"}}>
+                    className="text-[10px] font-black uppercase tracking-wider text-[#ef4444]/80 hover:text-[#ef4444] transition-colors"
+                    style={{fontFamily:"var(--font-bc)"}}>
                     Clear All
                   </button>
                 )}
@@ -403,9 +460,9 @@ export default function SearchClient({ rate }: { rate: number }) {
                       <button key={o.value} onClick={() => setMaxPrice(o.value)}
                         className="py-2 rounded-xl text-xs font-bold text-center transition-all"
                         style={{
-                          background: active ? "rgba(124,58,237,0.18)" : "rgba(255,255,255,0.03)",
-                          border: active ? "1px solid rgba(124,58,237,0.5)" : "1px solid rgba(255,255,255,0.05)",
-                          color: active ? "#c4b5fd" : "rgba(255,255,255,0.35)",
+                          background: active ? "rgba(244,255,0,0.12)" : "rgba(255,255,255,0.03)",
+                          border: active ? "1px solid rgba(244,255,0,0.4)" : "1px solid rgba(255,255,255,0.05)",
+                          color: active ? "#f4ff00" : "rgba(255,255,255,0.35)",
                         }}>
                         {o.label}
                       </button>
@@ -418,8 +475,8 @@ export default function SearchClient({ rate }: { rate: number }) {
               <FilterBox title="Deals" badge={sale ? 1 : undefined}>
                 <div className="flex items-center justify-between px-2 py-1">
                   <div>
-                    <p className="text-sm font-semibold" style={{color: sale ? "#c4b5fd" : "rgba(255,255,255,0.45)"}}>On Sale Only</p>
-                    <p className="text-xs text-gray-700">Discounted games</p>
+                    <p className="text-sm font-semibold animate-fade-in" style={{color: sale ? "#f4ff00" : "rgba(255,255,255,0.45)"}}>On Sale Only</p>
+                    <p className="text-xs text-gray-500">Discounted games</p>
                   </div>
                   <GamingToggle on={sale} onClick={() => setSale(v => !v)} />
                 </div>
@@ -447,9 +504,9 @@ export default function SearchClient({ rate }: { rate: number }) {
                       <button key={o.value} onClick={() => setMinScore(o.value)}
                         className="py-2 rounded-xl text-xs font-bold text-center transition-all"
                         style={{
-                          background: active ? "rgba(124,58,237,0.18)" : "rgba(255,255,255,0.03)",
-                          border: active ? "1px solid rgba(124,58,237,0.5)" : "1px solid rgba(255,255,255,0.05)",
-                          color: active ? o.color : "rgba(255,255,255,0.35)",
+                          background: active ? "rgba(0,200,255,0.12)" : "rgba(255,255,255,0.03)",
+                          border: active ? "1px solid rgba(0,200,255,0.4)" : "1px solid rgba(255,255,255,0.05)",
+                          color: active ? "#00c8ff" : "rgba(255,255,255,0.35)",
                         }}>
                         {o.label}
                       </button>
@@ -474,40 +531,6 @@ export default function SearchClient({ rate }: { rate: number }) {
         {/* ════ RESULTS ════ */}
         <main className="flex-1 min-w-0">
 
-          {/* Result header */}
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-            <div>
-              {loading && !allItems.length ? (
-                <p className="text-gray-500 text-sm animate-pulse">Searching...</p>
-              ) : results ? (
-                <p className="text-gray-400 text-sm">
-                  <span className="text-white font-black" style={{fontFamily:"var(--font-bc)"}}>{results.total}</span>
-                  {" "}game{results.total !== 1 ? "s" : ""} found
-                  {q && <> for <span className="text-purple-400">&ldquo;{q}&rdquo;</span></>}
-                </p>
-              ) : null}
-            </div>
-
-            {/* Active filter chips */}
-            {activeCount > 0 && (
-              <div className="flex flex-wrap gap-1.5">
-                {sort !== "relevance" && (
-                  <Chip label={SORT_OPTS.find(o=>o.value===sort)?.label ?? ""} onRemove={() => setSort("relevance")} />
-                )}
-                {sale && <Chip label="On Sale" onRemove={() => setSale(false)} />}
-                {platforms.map(p => <Chip key={p} label={p === "win" ? "Windows" : p === "mac" ? "Mac" : "Linux"} onRemove={() => togglePlatform(p)} />)}
-                {maxPrice && <Chip label={`≤ Rs. ${Math.round(parseFloat(maxPrice) * rate).toLocaleString('en-LK')}`} onRemove={() => setMaxPrice("")} />}
-                {minScore > 0 && <Chip label={`Score ${minScore}+`} onRemove={() => setMinScore(0)} />}
-                {genre && <Chip label={GENRES.find(g=>g.value===genre)?.label ?? genre} onRemove={() => setGenre("")} />}
-                <button onClick={clearAll}
-                  className="text-xs px-2.5 py-1 rounded-full font-bold transition-colors"
-                  style={{color:"rgba(239,68,68,0.7)"}}>
-                  Clear all
-                </button>
-              </div>
-            )}
-          </div>
-
           {/* Grid */}
           {allItems.length > 0 ? (
             <>
@@ -516,9 +539,9 @@ export default function SearchClient({ rate }: { rate: number }) {
                 {loading && (
                   <div className="absolute inset-0 z-20 flex flex-col items-center justify-center rounded-2xl transition-all duration-300"
                     style={{
-                      background: "rgba(3, 3, 5, 0.7)",
-                      backdropFilter: "blur(4px)",
-                      border: "1px solid rgba(124, 58, 237, 0.12)",
+                      background: "rgba(3, 3, 5, 0.72)",
+                      backdropFilter: "blur(6px)",
+                      border: "1px solid rgba(244, 255, 0, 0.08)",
                     }}>
                     
                     {/* Glowing spinning matrix core */}
@@ -545,7 +568,7 @@ export default function SearchClient({ rate }: { rate: number }) {
                         position: "absolute", inset: 8,
                         borderRadius: "50%",
                         border: "2px solid transparent",
-                        borderBottomColor: "rgba(167, 139, 250, 0.6)",
+                        borderBottomColor: "rgba(244, 255, 0, 0.6)",
                         borderLeftColor: "rgba(0, 200, 255, 0.4)",
                         animation: "gv-spin 1.2s cubic-bezier(0.4,0,0.6,1) infinite reverse",
                       }} />
@@ -584,14 +607,14 @@ export default function SearchClient({ rate }: { rate: number }) {
                 <div className="mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-xl border border-white/[0.04]"
                   style={{
                     background: "linear-gradient(160deg, rgba(12, 12, 20, 0.6) 0%, rgba(6, 6, 12, 0.8) 100%)",
-                    border: "1px solid rgba(124, 58, 237, 0.12)",
+                    border: "1px solid rgba(0, 200, 255, 0.15)",
                     boxShadow: "0 4px 20px rgba(0,0,0,0.4)"
                   }}>
                   {/* Left: Info status line */}
                   <div className="text-xs uppercase tracking-widest font-black" style={{fontFamily: "var(--font-bc)", color: "rgba(255,255,255,0.4)"}}>
-                    <span className="text-[#a78bfa]">// PAGE CONFIG:</span> {page + 1} <span className="text-gray-700">OF</span> {totalPages} 
-                    <span className="mx-2 text-gray-700">•</span> 
-                    <span className="text-[#06b6d4]">SHOWING:</span> {allItems.length} <span className="text-gray-700">OF</span> {results?.total} ITEMS
+                    <span className="text-[#f4ff00]">// PAGE CONFIG:</span> {page + 1} <span className="text-gray-500">OF</span> {totalPages} 
+                    <span className="mx-2 text-gray-500">•</span> 
+                    <span className="text-[#00c8ff]">SHOWING:</span> {allItems.length} <span className="text-gray-500">OF</span> {results?.total} ITEMS
                   </div>
 
                   {/* Right: Controls block */}
@@ -702,10 +725,10 @@ export default function SearchClient({ rate }: { rate: number }) {
 /* ── Chip ─────────────────────────────────────────────────────────────────── */
 function Chip({ label, onRemove }: { label: string; onRemove: () => void }) {
   return (
-    <span className="flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full font-semibold"
-      style={{background:"rgba(124,58,237,0.15)",border:"1px solid rgba(124,58,237,0.3)",color:"#c4b5fd"}}>
+    <span className="flex items-center gap-1.5 text-[10px] uppercase font-black px-2.5 py-1 rounded-lg"
+      style={{background:"rgba(0,200,255,0.08)",border:"1px solid rgba(0,200,255,0.2)",color:"#00c8ff", fontFamily: "var(--font-bc)", letterSpacing: "0.05em"}}>
       {label}
-      <button onClick={onRemove} className="text-purple-400 hover:text-white transition-colors text-xs font-bold ml-0.5">✕</button>
+      <button onClick={onRemove} className="text-[#00c8ff]/75 hover:text-white transition-colors font-bold ml-0.5">✕</button>
     </span>
   );
 }
