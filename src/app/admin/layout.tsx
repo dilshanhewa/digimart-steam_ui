@@ -22,9 +22,13 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   useEffect(() => {
     if (isLoginPage) return;
-    if (!loading && (!user || user.email !== ADMIN_EMAIL)) {
-      router.replace("/admin/login");
-    }
+    if (loading) return;
+    const t = setTimeout(() => {
+      if (!user || user.email !== ADMIN_EMAIL) {
+        router.replace("/admin/login");
+      }
+    }, 200);
+    return () => clearTimeout(t);
   }, [user, loading, router, isLoginPage]);
 
   // Login page renders standalone — no sidebar, no auth check
