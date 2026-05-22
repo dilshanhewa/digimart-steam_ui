@@ -1,5 +1,6 @@
 import { GameItem } from "@/types/game";
 import { supabase, supabaseAdmin } from "./supabase";
+import { uploadSteamHeaderToStorage } from "./storageEngine";
 
 interface CachedPrice {
   id: number;
@@ -148,29 +149,43 @@ export async function verifyAndEnrichGames(games: GameItem[]): Promise<GameItem[
                 // Update in-memory
                 priceCache.set(id, cachedItem);
 
-                // Asynchronously upsert to Supabase (Layer 2 DB Cache) using service role
-                (async () => {
-                  try {
-                    const { error } = await supabaseAdmin.from("products").upsert({
-                      id,
-                      name,
-                      image_url: headerImage || null,
-                      initial_price_usd: price ? price.initial : 0,
-                      final_price_usd: price ? price.final : 0,
-                      discount_percent: price ? price.discount_percent : 0,
-                      is_free: isFree,
-                      platforms,
-                      metascore: metascore || null,
-                      genres,
-                      cached_at: new Date().toISOString()
-                    });
-                    if (error) {
-                      console.warn(`[Supabase Cache Update Failed] appid ${id}:`, error.message);
-                    }
-                  } catch (dbErr: any) {
-                    console.warn(`[Supabase Cache Update Error] appid ${id}:`, dbErr?.message || dbErr);
-                  }
-                })();
+                 // Asynchronously upsert to Supabase (Layer 2 DB Cache) using service role
+                 (async () => {
+                   try {
+                     let finalImageUrl = headerImage || null;
+                     if (headerImage) {
+                       const cachedStorageUrl = await uploadSteamHeaderToStorage(id, headerImage);
+                       if (cachedStorageUrl) {
+                         finalImageUrl = cachedStorageUrl;
+                         // Update in-memory cache with the new Supabase CDN URL
+                         const memCached = priceCache.get(id);
+                         if (memCached) {
+                           memCached.header_image = finalImageUrl;
+                           priceCache.set(id, memCached);
+                         }
+                       }
+                     }
+ 
+                     const { error } = await supabaseAdmin.from("products").upsert({
+                       id,
+                       name,
+                       image_url: finalImageUrl,
+                       initial_price_usd: price ? price.initial : 0,
+                       final_price_usd: price ? price.final : 0,
+                       discount_percent: price ? price.discount_percent : 0,
+                       is_free: isFree,
+                       platforms,
+                       metascore: metascore || null,
+                       genres,
+                       cached_at: new Date().toISOString()
+                     });
+                     if (error) {
+                       console.warn(`[Supabase Cache Update Failed] appid ${id}:`, error.message);
+                     }
+                   } catch (dbErr: any) {
+                     console.warn(`[Supabase Cache Update Error] appid ${id}:`, dbErr?.message || dbErr);
+                   }
+                 })();
 
               } else {
                 // Steam details request failed for this app specifically
@@ -260,10 +275,8 @@ export async function verifyAndEnrichGames(games: GameItem[]): Promise<GameItem[
       }
       enriched.push(game);
     } else {
-      // Hard Fallback: If verification pending, preserve game only if it has solid prices in feed
+      // Hard Fallback: only keep if it already has a confirmed non-zero price in the feed
       if (game.price && game.price.final > 0) {
-        enriched.push(game);
-      } else if (!game.price) {
         enriched.push(game);
       }
     }
