@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import ImageComponent from "next/image";
 import { getSteamImageFallbackChain } from "@/utils/imageEngine";
 
@@ -128,12 +128,23 @@ export default function GamingImage({ src, alt, fill, sizes, className, priority
   const [loaded, setLoaded] = useState(false);
   const [error, setError]   = useState(false);
   const [chainIndex, setChainIndex] = useState(0);
-  const [fallbackChain, setFallbackChain] = useState<string[]>([]);
 
-  // Generate fallback chain whenever source URL or steamId changes
+  // Build chain synchronously on first render — never start with an empty array.
+  // An empty initial value means the first render uses src directly, then the
+  // useEffect fires, resets loaded=false, but next/image doesn't remount (same
+  // key) so onLoad never fires again → spinner stuck forever.
+  const [fallbackChain, setFallbackChain] = useState<string[]>(() =>
+    getSteamImageFallbackChain(steamId || "", src)
+  );
+
+  // Track the identity of the image so we only reset when it actually changes.
+  const prevKey = useRef(`${steamId ?? ""}::${src}`);
+
   useEffect(() => {
-    const chain = getSteamImageFallbackChain(steamId || "", src);
-    setFallbackChain(chain);
+    const key = `${steamId ?? ""}::${src}`;
+    if (prevKey.current === key) return;
+    prevKey.current = key;
+    setFallbackChain(getSteamImageFallbackChain(steamId || "", src));
     setChainIndex(0);
     setError(false);
     setLoaded(false);
@@ -142,15 +153,13 @@ export default function GamingImage({ src, alt, fill, sizes, className, priority
   const handleError = () => {
     const nextIndex = chainIndex + 1;
     if (nextIndex < fallbackChain.length) {
-      console.warn(`[ImageEngine] Image failed to load: ${fallbackChain[chainIndex]}. Cycling to fallback ${nextIndex + 1}/${fallbackChain.length}: ${fallbackChain[nextIndex]}`);
       setChainIndex(nextIndex);
     } else {
-      console.error(`[ImageEngine] All fallback image paths failed to load for Steam ID ${steamId}: ${src}`);
       setError(true);
     }
   };
 
-  const currentSrc = fallbackChain[chainIndex] || src;
+  const currentSrc = fallbackChain[chainIndex] ?? src;
 
   return (
     <>

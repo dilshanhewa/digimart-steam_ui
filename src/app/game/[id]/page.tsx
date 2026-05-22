@@ -508,7 +508,9 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
                 <div>
                   <p className="text-xs font-black uppercase tracking-[0.1em] mb-1"
                     style={{color:"rgba(244,255,0,0.6)",fontFamily:"var(--font-bc)"}}>LANGUAGES</p>
-                  <p className="text-gray-600 text-xs leading-relaxed">{stripHtml(game.supported_languages).split(",").slice(0,6).join(", ")}</p>
+                  <p className="text-gray-600 text-xs leading-relaxed">
+                    {stripHtml(game.supported_languages).replace(/\*/g, "").split(",").map(l => l.trim()).filter(Boolean).slice(0, 6).join(", ")}
+                  </p>
                 </div>
               )}
             </div>
