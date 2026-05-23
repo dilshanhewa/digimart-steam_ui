@@ -1,19 +1,18 @@
 "use client";
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { supabase } from "@/utils/supabase";
 import AdminShell from "@/components/AdminShell";
-
-const CARD: React.CSSProperties = {
-  background: "rgba(255,255,255,0.03)",
-  border: "1px solid rgba(255,255,255,0.07)",
-  borderRadius: 10,
-  padding: "18px 20px",
-};
+import { getDashboardStats } from "./actions";
 
 const STATUS_COLORS: Record<string, string> = {
-  pending: "#f59e0b", processing: "#3b82f6", delivered: "#22c55e", cancelled: "#ef4444", refunded: "#a855f7",
+  pending: "var(--neon-orange)",
+  processing: "var(--neon-cyan)",
+  delivered: "var(--neon-green)",
+  cancelled: "var(--neon-red)",
+  refunded: "var(--neon-purple)",
 };
 
 function fmt(n: number) {
@@ -26,9 +25,15 @@ function getDateStr(d: Date) {
 
 export default function AdminDashboard() {
   const [stats, setStats] = useState({
-    totalProducts: 0, activeProducts: 0,
-    totalOrders: 0, pendingOrders: 0, processingOrders: 0, deliveredOrders: 0,
-    totalRevenue: 0, monthRevenue: 0, avgOrderValue: 0,
+    totalProducts: 0,
+    activeProducts: 0,
+    totalOrders: 0,
+    pendingOrders: 0,
+    processingOrders: 0,
+    deliveredOrders: 0,
+    totalRevenue: 0,
+    monthRevenue: 0,
+    avgOrderValue: 0,
   });
   const [recentOrders, setRecentOrders] = useState<any[]>([]);
   const [chartData, setChartData] = useState<{ date: string; revenue: number; orders: number }[]>([]);
@@ -36,213 +41,321 @@ export default function AdminDashboard() {
 
   useEffect(() => {
     (async () => {
-      const now = new Date();
-      const monthStart = new Date(now.getFullYear(), now.getMonth(), 1).toISOString();
-      const chartStart = new Date(now); chartStart.setDate(now.getDate() - 6);
-
-      const [
-        { count: totalProducts },
-        { count: activeProducts },
-        { count: totalOrders },
-        { data: allOrders },
-        { data: revenueData },
-        { data: monthData },
-      ] = await Promise.all([
-        supabase.from("products").select("*", { count: "exact", head: true }),
-        supabase.from("products").select("*", { count: "exact", head: true }).eq("is_active", true),
-        supabase.from("orders").select("*", { count: "exact", head: true }),
-        supabase.from("orders").select("id,status,grand_total,customer_name,customer_phone,items,created_at")
-          .order("created_at", { ascending: false }).limit(8),
-        supabase.from("orders").select("grand_total,status,created_at")
-          .gte("created_at", chartStart.toISOString()),
-        supabase.from("orders").select("grand_total")
-          .eq("status", "delivered").gte("created_at", monthStart),
-      ]);
-
-      const orders = allOrders ?? [];
-      const chart7 = revenueData ?? [];
-
-      // Revenue calculations (count only delivered orders as revenue)
-      const { data: deliveredAll } = await supabase
-        .from("orders").select("grand_total").eq("status", "delivered");
-      const totalRevenue = (deliveredAll ?? []).reduce((s: number, o: any) => s + (o.grand_total ?? 0), 0);
-      const monthRevenue = (monthData ?? []).reduce((s: number, o: any) => s + (o.grand_total ?? 0), 0);
-      const deliveredCount = (deliveredAll ?? []).length;
-
-      // Last 7 days chart
-      const last7 = Array.from({ length: 7 }, (_, i) => {
-        const d = new Date(now); d.setDate(now.getDate() - (6 - i));
-        return getDateStr(d);
-      });
-      const dayMap = new Map(last7.map(d => [d, { date: d, revenue: 0, orders: 0 }]));
-      chart7.forEach((o: any) => {
-        const day = o.created_at?.split("T")[0];
-        if (day && dayMap.has(day) && o.status === "delivered") {
-          dayMap.get(day)!.revenue += o.grand_total ?? 0;
-          dayMap.get(day)!.orders++;
-        }
-      });
-
-      setStats({
-        totalProducts: totalProducts ?? 0,
-        activeProducts: activeProducts ?? 0,
-        totalOrders: totalOrders ?? 0,
-        pendingOrders: orders.filter((x: any) => x.status === "pending").length,
-        processingOrders: orders.filter((x: any) => x.status === "processing").length,
-        deliveredOrders: orders.filter((x: any) => x.status === "delivered").length,
-        totalRevenue,
-        monthRevenue,
-        avgOrderValue: deliveredCount ? totalRevenue / deliveredCount : 0,
-      });
-      setRecentOrders(orders);
-      setChartData(last7.map(d => dayMap.get(d)!));
+      const res = await getDashboardStats();
+      if (res.success && res.stats && res.chartData) {
+        setStats(res.stats);
+        setRecentOrders(res.recentOrders ?? []);
+        setChartData(res.chartData);
+      } else {
+        console.error("Failed to load dashboard telemetry:", res.error);
+      }
       setLoading(false);
     })();
   }, []);
 
-  if (loading) return (
-    <AdminShell>
-      <div style={{ padding: "28px 32px" }}>
-        <div style={{ color: "#334155", fontSize: 13 }}>Loading dashboard…</div>
-      </div>
-    </AdminShell>
-  );
+  if (loading) {
+    return (
+      <AdminShell>
+        <div className="flex-1 flex flex-col items-center justify-center p-20">
+          <div className="circle-loader-hud mb-4" />
+          <div className="font-mono text-xs tracking-widest text-[#00ffff]/80 uppercase animate-pulse">
+            Establishing Telemetry Link...
+          </div>
+        </div>
+      </AdminShell>
+    );
+  }
 
   const maxRev = Math.max(...chartData.map(d => d.revenue), 1);
+  const maxOrd = Math.max(...chartData.map(d => d.orders), 1);
   const today = getDateStr(new Date());
 
   return (
     <AdminShell>
-      <div style={{ padding: "28px 32px", maxWidth: 1200 }}>
-
-        {/* Header */}
-        <div style={{ marginBottom: 28 }}>
-          <h1 style={{ fontSize: 20, fontWeight: 700, color: "#f1f5f9", margin: 0 }}>Dashboard</h1>
-          <p style={{ fontSize: 12, color: "#475569", margin: "4px 0 0" }}>
-            {new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}
-          </p>
+      <div className="p-8 max-w-7xl w-full mx-auto space-y-8 font-mono">
+        
+        {/* ── Dashboard Header ──────────────────────────────────────────────── */}
+        <div className="flex items-start justify-between border-b border-[#00ffff]/10 pb-6">
+          <div>
+            <h1 className="hud-title text-2xl font-black text-white tracking-widest">
+              SYSTEM DASHBOARD
+            </h1>
+            <p className="text-[11px] text-[#64748b] mt-1 tracking-wider">
+              HOST DIRECTORY: <span className="text-[#00ffff]">/ADMIN</span> · LIVE REAL-TIME FEED
+            </p>
+          </div>
+          <div className="text-right">
+            <div className="text-[13px] text-white font-bold tracking-widest uppercase">
+              {new Date().toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric", year: "numeric" })}
+            </div>
+            <div className="text-[10px] text-[#64748b] mt-0.5 tracking-[0.15em] font-bold">
+              SYSTEM CLOCK STATUS: [SECURE.SYNCED]
+            </div>
+          </div>
         </div>
 
-        {/* Revenue stats row */}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 14, marginBottom: 14 }}>
-          <StatCard label="Total Revenue" value={fmt(stats.totalRevenue)} color="#F97316" sub="All delivered orders" />
-          <StatCard label="This Month" value={fmt(stats.monthRevenue)} color="#22c55e" sub="Delivered this month" />
-          <StatCard label="Avg Order Value" value={fmt(stats.avgOrderValue)} color="#818CF8" sub="Per delivered order" />
+        {/* ── Key Financial Indicators ───────────────────────────────────────── */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <StatCard
+            label="Gross Telemetry Revenue"
+            value={fmt(stats.totalRevenue)}
+            color="orange"
+            desc="Accumulated earnings from delivered orders"
+            indicator="Rs"
+          />
+          <StatCard
+            label="Current Month Cycles"
+            value={fmt(stats.monthRevenue)}
+            color="green"
+            desc="Monthly delivered quota metrics"
+            indicator="MO"
+          />
+          <StatCard
+            label="Average Transaction telemetry"
+            value={fmt(stats.avgOrderValue)}
+            color="cyan"
+            desc="Averaged revenue payload per delivery"
+            indicator="AVG"
+          />
         </div>
 
-        {/* Order stats row */}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(6, 1fr)", gap: 14, marginBottom: 24 }}>
+        {/* ── Grid Count Matrix Stats ────────────────────────────────────────── */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
           {[
-            { label: "Products",  value: stats.totalProducts,   color: "#94a3b8" },
-            { label: "Active",    value: stats.activeProducts,  color: "#22c55e" },
-            { label: "Orders",    value: stats.totalOrders,     color: "#94a3b8" },
-            { label: "Pending",   value: stats.pendingOrders,   color: "#f59e0b" },
-            { label: "Processing",value: stats.processingOrders,color: "#3b82f6" },
-            { label: "Delivered", value: stats.deliveredOrders, color: "#22c55e" },
-          ].map(({ label, value, color }) => (
-            <div key={label} style={CARD}>
-              <div style={{ fontSize: 10, color: "#475569", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 8 }}>{label}</div>
-              <div style={{ fontSize: 24, fontWeight: 700, color }}>{value}</div>
+            { label: "PRODUCTS LOGGED", value: stats.totalProducts, color: "#94a3b8", labelSub: "Catalog" },
+            { label: "ACTIVE CATALOG", value: stats.activeProducts, color: "var(--neon-green)", labelSub: "Active" },
+            { label: "TOTAL TRANSACTIONS", value: stats.totalOrders, color: "#94a3b8", labelSub: "Orders" },
+            { label: "PENDING PAYLOADS", value: stats.pendingOrders, color: "var(--neon-orange)", labelSub: "Attention" },
+            { label: "IN FULL PROCESSING", value: stats.processingOrders, color: "var(--neon-cyan)", labelSub: "Fulfillment" },
+            { label: "DELIVERED STACK", value: stats.deliveredOrders, color: "var(--neon-green)", labelSub: "Completed" },
+          ].map(({ label, value, color, labelSub }) => (
+            <div
+              key={label}
+              className="cyber-card p-4 flex flex-col justify-between"
+              style={{ minHeight: "100px", borderLeft: `2px solid ${color}` }}
+            >
+              <div>
+                <div className="text-[9px] text-[#64748b] tracking-wider uppercase font-semibold leading-none">{labelSub}</div>
+                <div className="text-[8px] text-[#475569] mt-0.5 font-bold uppercase">{label}</div>
+              </div>
+              <div className="text-2xl font-bold mt-2 font-hud-title tracking-wider" style={{ color }}>{value}</div>
             </div>
           ))}
         </div>
 
-        {/* Revenue chart + recent orders */}
-        <div style={{ display: "grid", gridTemplateColumns: "280px 1fr", gap: 16, marginBottom: 24 }}>
-
-          {/* 7-day bar chart */}
-          <div style={{ ...CARD, padding: "18px 20px" }}>
-            <div style={{ fontSize: 11, fontWeight: 600, color: "#475569", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 16 }}>
-              Revenue — Last 7 Days
+        {/* ── SVG Area Chart & Quick Links row ─────────────────────────────── */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          
+          {/* Glowing Dual Area Chart */}
+          <div className="cyber-card orange p-5 lg:col-span-2 flex flex-col">
+            <div className="flex items-center justify-between border-b border-[#ff5e00]/10 pb-4 mb-4">
+              <h2 className="hud-title text-xs font-black text-[#ff5e00] tracking-widest">
+                [ANALYTICS.7DAYS.HUD]
+              </h2>
+              <div className="flex gap-4 text-[9px] tracking-widest">
+                <span className="flex items-center gap-1.5 text-[#ff5e00]">
+                  <span className="w-2 h-2 rounded-full bg-[#ff5e00] shadow-[0_0_8px_#ff5e00]" />
+                  REVENUE
+                </span>
+                <span className="flex items-center gap-1.5 text-[#00ffff]">
+                  <span className="w-2 h-2 rounded-full bg-[#00ffff] shadow-[0_0_8px_#00ffff]" />
+                  ORDERS VOLUME
+                </span>
+              </div>
             </div>
-            <svg viewBox="0 0 240 80" style={{ width: "100%", overflow: "visible" }}>
-              {chartData.map((d, i) => {
-                const barH = Math.max(2, (d.revenue / maxRev) * 64);
-                const x = i * 34 + 4;
-                const isToday = d.date === today;
-                return (
-                  <g key={d.date}>
-                    <rect x={x} y={74 - barH} width={28} height={barH} rx={3}
-                      fill={isToday ? "#F97316" : d.revenue > 0 ? "#4F46E5" : "#1e293b"} />
-                    <text x={x + 14} y={78} textAnchor="middle" fill="#334155" fontSize={7}>
-                      {new Date(d.date + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric" })}
-                    </text>
-                  </g>
-                );
-              })}
-            </svg>
-            <div style={{ marginTop: 8, display: "flex", gap: 12, fontSize: 10, color: "#475569" }}>
-              <span style={{ display: "flex", alignItems: "center", gap: 4 }}>
-                <span style={{ width: 8, height: 8, borderRadius: 2, background: "#F97316", display: "inline-block" }} />
-                Today
-              </span>
-              <span style={{ display: "flex", alignItems: "center", gap: 4 }}>
-                <span style={{ width: 8, height: 8, borderRadius: 2, background: "#4F46E5", display: "inline-block" }} />
-                Delivered
-              </span>
+
+            <div className="flex-1 min-h-[220px] w-full flex items-end">
+              <svg viewBox="0 0 600 200" className="w-full h-full overflow-visible select-none">
+                <defs>
+                  <linearGradient id="glowOrange" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="var(--neon-orange)" stopOpacity="0.45" />
+                    <stop offset="100%" stopColor="var(--neon-orange)" stopOpacity="0.0" />
+                  </linearGradient>
+                  <linearGradient id="glowCyan" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="var(--neon-cyan)" stopOpacity="0.3" />
+                    <stop offset="100%" stopColor="var(--neon-cyan)" stopOpacity="0.0" />
+                  </linearGradient>
+                </defs>
+
+                {/* Grid guidelines */}
+                {[0, 50, 100, 150].map((y) => (
+                  <line key={y} x1="30" y1={y + 10} x2="590" y2={y + 10} stroke="rgba(255,255,255,0.02)" strokeDasharray="3 3" />
+                ))}
+
+                {/* Draw charts */}
+                {(() => {
+                  const pointsCount = chartData.length;
+                  const widthStep = 540 / (pointsCount - 1);
+                  
+                  // Compute SVG paths for Area Charts
+                  const revPoints = chartData.map((d, i) => {
+                    const x = i * widthStep + 30;
+                    const y = 160 - (d.revenue / maxRev) * 130;
+                    return { x, y };
+                  });
+                  
+                  const ordPoints = chartData.map((d, i) => {
+                    const x = i * widthStep + 30;
+                    const y = 160 - (d.orders / maxOrd) * 110;
+                    return { x, y };
+                  });
+
+                  const revPathStr = revPoints.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x} ${p.y}`).join(" ");
+                  const revAreaStr = `${revPathStr} L ${revPoints[pointsCount-1].x} 160 L ${revPoints[0].x} 160 Z`;
+
+                  const ordPathStr = ordPoints.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x} ${p.y}`).join(" ");
+                  const ordAreaStr = `${ordPathStr} L ${ordPoints[pointsCount-1].x} 160 L ${ordPoints[0].x} 160 Z`;
+
+                  return (
+                    <g>
+                      {/* Area fills */}
+                      <path d={ordAreaStr} fill="url(#glowCyan)" />
+                      <path d={revAreaStr} fill="url(#glowOrange)" />
+
+                      {/* Stroke lines */}
+                      <path d={ordPathStr} fill="none" stroke="var(--neon-cyan)" strokeWidth="2.5" strokeLinecap="round" opacity="0.8" />
+                      <path d={revPathStr} fill="none" stroke="var(--neon-orange)" strokeWidth="3" strokeLinecap="round" className="drop-shadow-[0_0_8px_var(--neon-orange)]" />
+
+                      {/* Verticals and glowing dots */}
+                      {chartData.map((d, i) => {
+                        const rP = revPoints[i];
+                        const oP = ordPoints[i];
+                        const isToday = d.date === today;
+
+                        return (
+                          <g key={d.date}>
+                            {/* Hover line indicators */}
+                            <line x1={rP.x} y1="10" x2={rP.x} y2="160" stroke="rgba(255,255,255,0.03)" strokeWidth="1" />
+                            
+                            {/* Glowing dots */}
+                            <circle cx={rP.x} cy={rP.y} r="4" fill="#fff" stroke="var(--neon-orange)" strokeWidth="2.5" className="drop-shadow-[0_0_8px_var(--neon-orange)]" />
+                            <circle cx={oP.x} cy={oP.y} r="3" fill="#fff" stroke="var(--neon-cyan)" strokeWidth="2" />
+
+                            {/* X-Axis labels */}
+                            <text x={rP.x} y="178" fill="#475569" fontSize="9" textAnchor="middle" fontWeight="bold">
+                              {new Date(d.date + "T00:00:00").toLocaleDateString("en-US", { day: "numeric", month: "short" })}
+                            </text>
+                            {isToday && (
+                              <text x={rP.x} y="190" fill="var(--neon-orange)" fontSize="8" textAnchor="middle" fontWeight="black">
+                                [TODAY]
+                              </text>
+                            )}
+                          </g>
+                        );
+                      })}
+                    </g>
+                  );
+                })()}
+              </svg>
             </div>
           </div>
 
-          {/* Quick stats */}
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, alignContent: "start" }}>
-            <QuickStat label="Pending attention" value={stats.pendingOrders} color="#f59e0b" href="/admin/orders?status=pending" desc="Need processing" />
-            <QuickStat label="In processing" value={stats.processingOrders} color="#3b82f6" href="/admin/orders?status=processing" desc="Being fulfilled" />
-            <QuickStat label="Delivered today" value={chartData[6]?.orders ?? 0} color="#22c55e" href="/admin/orders?status=delivered" desc="Completed today" />
-            <QuickStat label="Total products" value={stats.activeProducts} color="#818CF8" href="/admin/products" desc="In active catalog" />
+          {/* Quick Operations Actions Dashboard list */}
+          <div className="flex flex-col gap-4 justify-between">
+            <QuickLinkCard
+              label="Pending transactions"
+              value={stats.pendingOrders}
+              color="orange"
+              href="/admin/orders?status=pending"
+              desc="Needs manual review / processing keys"
+            />
+            <QuickLinkCard
+              label="Active processing queue"
+              value={stats.processingOrders}
+              color="cyan"
+              href="/admin/orders?status=processing"
+              desc="Currently mapped under delivery queues"
+            />
+            <QuickLinkCard
+              label="Delivered today"
+              value={chartData[6]?.orders ?? 0}
+              color="green"
+              href="/admin/orders?status=delivered"
+              desc="Completed transactions within 24h cycle"
+            />
+            <QuickLinkCard
+              label="Active products in stock"
+              value={stats.activeProducts}
+              color="purple"
+              href="/admin/products"
+              desc="Available digital cartridges online"
+            />
           </div>
+
         </div>
 
-        {/* Recent Orders table */}
-        <div style={{ ...CARD, padding: 0, overflow: "hidden" }}>
-          <div style={{ padding: "14px 20px", borderBottom: "1px solid rgba(255,255,255,0.06)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <span style={{ fontSize: 13, fontWeight: 600, color: "#e2e8f0" }}>Recent Orders</span>
-            <Link href="/admin/orders" style={{ fontSize: 12, color: "#F97316", textDecoration: "none" }}>View all →</Link>
+        {/* ── Recent Orders Table Registry ──────────────────────────────────── */}
+        <div className="cyber-card p-0 overflow-hidden">
+          <div className="px-6 py-4 border-b border-[#00ffff]/10 flex items-center justify-between bg-black/35">
+            <span className="font-hud-title text-sm font-black text-white tracking-widest">
+              [RECENT.PAYLOAD.REGISTRY]
+            </span>
+            <Link href="/admin/orders" className="cyber-btn text-xs">
+              Open Full Logs →
+            </Link>
           </div>
-          <table style={{ width: "100%", borderCollapse: "collapse" }}>
-            <thead>
-              <tr style={{ borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
-                {["Customer", "Items", "Total", "Status", "Date", ""].map(h => (
-                  <th key={h} style={{ padding: "9px 16px", textAlign: "left", fontSize: 10, color: "#475569", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.06em" }}>{h}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {recentOrders.map(o => (
-                <tr key={o.id} style={{ borderBottom: "1px solid rgba(255,255,255,0.03)" }}>
-                  <td style={{ padding: "11px 16px" }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                      <div style={{ width: 28, height: 28, borderRadius: "50%", background: "#1e293b", border: "1px solid #334155", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 700, color: "#F97316", flexShrink: 0 }}>
-                        {(o.customer_name ?? "?")[0].toUpperCase()}
-                      </div>
-                      <div>
-                        <div style={{ fontSize: 13, color: "#e2e8f0", fontWeight: 500 }}>{o.customer_name}</div>
-                        <div style={{ fontSize: 11, color: "#475569" }}>{o.customer_phone}</div>
-                      </div>
-                    </div>
-                  </td>
-                  <td style={{ padding: "11px 16px", fontSize: 12, color: "#64748b" }}>
-                    {(o.items ?? []).slice(0, 1).map((i: any) => i.name).join("")}
-                    {(o.items ?? []).length > 1 && <span style={{ color: "#334155" }}> +{(o.items ?? []).length - 1}</span>}
-                  </td>
-                  <td style={{ padding: "11px 16px", fontSize: 13, fontWeight: 600, color: "#e2e8f0" }}>
-                    Rs. {(o.grand_total ?? 0).toLocaleString()}
-                  </td>
-                  <td style={{ padding: "11px 16px" }}><StatusBadge status={o.status} /></td>
-                  <td style={{ padding: "11px 16px", fontSize: 12, color: "#475569" }}>
-                    {new Date(o.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}
-                  </td>
-                  <td style={{ padding: "11px 16px" }}>
-                    <Link href={`/admin/orders/${o.id}`} style={{ fontSize: 12, color: "#64748b", textDecoration: "none", padding: "4px 10px", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 5 }}>
-                      Open
-                    </Link>
-                  </td>
+          
+          <div className="overflow-x-auto hud-scrollbar hud-scrollbar-orange">
+            <table className="cyber-table">
+              <thead>
+                <tr>
+                  <th>CUSTOMER</th>
+                  <th>ITEMS DETAILED</th>
+                  <th>GRAND TOTAL</th>
+                  <th>STATUS CHANNEL</th>
+                  <th>TELEMETRY DATE</th>
+                  <th>ACTION</th>
                 </tr>
-              ))}
-              {recentOrders.length === 0 && (
-                <tr><td colSpan={6} style={{ padding: "28px", textAlign: "center", color: "#334155", fontSize: 13 }}>No orders yet.</td></tr>
-              )}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {recentOrders.map(o => (
+                  <tr key={o.id}>
+                    <td>
+                      <div className="flex items-center gap-3">
+                        <div className="w-8 h-8 rounded-lg bg-black border border-[#00ffff]/15 flex items-center justify-center text-xs font-black text-[#ff5e00] shadow-[inset_0_0_8px_rgba(255,94,0,0.1)]">
+                          {(o.customer_name ?? "?")[0].toUpperCase()}
+                        </div>
+                        <div>
+                          <div className="text-xs font-bold text-white tracking-wide">{o.customer_name}</div>
+                          <div className="text-[10px] text-[#64748b] font-mono mt-0.5">{o.customer_phone}</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td className="text-xs text-[#94a3b8] font-mono">
+                      {(o.items ?? []).slice(0, 1).map((i: any) => i.name).join("")}
+                      {(o.items ?? []).length > 1 && (
+                        <span className="text-[#ff5e00] font-bold"> +{(o.items ?? []).length - 1} OTHER</span>
+                      )}
+                    </td>
+                    <td className="text-xs font-bold text-white font-mono">
+                      Rs. {(o.grand_total ?? 0).toLocaleString()}
+                    </td>
+                    <td>
+                      <StatusBadge status={o.status} />
+                    </td>
+                    <td className="text-[11px] text-[#475569] font-mono">
+                      {new Date(o.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
+                    </td>
+                    <td>
+                      <Link
+                        href={`/admin/orders/${o.id}`}
+                        className="cyber-btn text-[10px] py-1 px-3 border-neutral-700 bg-transparent text-neutral-400 hover:text-white"
+                      >
+                        DECRYPT
+                      </Link>
+                    </td>
+                  </tr>
+                ))}
+                {recentOrders.length === 0 && (
+                  <tr>
+                    <td colSpan={6} className="p-12 text-center text-[#475569] text-xs font-bold tracking-widest uppercase">
+                      No transactional logs recorded in database.
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
         </div>
 
       </div>
@@ -250,24 +363,46 @@ export default function AdminDashboard() {
   );
 }
 
-function StatCard({ label, value, color, sub }: { label: string; value: string; color: string; sub: string }) {
+function StatCard({ label, value, color, desc, indicator }: { label: string; value: string; color: string; desc: string; indicator: string }) {
+  const colorMap: Record<string, string> = {
+    orange: "var(--neon-orange)",
+    green: "var(--neon-green)",
+    cyan: "var(--neon-cyan)",
+  };
+  const activeColor = colorMap[color] || "var(--neon-cyan)";
   return (
-    <div style={{ ...CARD, borderLeft: `3px solid ${color}` }}>
-      <div style={{ fontSize: 10, color: "#475569", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 8 }}>{label}</div>
-      <div style={{ fontSize: 22, fontWeight: 700, color, marginBottom: 4 }}>{value}</div>
-      <div style={{ fontSize: 11, color: "#334155" }}>{sub}</div>
+    <div className={`cyber-card ${color} p-6 relative`}>
+      <span className="absolute top-3 right-4 font-mono text-[9px] font-black text-white/20 select-none">
+        [{indicator}.NET]
+      </span>
+      <div className="text-[9px] text-[#64748b] tracking-[0.12em] uppercase font-bold">{label}</div>
+      <div className="text-2xl font-black mt-2 mb-1 tracking-widest font-hud-title" style={{ color: activeColor }}>
+        {value}
+      </div>
+      <p className="text-[10px] text-[#475569] font-semibold">{desc}</p>
     </div>
   );
 }
 
-function QuickStat({ label, value, color, href, desc }: { label: string; value: number; color: string; href: string; desc: string }) {
+function QuickLinkCard({ label, value, color, href, desc }: { label: string; value: number; color: string; href: string; desc: string }) {
+  const colorClassMap: Record<string, string> = {
+    orange: "border-l-4 border-l-[#ff5e00] hover:border-l-8",
+    cyan: "border-l-4 border-l-[#00ffff] hover:border-l-8",
+    green: "border-l-4 border-l-[#10b981] hover:border-l-8",
+    purple: "border-l-4 border-l-[#8b5cf6] hover:border-l-8",
+  };
   return (
-    <Link href={href} style={{ ...CARD, textDecoration: "none", display: "block", transition: "border-color 0.15s" }}
-      onMouseEnter={e => (e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.12)"}
-      onMouseLeave={e => (e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.07)"}>
-      <div style={{ fontSize: 10, color: "#475569", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 8 }}>{label}</div>
-      <div style={{ fontSize: 24, fontWeight: 700, color }}>{value}</div>
-      <div style={{ fontSize: 11, color: "#334155", marginTop: 4 }}>{desc}</div>
+    <Link
+      href={href}
+      className={`cyber-card p-4 flex flex-col justify-between h-[64px] transition-all duration-200 group text-decoration-none ${colorClassMap[color]}`}
+    >
+      <div className="flex items-center justify-between">
+        <div>
+          <div className="text-[9px] text-[#64748b] font-bold uppercase tracking-wider leading-none group-hover:text-white transition-colors">{label}</div>
+          <div className="text-[8px] text-[#475569] mt-0.5 tracking-wide leading-none">{desc}</div>
+        </div>
+        <div className="text-xl font-bold font-hud-title tracking-widest text-white group-hover:scale-105 transition-transform">{value}</div>
+      </div>
     </Link>
   );
 }
@@ -275,7 +410,15 @@ function QuickStat({ label, value, color, href, desc }: { label: string; value: 
 function StatusBadge({ status }: { status: string }) {
   const color = STATUS_COLORS[status] ?? "#64748b";
   return (
-    <span style={{ fontSize: 11, fontWeight: 600, padding: "3px 9px", borderRadius: 20, background: `${color}18`, color, border: `1px solid ${color}40`, textTransform: "capitalize" }}>
+    <span
+      className="text-[9px] font-bold font-mono px-2.5 py-0.5 rounded-full inline-block tracking-widest border uppercase"
+      style={{
+        backgroundColor: `${color}10`,
+        color,
+        borderColor: `${color}35`,
+        boxShadow: `0 0 4px ${color}10`,
+      }}
+    >
       {status}
     </span>
   );

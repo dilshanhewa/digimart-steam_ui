@@ -12,6 +12,7 @@ interface GameItem {
   price?: { initial: number; final: number; currency: string };
   platforms?: { windows: boolean; mac: boolean; linux: boolean };
   metascore?: string;
+  source?: "DB" | "API";
 }
 interface SearchResult { items: GameItem[]; total: number; page: number; pageSize: number }
 
@@ -598,6 +599,7 @@ export default function SearchClient({ rate }: { rate: number }) {
                       price={game.price}
                       metascore={game.metascore}
                       rate={rate}
+                      source={game.source}
                     />
                   ))}
                 </div>

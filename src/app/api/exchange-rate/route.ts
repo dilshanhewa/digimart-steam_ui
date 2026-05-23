@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getExchangeRate } from "@/utils/currency";
+import { getExchangeRate } from "@/utils/exchangeRate";
 
 export async function GET() {
   try {

@@ -3,7 +3,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SearchClient from "@/components/SearchClient";
 import ShopSkeleton from "@/components/ShopSkeleton";
-import { getExchangeRate } from "@/utils/currency";
+import { getExchangeRate } from "@/utils/exchangeRate";
 
 export default async function ShopPage() {
   const rate = await getExchangeRate();

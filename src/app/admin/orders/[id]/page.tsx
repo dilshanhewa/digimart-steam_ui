@@ -1,15 +1,17 @@
 "use client";
+/* eslint-disable @typescript-eslint/no-explicit-any */
 
-import { useEffect, useState, useCallback } from "react";
+
+import { useEffect, useState, useCallback, Suspense } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
-import { supabase } from "@/utils/supabase";
 import AdminShell from "@/components/AdminShell";
+import { getOrderDetail, updateOrder } from "../../actions";
 
 const STATUSES = ["pending", "processing", "delivered", "cancelled", "refunded"];
 const DESTRUCTIVE = new Set(["cancelled", "refunded"]);
 const STATUS_COLORS: Record<string, string> = {
-  pending: "#f59e0b", processing: "#3b82f6", delivered: "#22c55e", cancelled: "#ef4444", refunded: "#a855f7",
+  pending: "var(--neon-orange)", processing: "var(--neon-cyan)", delivered: "var(--neon-green)", cancelled: "var(--neon-red)", refunded: "var(--neon-purple)",
 };
 const CARD: React.CSSProperties = {
   background: "rgba(255,255,255,0.03)",
@@ -19,7 +21,7 @@ const CARD: React.CSSProperties = {
 
 interface StatusHistoryEntry { status: string; at: string; reason?: string; }
 
-export default function OrderDetailPage() {
+function OrderDetailPageContent() {
   const { id } = useParams<{ id: string }>();
   const [order, setOrder]     = useState<any>(null);
   const [loading, setLoading] = useState(true);
@@ -32,12 +34,13 @@ export default function OrderDetailPage() {
   const [reasonText, setReasonText] = useState("");
 
   useEffect(() => {
-    supabase.from("orders").select("*").eq("id", id).single()
-      .then(({ data }) => {
-        setOrder(data);
-        setLoading(false);
-        setNotes(data?.admin_notes ?? "");
-      });
+    getOrderDetail(id).then(res => {
+      if (res.success && res.data) {
+        setOrder(res.data);
+        setNotes(res.data.admin_notes ?? "");
+      }
+      setLoading(false);
+    });
   }, [id]);
 
   const applyStatus = useCallback(async (status: string, reason?: string) => {
@@ -53,7 +56,7 @@ export default function OrderDetailPage() {
     if (status === "delivered") patch.delivered_at = now;
     if (status === "refunded") patch.refund_reason = reason ?? "";
 
-    await supabase.from("orders").update(patch).eq("id", id);
+    await updateOrder(id, patch);
     setOrder((o: any) => ({ ...o, ...patch }));
     setUpdating(false);
     setConfirmStatus(null);
@@ -72,11 +75,12 @@ export default function OrderDetailPage() {
 
   const saveNotes = async () => {
     setNotesSaving(true);
-    await supabase.from("orders").update({ admin_notes: notes }).eq("id", id);
+    await updateOrder(id, { admin_notes: notes });
     setNotesSaving(false);
     setNotesSaved(true);
     setTimeout(() => setNotesSaved(false), 2000);
   };
+
 
   const copy = (text: string, key: string) => {
     navigator.clipboard.writeText(text);
@@ -383,6 +387,14 @@ export default function OrderDetailPage() {
         </div>
       )}
     </AdminShell>
+  );
+}
+
+export default function OrderDetailPage() {
+  return (
+    <Suspense fallback={<div style={{ color: "#475569", fontSize: 13, padding: 32 }}>Loading Order Terminal...</div>}>
+      <OrderDetailPageContent />
+    </Suspense>
   );
 }
 

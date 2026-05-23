@@ -36,6 +36,17 @@ export default function CheckoutPage() {
   const [priceNotice, setPriceNotice] = useState<string | null>(null);
   const [exchangeRate, setExchangeRate] = useState<number>(305);
   const [validatedItems, setValidatedItems] = useState<any[]>([]);
+  const [initiatingKoko, setInitiatingKoko] = useState(false);
+  const [kokoError, setKokoError] = useState<string | null>(null);
+
+  const isDevMode = typeof window !== "undefined" && (
+    window.location.hostname === "localhost" ||
+    window.location.hostname === "127.0.0.1" ||
+    window.location.hostname.includes("gitpod") ||
+    window.location.hostname.includes("codesandbox") ||
+    window.location.hostname.includes("ngrok") ||
+    window.location.hostname.includes("localhost.direct")
+  );
 
   const validateCart = async (currentCart: CartItem[]) => {
     if (currentCart.length === 0) {
@@ -171,9 +182,73 @@ export default function CheckoutPage() {
     return encodeURIComponent(lines.join("\n"));
   };
 
-  const handleOrder = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!name || !phone || cart.length === 0) return;
+  const validateInputs = () => {
+    if (!name.trim()) {
+      setKokoError("Please enter your full name.");
+      return false;
+    }
+    if (!phone.trim()) {
+      setKokoError("Please enter your phone number.");
+      return false;
+    }
+    return true;
+  };
+
+  const handleKokoCheckout = async () => {
+    if (!validateInputs()) return;
+    setInitiatingKoko(true);
+    setKokoError(null);
+
+    try {
+      const res = await fetch("/api/checkout/koko/initiate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          items: cart,
+          customerName: name,
+          customerPhone: phone,
+          customerEmail: email || null,
+          grandTotal: grandTotal,
+          installment: installment,
+          userId: user?.id || null,
+        }),
+      });
+
+      const data = await res.json();
+      if (!res.ok || !data.success || !data.actionUrl || !data.fields) {
+        throw new Error(data.error || "Failed to initiate Koko Checkout. Please try again.");
+      }
+
+      // Empty cart from local storage before redirecting to prevent duplicate checkouts
+      localStorage.setItem("gv_cart", "[]");
+      window.dispatchEvent(new Event("gv-cart-updated"));
+
+      // Create a temporary form and submit it to Koko
+      const form = document.createElement("form");
+      form.method = "POST";
+      form.action = data.actionUrl;
+
+      Object.entries(data.fields).forEach(([key, value]) => {
+        const input = document.createElement("input");
+        input.type = "hidden";
+        input.name = key;
+        input.value = value as string;
+        form.appendChild(input);
+      });
+
+      document.body.appendChild(form);
+      form.submit();
+    } catch (err: any) {
+      console.error("[Koko Checkout Error]:", err);
+      setKokoError(err.message || "Something went wrong. Please try again or checkout via WhatsApp.");
+    } finally {
+      setInitiatingKoko(false);
+    }
+  };
+
+  const handleWhatsAppCheckout = async () => {
+    if (!validateInputs()) return;
+    setKokoError(null);
 
     // Save order to Supabase if user is signed in
     if (user) {
@@ -182,14 +257,16 @@ export default function CheckoutPage() {
           user_id: user.id,
           items: cart.map(c => ({ id: c.id, name: c.name, priceFormatted: c.priceFormatted })),
           grand_total: Math.round(grandTotal),
+          amount: Math.round(grandTotal),
           installment: Math.round(installment),
           status: "pending",
           customer_name: name,
           customer_phone: phone,
           customer_email: email || null,
+          payment_method: "whatsapp",
+          payment_reference: `REF-WA-${Date.now()}`,
         });
       } catch {
-        // Non-fatal: still open WhatsApp even if save fails
         console.error("[Checkout] Failed to save order to database.");
       }
     }
@@ -199,6 +276,64 @@ export default function CheckoutPage() {
     setSubmitted(true);
     localStorage.setItem("gv_cart", "[]");
     window.dispatchEvent(new Event("gv-cart-updated"));
+  };
+
+  const handleMockKokoSuccess = async () => {
+    if (!validateInputs()) return;
+    setInitiatingKoko(true);
+    setKokoError(null);
+
+    try {
+      // 1. Create a pending order in the database via the initiate endpoint
+      const initRes = await fetch("/api/checkout/koko/initiate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          items: cart,
+          customerName: name,
+          customerPhone: phone,
+          customerEmail: email || null,
+          grandTotal: grandTotal,
+          installment: installment,
+          userId: user?.id || null,
+        }),
+      });
+
+      const initData = await initRes.json();
+      if (!initRes.ok || !initData.success || !initData.orderId) {
+        throw new Error(initData.error || "Failed to initiate transaction in database.");
+      }
+
+      const orderId = initData.orderId;
+
+      // 2. Trigger the Deno Edge Function Webhook directly to test the entire remote auto-fulfillment & SMS alerts stack!
+      const mockTrnId = "MOCK-TRN-" + Date.now();
+      const webhookRes = await fetch("https://buvxpacbzyfmirxsvvgb.supabase.co/functions/v1/kokopay", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          _orderId: orderId,
+          _reference: `REF-${orderId}`,
+          status: "SUCCESS",
+          trnId: mockTrnId,
+          signature: "MOCK-SIGNATURE-BYPASS",
+          _amount: Math.round(grandTotal).toString(),
+          _mId: "c8cca514bdfa0582cdc40c9703c71e9d" // Tells the function it is Sandbox so it bypasses signature checks!
+        }),
+      });
+
+      // Clear cart
+      localStorage.setItem("gv_cart", "[]");
+      window.dispatchEvent(new Event("gv-cart-updated"));
+
+      // 3. Redirect the browser to the victory screen!
+      window.location.href = `/checkout/success?orderId=${orderId}`;
+    } catch (err: any) {
+      console.error("[Mock Checkout Error]:", err);
+      setKokoError(err.message || "Failed to simulate mock checkout transaction.");
+    } finally {
+      setInitiatingKoko(false);
+    }
   };
 
   const CARD = {
@@ -411,7 +546,7 @@ export default function CheckoutPage() {
               </div>
 
               {/* Contact form */}
-              <form onSubmit={handleOrder} style={CARD} className="overflow-hidden">
+              <form onSubmit={(e) => e.preventDefault()} style={CARD} className="overflow-hidden">
                 <div className="h-[2px]" style={{ background: "linear-gradient(90deg,transparent,#00c8ff 40%,#f4ff00 70%,transparent)" }} />
                 <div className="p-5 space-y-4">
                   <p className="text-xs font-black uppercase tracking-[0.1em] mb-1" style={{ color: "rgba(0,200,255,0.8)", fontFamily: "var(--font-bc)" }}>
@@ -445,21 +580,64 @@ export default function CheckoutPage() {
                     </div>
                   ))}
 
-                  <button
-                    type="submit"
-                    className="w-full py-3.5 mt-2 rounded-xl font-black uppercase tracking-widest text-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
-                    style={{
-                      fontFamily: "var(--font-bc)",
-                      background: "linear-gradient(135deg,#25D366,#128C7E)",
-                      color: "#fff",
-                      boxShadow: "0 0 25px rgba(37,211,102,0.25)",
-                    }}
-                  >
-                    <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
-                      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-                    </svg>
-                    ORDER VIA WHATSAPP
-                  </button>
+                  {kokoError && (
+                    <div className="p-3 rounded-xl border border-red-500/25 bg-red-500/5 text-red-400 text-xs font-semibold leading-relaxed">
+                      ⚠️ {kokoError}
+                    </div>
+                  )}
+
+                  <div className="space-y-3 mt-4">
+                    <button
+                      type="button"
+                      disabled={initiatingKoko || cart.length === 0}
+                      onClick={handleKokoCheckout}
+                      className="w-full py-4 rounded-xl font-black uppercase tracking-widest text-sm flex items-center justify-center gap-2.5 transition-all cursor-pointer bg-yellow-400 text-black hover:bg-yellow-300 shadow-[0_0_25px_rgba(244,255,0,0.18)] disabled:opacity-50 disabled:pointer-events-none"
+                      style={{
+                        fontFamily: "var(--font-bc)",
+                      }}
+                    >
+                      {initiatingKoko ? (
+                        <div className="w-4 h-4 rounded-full border-2 border-black border-t-transparent animate-spin" />
+                      ) : (
+                        <img src="/koko.png" alt="Koko" className="h-4.5 object-contain" />
+                      )}
+                      {initiatingKoko ? "CONNECTING TO KOKO..." : "PAY WITH KOKO (3x INSTALLMENTS)"}
+                    </button>
+
+                    <button
+                      type="button"
+                      disabled={initiatingKoko || cart.length === 0}
+                      onClick={handleWhatsAppCheckout}
+                      className="w-full py-3 rounded-xl font-black uppercase tracking-widest text-xs flex items-center justify-center gap-2 transition-all cursor-pointer bg-transparent border border-emerald-500/25 text-emerald-400 hover:bg-emerald-500/5 disabled:opacity-50"
+                      style={{
+                        fontFamily: "var(--font-bc)",
+                      }}
+                    >
+                      <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                      </svg>
+                      ORDER VIA WHATSAPP (MANUAL)
+                    </button>
+
+                    {isDevMode && (
+                      <div className="pt-4 border-t border-yellow-400/10 mt-4 space-y-2">
+                        <p className="text-[10px] text-yellow-400/50 font-black uppercase tracking-widest text-center" style={{ fontFamily: "var(--font-bc)" }}>
+                          🛠️ Sandbox Developer Tool
+                        </p>
+                        <button
+                          type="button"
+                          disabled={initiatingKoko || cart.length === 0}
+                          onClick={handleMockKokoSuccess}
+                          className="w-full py-3 rounded-xl font-black uppercase tracking-widest text-xs flex items-center justify-center gap-2 transition-all cursor-pointer bg-yellow-400/5 border border-yellow-400/20 text-yellow-400 hover:bg-yellow-400/15 disabled:opacity-50"
+                          style={{
+                            fontFamily: "var(--font-bc)",
+                          }}
+                        >
+                          Simulate Success (Dev Bypass)
+                        </button>
+                      </div>
+                    )}
+                  </div>
                 </div>
               </form>
             </div>

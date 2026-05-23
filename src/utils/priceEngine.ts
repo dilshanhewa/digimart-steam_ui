@@ -1,6 +1,14 @@
 import { GameItem } from "@/types/game";
 import { supabase, supabaseAdmin } from "./supabase";
 import { uploadSteamHeaderToStorage } from "./storageEngine";
+import { cacheLife } from "next/cache";
+
+async function getCachedTime(): Promise<number> {
+  "use cache";
+  cacheLife("minutes");
+  return Date.now();
+}
+
 
 interface CachedPrice {
   id: number;
@@ -14,6 +22,8 @@ interface CachedPrice {
   platforms?: { windows: boolean; mac: boolean; linux: boolean };
   genres?: string[];
   metascore?: number;
+  source?: "DB" | "API";
+  is_active?: boolean;
 }
 
 // Layer 1 Cache: In-memory cache for ultra-fast lookup (sub-1ms)
@@ -30,10 +40,10 @@ const DATABASE_TTL_HOURS = 12;
  * Verifies and enriches pricing information for any list of games by cross-referencing
  * with our Supabase Postgres cache, falling back to official Steam App Details API on cache miss.
  */
-export async function verifyAndEnrichGames(games: GameItem[]): Promise<GameItem[]> {
+export async function verifyAndEnrichGames(games: GameItem[], saveToDb = false): Promise<GameItem[]> {
   if (!games || games.length === 0) return [];
 
-  const now = Date.now();
+  const now = await getCachedTime();
   const needDbResolve: number[] = [];
   const staleFallbacks = new Map<number, CachedPrice>();
 
@@ -58,7 +68,7 @@ export async function verifyAndEnrichGames(games: GameItem[]): Promise<GameItem[
 
         for (const row of dbRows) {
           const cachedAt = new Date(row.cached_at);
-          const isFresh = cachedAt > dbCutoff;
+          const isFresh = cachedAt > dbCutoff || row.is_active === false;
 
           const cachedItem: CachedPrice = {
             id: row.id,
@@ -72,6 +82,8 @@ export async function verifyAndEnrichGames(games: GameItem[]): Promise<GameItem[
             genres: row.genres || undefined,
             metascore: row.metascore || undefined,
             timestamp: now, // Promoted to fresh in memory
+            source: "DB",
+            is_active: row.is_active !== undefined ? row.is_active : true,
           };
 
           if (isFresh) {
@@ -144,48 +156,51 @@ export async function verifyAndEnrichGames(games: GameItem[]): Promise<GameItem[
                   genres,
                   metascore,
                   timestamp: now,
+                  source: saveToDb ? "DB" : "API",
                 };
 
                 // Update in-memory
                 priceCache.set(id, cachedItem);
 
-                 // Asynchronously upsert to Supabase (Layer 2 DB Cache) using service role
-                 (async () => {
-                   try {
-                     let finalImageUrl = headerImage || null;
-                     if (headerImage) {
-                       const cachedStorageUrl = await uploadSteamHeaderToStorage(id, headerImage);
-                       if (cachedStorageUrl) {
-                         finalImageUrl = cachedStorageUrl;
-                         // Update in-memory cache with the new Supabase CDN URL
-                         const memCached = priceCache.get(id);
-                         if (memCached) {
-                           memCached.header_image = finalImageUrl;
-                           priceCache.set(id, memCached);
+                 // Asynchronously upsert to Supabase (Layer 2 DB Cache) using service role only if saveToDb is enabled
+                 if (saveToDb) {
+                   (async () => {
+                     try {
+                       let finalImageUrl = headerImage || null;
+                       if (headerImage) {
+                         const cachedStorageUrl = await uploadSteamHeaderToStorage(id, headerImage);
+                         if (cachedStorageUrl) {
+                           finalImageUrl = cachedStorageUrl;
+                           // Update in-memory cache with the new Supabase CDN URL
+                           const memCached = priceCache.get(id);
+                           if (memCached) {
+                             memCached.header_image = finalImageUrl;
+                             priceCache.set(id, memCached);
+                           }
                          }
                        }
-                     }
  
-                     const { error } = await supabaseAdmin.from("products").upsert({
-                       id,
-                       name,
-                       image_url: finalImageUrl,
-                       initial_price_usd: price ? price.initial : 0,
-                       final_price_usd: price ? price.final : 0,
-                       discount_percent: price ? price.discount_percent : 0,
-                       is_free: isFree,
-                       platforms,
-                       metascore: metascore || null,
-                       genres,
-                       cached_at: new Date().toISOString()
-                     });
-                     if (error) {
-                       console.warn(`[Supabase Cache Update Failed] appid ${id}:`, error.message);
+                       const { error } = await supabaseAdmin.from("products").upsert({
+                         id,
+                         name,
+                         image_url: finalImageUrl,
+                         initial_price_usd: price ? price.initial : 0,
+                         final_price_usd: price ? price.final : 0,
+                         discount_percent: price ? price.discount_percent : 0,
+                         is_free: isFree,
+                         platforms,
+                         metascore: metascore || null,
+                         genres,
+                         cached_at: new Date(now).toISOString()
+                       });
+                       if (error) {
+                         console.warn(`[Supabase Cache Update Failed] appid ${id}:`, error.message);
+                       }
+                     } catch (dbErr: any) {
+                       console.warn(`[Supabase Cache Update Error] appid ${id}:`, dbErr?.message || dbErr);
                      }
-                   } catch (dbErr: any) {
-                     console.warn(`[Supabase Cache Update Error] appid ${id}:`, dbErr?.message || dbErr);
-                   }
-                 })();
+                   })();
+                 }
 
               } else {
                 // Steam details request failed for this app specifically
@@ -259,8 +274,8 @@ export async function verifyAndEnrichGames(games: GameItem[]): Promise<GameItem[
   for (const game of games) {
     const cached = priceCache.get(game.id);
     if (cached && cached.verified) {
-      if (cached.is_free || (cached.final === 0 && !cached.is_free)) {
-        // Filter out free or invalid items
+      if (cached.is_free || (cached.final === 0 && !cached.is_free) || cached.is_active === false) {
+        // Filter out free, invalid items, or explicitly inactive games
         continue;
       }
       game.price = {
@@ -273,10 +288,12 @@ export async function verifyAndEnrichGames(games: GameItem[]): Promise<GameItem[
       if (cached.metascore) {
         game.metascore = String(cached.metascore);
       }
+      game.source = cached.source || "DB";
       enriched.push(game);
     } else {
       // Hard Fallback: only keep if it already has a confirmed non-zero price in the feed
       if (game.price && game.price.final > 0) {
+        game.source = game.source || "API";
         enriched.push(game);
       }
     }

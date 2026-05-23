@@ -1,3 +1,6 @@
+import { connection } from "next/server";
+import { Suspense } from "react";
+
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import SectionSlider from "@/components/SectionSlider";
@@ -7,7 +10,7 @@ import SpecialOffersHero, { FeaturedItem } from "@/components/SpecialOffersHero"
 import Footer from "@/components/Footer";
 import { GameItem } from "@/types/game";
 
-import { getExchangeRate } from "@/utils/currency";
+import { getExchangeRate } from "@/utils/exchangeRate";
 import { verifyAndEnrichGames } from "@/utils/priceEngine";
 import { getSteamHeaderUrl } from "@/utils/images";
 
@@ -39,7 +42,8 @@ async function getData() {
   return { featured, topSellers };
 }
 
-export default async function HomePage() {
+async function HomeContent() {
+  await connection();
   const [data, rate] = await Promise.all([
     getData(),
     getExchangeRate()
@@ -64,9 +68,9 @@ export default async function HomePage() {
 
   // Run through our Ultra Data Accuracy Verification Engine
   const [specials, newReleases, topSellersAll] = await Promise.all([
-    verifyAndEnrichGames(specialsMapped),
-    verifyAndEnrichGames(newReleasesMapped),
-    verifyAndEnrichGames(topSellersAllMapped),
+    verifyAndEnrichGames(specialsMapped, true),
+    verifyAndEnrichGames(newReleasesMapped, true),
+    verifyAndEnrichGames(topSellersAllMapped, true),
   ]);
 
   // Reconstruct Verified FeaturedItem[] for SpecialOffersHero
@@ -82,9 +86,7 @@ export default async function HomePage() {
   });
 
   return (
-    <div className="min-h-screen" style={{backgroundColor:'#070709'}}>
-      <Navbar />
-
+    <>
       {/* ── INTERACTIVE SPECIAL OFFERS HUD HERO ────────────────────────────── */}
       {specialsRawVerified.length > 0 && (
         <SpecialOffersHero specials={specialsRawVerified.slice(0, 5)} rate={rate} />
@@ -112,6 +114,23 @@ export default async function HomePage() {
         <LazyGenreSection genre="strategy"   title="STRATEGY"            emoji="♟️" type="spotlight" accentClass="text-yellow-400"  limit={5}  rate={rate} />
 
       </main>
+    </>
+  );
+}
+
+export default function HomePage() {
+  return (
+    <div className="min-h-screen" style={{backgroundColor:'#070709'}}>
+      <Navbar />
+      
+      <Suspense fallback={
+        <div className="flex-1 flex flex-col items-center justify-center min-h-[60vh] text-white/40" style={{fontFamily:"var(--font-bc)"}}>
+          <div className="w-8 h-8 rounded-full border-2 border-orange-500/30 border-t-orange-500 animate-spin mb-4" />
+          ESTABLISHING CONNECTION...
+        </div>
+      }>
+        <HomeContent />
+      </Suspense>
 
       <Footer />
     </div>

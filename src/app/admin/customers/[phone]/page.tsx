@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useState, useMemo } from "react";
+
+
+import { useEffect, useState, useMemo, Suspense } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
-import { supabase } from "@/utils/supabase";
 import AdminShell from "@/components/AdminShell";
+import { getCustomerDetail, saveCustomerMeta } from "../../actions";
 
 const STATUS_COLORS: Record<string, string> = {
   pending: "#f59e0b", processing: "#3b82f6", delivered: "#22c55e", cancelled: "#ef4444", refunded: "#a855f7",
@@ -33,7 +35,7 @@ interface CustomerMeta {
   tags: string[];
 }
 
-export default function CustomerDetailPage() {
+function CustomerDetailPageContent() {
   const { phone } = useParams<{ phone: string }>();
   const phoneKey = decodeURIComponent(phone);
 
@@ -47,27 +49,17 @@ export default function CustomerDetailPage() {
   useEffect(() => {
     (async () => {
       setLoading(true);
-      const [ordersRes, metaRes] = await Promise.all([
-        supabase
-          .from("orders")
-          .select("id,customer_name,customer_email,grand_total,status,items,created_at")
-          .eq("customer_phone", phoneKey)
-          .order("created_at", { ascending: false }),
-        supabase
-          .from("customer_meta")
-          .select("*")
-          .eq("phone", phoneKey)
-          .maybeSingle(),
-      ]);
-
-      setOrders((ordersRes.data ?? []) as OrderRow[]);
-      if (metaRes.data) {
-        setMeta({
-          phone: phoneKey,
-          notes: metaRes.data.notes ?? "",
-          is_blocked: metaRes.data.is_blocked ?? false,
-          tags: metaRes.data.tags ?? [],
-        });
+      const res = await getCustomerDetail(phoneKey);
+      if (res.success) {
+        setOrders((res.orders ?? []) as OrderRow[]);
+        if (res.meta) {
+          setMeta({
+            phone: phoneKey,
+            notes: res.meta.notes ?? "",
+            is_blocked: res.meta.is_blocked ?? false,
+            tags: res.meta.tags ?? [],
+          });
+        }
       }
       setLoading(false);
     })();
@@ -106,17 +98,12 @@ export default function CustomerDetailPage() {
 
   const saveMeta = async () => {
     setSavingMeta(true);
-    await supabase.from("customer_meta").upsert({
-      phone: phoneKey,
-      notes: meta.notes,
-      is_blocked: meta.is_blocked,
-      tags: meta.tags,
-      updated_at: new Date().toISOString(),
-    });
+    await saveCustomerMeta(phoneKey, meta);
     setSavingMeta(false);
     setMetaSaved(true);
     setTimeout(() => setMetaSaved(false), 2000);
   };
+
 
   const addTag = () => {
     const t = tagInput.trim().toLowerCase();
@@ -363,5 +350,13 @@ export default function CustomerDetailPage() {
         </>)}
       </div>
     </AdminShell>
+  );
+}
+
+export default function CustomerDetailPage() {
+  return (
+    <Suspense fallback={<div style={{ color: "#475569", fontSize: 13, padding: 32 }}>Loading Customer Console...</div>}>
+      <CustomerDetailPageContent />
+    </Suspense>
   );
 }

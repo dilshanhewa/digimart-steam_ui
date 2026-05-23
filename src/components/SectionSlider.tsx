@@ -7,7 +7,7 @@ import { GameItem } from "@/types/game";
 import { formatLKR, formatKokoInstallment, formatKokoTotal } from "@/utils/currency";
 import { getSteamHeaderUrl } from "@/utils/images";
 
-function SliderCard({ id, name, image, price, rate }: GameItem & { rate: number }) {
+function SliderCard({ id, name, image, price, rate, source }: GameItem & { rate: number }) {
   const fmt = (c: number) => formatLKR(c, rate);
   const discounted = price && price.initial !== price.final;
   const pct = discounted ? Math.round((1 - price!.final / price!.initial) * 100) : 0;
@@ -15,7 +15,7 @@ function SliderCard({ id, name, image, price, rate }: GameItem & { rate: number 
   return (
     <Link
       href={`/game/${id}`}
-      className="card-epic group flex-none w-[calc((100%-12px)/2)] md:w-[calc((100%-2*12px)/3)] lg:w-[calc((100%-3*12px)/4)] block relative"
+      className="card-epic group flex-none w-[75vw] sm:w-[260px] md:w-[calc((100%-2*12px)/3)] lg:w-[calc((100%-3*12px)/4)] block relative"
       onMouseEnter={e => {
         const el = e.currentTarget as HTMLElement;
         el.style.borderColor = 'rgba(244,255,0,0.6)';
@@ -52,7 +52,7 @@ function SliderCard({ id, name, image, price, rate }: GameItem & { rate: number 
           src={image || getSteamHeaderUrl(id)}
           alt={name}
           fill
-          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+          sizes="(max-width: 640px) 75vw, (max-width: 1024px) 33vw, 25vw"
           className="object-cover group-hover:scale-110 transition-transform duration-500"
           steamId={id}
         />
@@ -70,22 +70,38 @@ function SliderCard({ id, name, image, price, rate }: GameItem & { rate: number 
 
       {/* Body */}
       <div className="p-4 relative z-10 space-y-2">
-        <p className="text-white font-extrabold line-clamp-1 mb-1.5 tracking-wide"
+        {/* Telemetry Source Tag */}
+        <div style={{ position: "absolute", top: 8, right: 12 }}>
+          <span className="text-[8px] px-1 py-0.5 rounded uppercase font-black transition-all"
+            style={{
+              fontFamily: "var(--font-bc)",
+              letterSpacing: "0.05em",
+              background: source === "API" ? "rgba(249,115,22,0.12)" : "rgba(16,185,129,0.12)",
+              border: source === "API" ? "1px solid rgba(249,115,22,0.35)" : "1px solid rgba(16,185,129,0.35)",
+              color: source === "API" ? "#F97316" : "#10B981",
+              textShadow: source === "API" ? "0 0 4px rgba(249,115,22,0.45)" : "0 0 4px rgba(16,185,129,0.45)",
+              boxShadow: source === "API" ? "0 0 8px rgba(249,115,22,0.15)" : "0 0 8px rgba(16,185,129,0.15)"
+            }}>
+            {source || "DB"}
+          </span>
+        </div>
+
+        <p className="text-white font-extrabold line-clamp-1 mb-1.5 tracking-wide pr-10"
           style={{
             fontFamily: 'var(--font-barlow)',
-            fontSize: 'clamp(17px, 1.3vw + 10px, 22px)',
+            fontSize: 'clamp(13px, 0.8vw + 10px, 18px)',
           }}>{name}</p>
         {price ? (
           <div className="w-full" style={{ width: '100%' }}>
             {price.final > 0 ? (
-              <div className="space-y-2.5 w-full" style={{ width: '100%' }}>
+              <div className="space-y-2 w-full" style={{ width: '100%' }}>
                 {/* Main installment price today */}
                 <div className="flex items-baseline gap-2 flex-wrap w-full" style={{ width: '100%' }}>
                   {discounted && (
                     <span className="line-through font-bold animate-fade-in" style={{
                       color: 'rgba(255,255,255,0.45)',
                       fontFamily: 'var(--font-bc)',
-                      fontSize: 'clamp(15px, 0.9vw + 8px, 18px)',
+                      fontSize: 'clamp(11px, 0.6vw + 8px, 15px)',
                     }}>
                       {formatKokoInstallment((price.initial / 100) * rate)}
                     </span>
@@ -93,32 +109,32 @@ function SliderCard({ id, name, image, price, rate }: GameItem & { rate: number 
                   <span className="font-black text-[#f4ff00]" style={{
                     fontFamily: 'var(--font-bc)',
                     filter: 'drop-shadow(0 0 8px rgba(244,255,0,0.55))',
-                    fontSize: 'clamp(24px, 1.8vw + 12px, 32px)',
+                    fontSize: 'clamp(16px, 1.2vw + 12px, 26px)',
                   }}>
                     {formatKokoInstallment((price.final / 100) * rate)}
                   </span>
                   <span className="font-black uppercase tracking-wider text-[#c084fc] px-1.5 py-0.5 rounded bg-purple-500/15 border border-purple-500/30 shadow-[0_0_8px_rgba(168,85,247,0.2)]"
                     style={{
                       fontFamily: 'var(--font-bc)',
-                      fontSize: 'clamp(12px, 0.6vw + 6px, 14px)',
+                      fontSize: 'clamp(9px, 0.4vw + 6px, 12px)',
                     }}>
                     TODAY
                   </span>
                 </div>
                 {/* Secondary breakdown & branding */}
-                <div className="flex items-center gap-1.5 text-gray-100 w-full font-extrabold animate-fade-in"
+                <div className="flex flex-wrap items-center gap-1 text-gray-100 w-full font-extrabold animate-fade-in"
                   style={{
                     width: '100%',
-                    fontSize: 'clamp(15px, 0.9vw + 8px, 18px)',
+                    fontSize: 'clamp(10px, 0.5vw + 7px, 13px)',
                   }}>
                   <span>3 installments with</span>
-                  <img src="/koko.png" alt="Koko" className="object-contain shrink-0 opacity-100" style={{ height: 'clamp(18px, 0.8vw + 10px, 22px)' }} />
+                  <img src="/koko.png" alt="Koko" className="object-contain shrink-0 opacity-100" style={{ height: 'clamp(12px, 0.5vw + 8px, 16px)' }} />
                 </div>
                 {/* Full contract total */}
-                <div className="text-gray-200 font-extrabold uppercase tracking-wider"
+                <div className="text-gray-400 font-bold uppercase tracking-wider"
                   style={{
                     fontFamily: 'var(--font-barlow)',
-                    fontSize: 'clamp(14px, 0.9vw + 7px, 16px)',
+                    fontSize: 'clamp(10px, 0.5vw + 7px, 13px)',
                   }}>
                   Total: {formatKokoTotal((price.final / 100) * rate)}
                 </div>
@@ -127,7 +143,7 @@ function SliderCard({ id, name, image, price, rate }: GameItem & { rate: number 
               <span className="font-black text-[#f4ff00]" style={{
                 fontFamily: 'var(--font-bc)',
                 filter: 'drop-shadow(0 0 8px rgba(244,255,0,0.5))',
-                fontSize: 'clamp(20px, 1.6vw + 10px, 26px)',
+                fontSize: 'clamp(15px, 1.2vw + 8px, 20px)',
               }}>
                 {fmt(price.final)}
               </span>
@@ -136,7 +152,7 @@ function SliderCard({ id, name, image, price, rate }: GameItem & { rate: number 
         ) : (
           <span className="font-black uppercase tracking-wider text-[#00c8ff]" style={{
             fontFamily: 'var(--font-bc)',
-            fontSize: 'clamp(14px, 1vw + 6px, 17px)',
+            fontSize: 'clamp(12px, 0.8vw + 6px, 15px)',
           }}>
             FREE
           </span>

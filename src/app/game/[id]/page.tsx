@@ -1,16 +1,64 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import VideoPlayer from "@/components/VideoPlayer";
+import { Suspense } from "react";
+
+export const unstable_instant = {
+  prefetch: "static",
+  samples: [
+    { params: { id: "10" } }
+  ]
+};
 import GameLogo from "@/components/GameLogo";
 import HeroImage from "@/components/HeroImage";
 import AddToCartButton from "@/components/AddToCartButton";
 import BuyNowButton from "@/components/BuyNowButton";
 import DescriptionLightbox from "@/components/DescriptionLightbox";
+import LanguageBadge from "@/components/LanguageBadge";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getExchangeRate, formatLKR, formatKokoInstallment, formatKokoTotal } from "@/utils/currency";
+import { getExchangeRate } from "@/utils/exchangeRate";
+import { formatLKR, formatKokoInstallment, formatKokoTotal } from "@/utils/currency";
 import { getSteamHeroUrl, getSteamLogoUrl } from "@/utils/images";
 import { supabase } from "@/utils/supabase";
+import type { Metadata } from "next";
+
+export async function generateMetadata(
+  { params }: { params: Promise<{ id: string }> }
+): Promise<Metadata> {
+  const { id } = await params;
+  try {
+    const { data: dbRow } = await supabase
+      .from("products")
+      .select("name")
+      .eq("id", parseInt(id))
+      .maybeSingle();
+
+    if (dbRow?.name) {
+      return {
+        title: `${dbRow.name} - Buy Now | GameVault LK`,
+        description: `Get ${dbRow.name} on GameVault LK. Enjoy premium interest-free installment payments with Koko BNPL.`,
+      };
+    }
+
+    const res = await fetch(`https://store.steampowered.com/api/appdetails?appids=${id}&cc=LK`);
+    if (res.ok) {
+      const data = await res.json();
+      const game = data?.[id]?.data;
+      if (game) {
+        return {
+          title: `${game.name} - Buy Now | GameVault LK`,
+          description: game.short_description || `Buy ${game.name} on GameVault LK. Enjoy premium interest-free installment payments with Koko BNPL.`,
+        };
+      }
+    }
+  } catch (err) {
+    console.warn("Failed to generate metadata for game ID:", id, err);
+  }
+  return {
+    title: "Game Details | GameVault LK",
+  };
+}
 
 /* ── Types ───────────────────────────────────────────────────────────────── */
 interface Screenshot { id: number; path_thumbnail: string; path_full: string }
@@ -41,6 +89,19 @@ interface PageData { game: GameData | null; playerCount: number | null; reviews:
 
 /* ── Helpers ─────────────────────────────────────────────────────────────── */
 async function getGameData(id: string): Promise<PageData> {
+  // Short-circuit hidden products (admin marked is_active = false).
+  // If the row is missing entirely we let it through (Steam-only games not in our DB still render).
+  try {
+    const { data: dbRow } = await supabase
+      .from("products")
+      .select("is_active")
+      .eq("id", parseInt(id))
+      .maybeSingle();
+    if (dbRow && dbRow.is_active === false) {
+      return { game: null, playerCount: null, reviews: null, news: [], achievements: [] };
+    }
+  } catch {/* ignore — fall through to Steam fetch */}
+
   const [gameRes, priceRes, playersRes, reviewsRes, newsRes, achievementsRes] = await Promise.allSettled([
     fetch(`https://store.steampowered.com/api/appdetails?appids=${id}&cc=LK`, { next: { revalidate: 3600 } }),
     fetch(`https://store.steampowered.com/api/appdetails?appids=${id}&cc=LK&filters=price_overview`, { next: { revalidate: 300 } }),
@@ -74,22 +135,122 @@ async function getGameData(id: string): Promise<PageData> {
     } catch {}
   }
 
-  const game = gameData?.[id]?.data ?? null;
-  const freshPrice = priceData?.[id]?.data?.price_overview ?? null;
-  if (game && freshPrice) game.price_overview = freshPrice;
+  let game = gameData?.[id]?.data ?? null;
+  const appIdNum = parseInt(id);
 
-  // Enrich game.header_image with the cached Supabase Storage public CDN URL if available
-  if (game) {
+  if (!game) {
     try {
       const { data: dbRow } = await supabase
         .from("products")
-        .select("image_url")
-        .eq("id", parseInt(id))
-        .single();
+        .select("*")
+        .eq("id", appIdNum)
+        .maybeSingle();
+
+      if (dbRow && dbRow.is_active !== false) {
+        game = {
+          steam_appid: dbRow.id,
+          name: dbRow.name,
+          short_description: `Purchase ${dbRow.name} on GameVault LK. Enjoy premium interest-free installment payments with Koko BNPL.`,
+          detailed_description: `<p>Purchase <strong>${dbRow.name}</strong> on GameVault LK. Enjoy premium interest-free installment payments with Koko BNPL.</p>`,
+          header_image: dbRow.image_url || getSteamHeroUrl(dbRow.id),
+          screenshots: [],
+          movies: [],
+          genres: (dbRow.genres || []).map((desc: string, i: number) => ({ id: String(i), description: desc })),
+          categories: [],
+          developers: ["Unknown"],
+          publishers: ["Unknown"],
+          release_date: { date: "Available Now" },
+          metacritic: dbRow.metascore ? { score: dbRow.metascore, url: "" } : undefined,
+          is_free: dbRow.is_free,
+          price_overview: {
+            currency: "USD",
+            initial: dbRow.initial_price_usd,
+            final: dbRow.final_price_usd,
+            discount_percent: dbRow.discount_percent || 0,
+            initial_formatted: `$${(dbRow.initial_price_usd / 100).toFixed(2)}`,
+            final_formatted: `$${(dbRow.final_price_usd / 100).toFixed(2)}`,
+          },
+          platforms: dbRow.platforms || { windows: true, mac: false, linux: false },
+        };
+        console.log(`[Game Detail Page] Recovered Game ID #${appIdNum} successfully from Supabase DB cache.`);
+      }
+    } catch (dbErr) {
+      console.warn(`[Game Detail Page] Database dynamic recovery failed for appid ${id}:`, dbErr);
+    }
+  } else {
+    const freshPrice = priceData?.[id]?.data?.price_overview ?? null;
+    if (freshPrice) game.price_overview = freshPrice;
+  }
+
+  // Enrich game.header_image with the cached Supabase Storage public CDN URL if available,
+  // or JIT cache the product record to Supabase local database if it's missing!
+  if (game) {
+    try {
+      const appIdNum = parseInt(id);
+      const { data: dbRow } = await supabase
+        .from("products")
+        .select("image_url, is_active")
+        .eq("id", appIdNum)
+        .maybeSingle();
       
-      if (dbRow && dbRow.image_url) {
-        console.log(`[Game Detail Page] Using cached Supabase CDN image for appid ${id}: ${dbRow.image_url}`);
-        game.header_image = dbRow.image_url;
+      if (dbRow) {
+        if (dbRow.image_url) {
+          console.log(`[Game Detail Page] Using cached Supabase CDN image for appid ${id}: ${dbRow.image_url}`);
+          game.header_image = dbRow.image_url;
+        }
+      } else {
+        // JIT CACHING FALLBACK: Game details NOT in local database yet. Insert it lazy/on-the-fly!
+        console.log(`[Game Detail Page] JIT Caching missed game ID: #${appIdNum} into Supabase products table...`);
+        
+        // Run database upsert asynchronously to avoid blocking the main storefront render response thread!
+        (async () => {
+          try {
+            const { uploadSteamHeaderToStorage } = await import("@/utils/storageEngine");
+            let finalImageUrl = game.header_image || null;
+            if (game.header_image) {
+              const cachedStorageUrl = await uploadSteamHeaderToStorage(appIdNum, game.header_image);
+              if (cachedStorageUrl) {
+                finalImageUrl = cachedStorageUrl;
+              }
+            }
+
+            const { supabaseAdmin } = await import("@/utils/supabase");
+            const price = game.price_overview;
+            const isFree = game.is_free === true || !price;
+
+            const platforms = game.platforms ? {
+              windows: !!game.platforms.windows,
+              mac: !!game.platforms.mac,
+              linux: !!game.platforms.linux,
+            } : { windows: true, mac: false, linux: false };
+
+            const genres = Array.isArray(game.genres)
+              ? game.genres.map((g: any) => g.description)
+              : [];
+
+            const metascore = game.metacritic?.score
+              ? parseInt(String(game.metacritic.score))
+              : null;
+
+            await supabaseAdmin.from("products").insert({
+              id: appIdNum,
+              name: game.name,
+              image_url: finalImageUrl,
+              initial_price_usd: price ? price.initial : 0,
+              final_price_usd: price ? price.final : 0,
+              discount_percent: price ? price.discount_percent : 0,
+              is_free: isFree,
+              platforms,
+              metascore,
+              genres,
+              is_active: true,
+              cached_at: new Date().toISOString(),
+            });
+            console.log(`[Game Detail Page] JIT Caching successful for game ID: #${appIdNum}`);
+          } catch (cacheErr: any) {
+            console.warn(`[Game Detail Page] JIT Caching failed for game ID: #${appIdNum}:`, cacheErr?.message || cacheErr);
+          }
+        })();
       }
     } catch (err) {
       console.warn(`[Game Detail Page] Failed to query cached image for appid ${id}:`, err);
@@ -134,8 +295,7 @@ function SH({ title }: { title: string }) {
 const CARD = { background:"linear-gradient(160deg,#0d0d10,#080809)", border:"1px solid rgba(255,255,255,0.04)", borderRadius:14 } as const;
 
 /* ── Page ────────────────────────────────────────────────────────────────── */
-export default async function GamePage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
+async function GamePageContent({ id }: { id: string }) {
   const [{ game, playerCount, reviews, news, achievements }, rate] = await Promise.all([
     getGameData(id),
     getExchangeRate(),
@@ -154,8 +314,7 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
   const moreMovies   = game.movies?.slice(1).filter(m=>m.mp4?.max) ?? [];
 
   return (
-    <div style={{minHeight:"100vh",backgroundColor:"#070709"}}>
-      <Navbar />
+    <>
 
       {/* ── HERO ──────────────────────────────────────────────────────────── */}
       <div className="relative overflow-hidden" style={{height:"clamp(200px,28vw,400px)"}}>
@@ -212,7 +371,7 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
                     style={{background:"rgba(255,255,255,0.03)",border:"1px solid rgba(255,255,255,0.07)"}}>
                     <span className="w-2 h-2 rounded-full" style={{background:rvColor(summary.review_score)}} />
                     <span className="text-xs font-bold" style={{color:rvColor(summary.review_score)}}>{summary.review_score_desc}</span>
-                    <span className="text-gray-600 text-xs">({posPct}%)</span>
+                    {summary.total_reviews > 0 && <span className="text-gray-600 text-xs">({posPct}%)</span>}
                   </div>
                 )}
               </div>
@@ -251,11 +410,11 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
                   </div>
                   <div className="h-2.5 rounded-full mb-3" style={{background:"rgba(255,255,255,0.04)"}}>
                     <div className="h-2.5 rounded-full"
-                      style={{width:`${posPct}%`,background:`linear-gradient(90deg,${rvColor(summary.review_score)}88,${rvColor(summary.review_score)})`,boxShadow:`0 0 10px ${rvColor(summary.review_score)}44`}} />
+                      style={{width:`${posPct || 0}%`,background:`linear-gradient(90deg,${rvColor(summary.review_score)}88,${rvColor(summary.review_score)})`,boxShadow:`0 0 10px ${rvColor(summary.review_score)}44`}} />
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-gray-600 text-xs">👍 {summary.total_positive.toLocaleString()}</span>
-                    <span className="font-black text-lg" style={{fontFamily:"var(--font-bc)",color:rvColor(summary.review_score)}}>{posPct}%</span>
+                    <span className="font-black text-lg" style={{fontFamily:"var(--font-bc)",color:rvColor(summary.review_score)}}>{summary.total_reviews > 0 ? `${posPct}%` : 'N/A'}</span>
                     <span className="text-gray-600 text-xs">{summary.total_negative.toLocaleString()} 👎</span>
                   </div>
                 </div>
@@ -281,29 +440,7 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
               </section>
             )}
 
-            {/* News */}
-            {news.length > 0 && (
-              <section>
-                <SH title="LATEST NEWS" />
-                <div className="space-y-3">
-                  {news.map(item => (
-                    <a key={item.gid} href={item.url} target="_blank" rel="noopener noreferrer"
-                      className="gd-news block p-4 rounded-2xl" style={CARD}>
-                      <div className="flex items-center justify-between mb-2">
-                        <span className="text-xs font-black uppercase tracking-[0.08em]"
-                          style={{color:"rgba(244,255,0,0.7)",fontFamily:"var(--font-bc)"}}>
-                          {item.feedlabel}
-                        </span>
-                        <span className="text-gray-700 text-xs">{timeAgo(item.date)}</span>
-                      </div>
-                      <h3 className="text-white text-sm font-bold mb-1.5 line-clamp-2 leading-snug">{item.title}</h3>
-                      <p className="text-gray-600 text-sm line-clamp-2 leading-relaxed">{stripHtml(item.contents)}</p>
-                      {item.author && <p className="text-gray-800 text-xs mt-2">by {item.author}</p>}
-                    </a>
-                  ))}
-                </div>
-              </section>
-            )}
+
 
             {/* Achievements */}
             {topAch.length > 0 && (
@@ -505,12 +642,36 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
               </div>
               {/* Languages */}
               {game.supported_languages && (
-                <div>
-                  <p className="text-xs font-black uppercase tracking-[0.1em] mb-1"
+                <div className="space-y-2">
+                  <p className="text-xs font-black uppercase tracking-[0.1em]"
                     style={{color:"rgba(244,255,0,0.6)",fontFamily:"var(--font-bc)"}}>LANGUAGES</p>
-                  <p className="text-gray-600 text-xs leading-relaxed">
-                    {stripHtml(game.supported_languages).replace(/\*/g, "").split(",").map(l => l.trim()).filter(Boolean).slice(0, 6).join(", ")}
-                  </p>
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {stripHtml(game.supported_languages)
+                      .replace(/\*/g, "")
+                      .split(",")
+                      .map(l => l.trim())
+                      .filter(Boolean)
+                      .slice(0, 8)
+                      .map((lang, idx) => (
+                        <LanguageBadge key={idx} lang={lang} />
+                      ))}
+                    {stripHtml(game.supported_languages)
+                      .split(",")
+                      .map(l => l.trim())
+                      .filter(Boolean).length > 8 && (
+                      <span
+                        className="text-[10px] px-2 py-0.5 rounded font-black uppercase tracking-wider select-none"
+                        style={{
+                          fontFamily: "var(--font-bc)",
+                          background: "rgba(255,255,255,0.01)",
+                          border: "1px solid rgba(255,255,255,0.04)",
+                          color: "rgba(255,255,255,0.35)",
+                        }}
+                      >
+                        + {stripHtml(game.supported_languages).split(",").map(l => l.trim()).filter(Boolean).length - 8} MORE
+                      </span>
+                    )}
+                  </div>
                 </div>
               )}
             </div>
@@ -553,6 +714,84 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
         </div>
       </main>
 
+    </>
+  );
+}
+
+function GamePageSkeleton() {
+  return (
+    <div className="max-w-7xl mx-auto px-5 py-12 animate-pulse text-gray-500 font-bold" style={{ fontFamily: "var(--font-bc)" }}>
+      {/* Visual top border scan line */}
+      <div className="h-[2px] w-full mb-8" style={{ background: "linear-gradient(90deg, transparent, #F97316, transparent)" }} />
+
+      {/* Grid Layout matching main page */}
+      <div className="grid lg:grid-cols-[1fr_360px] gap-8 items-start">
+        
+        {/* Left Side Skeleton */}
+        <div className="space-y-10">
+          <div>
+            {/* Title Telemetry */}
+            <div className="flex justify-between items-center text-[9px] tracking-widest text-cyan-500/40 mb-2">
+              <span>SYS.LOC: GAME_CORE_SHIELD</span>
+              <span>BUFFERING STATE...</span>
+            </div>
+            {/* Title Shimmer */}
+            <div className="h-14 w-3/4 rounded-xl bg-white/5 relative overflow-hidden">
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent animate-shimmer" style={{ animation: "gv-shimmer 2.8s infinite" }} />
+            </div>
+            {/* Badges Shimmer */}
+            <div className="flex gap-3 mt-4">
+              <div className="h-6 w-32 rounded-full bg-white/5" />
+              <div className="h-6 w-24 rounded-full bg-white/5" />
+            </div>
+          </div>
+
+          {/* Large Hero/Trailer Container Shimmer */}
+          <div className="relative aspect-video w-full rounded-2xl bg-white/5 overflow-hidden border border-white/5">
+            <div className="absolute inset-0 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-full border border-dashed border-[#F97316]/30 animate-spin" />
+            </div>
+          </div>
+
+          {/* Description Block Shimmer */}
+          <div className="space-y-3">
+            <div className="h-4 w-full rounded bg-white/5" />
+            <div className="h-4 w-5/6 rounded bg-white/5" />
+            <div className="h-4 w-4/5 rounded bg-white/5" />
+          </div>
+        </div>
+
+        {/* Right Side Sticky Skeleton */}
+        <div className="space-y-4">
+          <div className="rounded-2xl p-5 space-y-4 bg-white/[0.02]" style={{ border: "1px solid rgba(255,255,255,0.05)" }}>
+            {/* Akamai Capsule Image placeholder */}
+            <div className="aspect-[460/215] rounded-xl bg-white/5" />
+            {/* Price boxes */}
+            <div className="h-10 w-1/2 rounded bg-white/5" />
+            {/* Large BNPL details box */}
+            <div className="h-24 w-full rounded-xl bg-white/5 border border-purple-500/10" />
+            {/* Buttons */}
+            <div className="space-y-2 pt-2">
+              <div className="h-12 w-full rounded-xl bg-white/5" />
+              <div className="h-12 w-full rounded-xl bg-white/5" />
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  );
+}
+
+export default function GamePage({ params }: { params: Promise<{ id: string }> }) {
+  return (
+    <div style={{ minHeight: "100vh", backgroundColor: "#070709" }}>
+      <Navbar />
+      <Suspense fallback={<GamePageSkeleton />}>
+        {params.then(({ id }) => (
+          <GamePageContent id={id} />
+        ))}
+      </Suspense>
       <Footer />
     </div>
   );

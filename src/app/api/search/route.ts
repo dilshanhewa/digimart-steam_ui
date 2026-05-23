@@ -27,6 +27,7 @@ interface SteamGame {
   price?: { currency: string; initial: number; final: number };
   platforms?: { windows: boolean; mac: boolean; linux: boolean };
   metascore?: string;
+  source?: "DB" | "API";
 }
 
 export async function GET(req: Request) {
@@ -88,6 +89,7 @@ export async function GET(req: Request) {
           },
           platforms: row.platforms || { windows: true, mac: false, linux: false },
           metascore: row.metascore ? String(row.metascore) : undefined,
+          source: "DB",
         }));
       }
     } catch (err) {
@@ -113,8 +115,19 @@ export async function GET(req: Request) {
 
           const verifiedGames = await verifyAndEnrichGames(mappedForVerification);
 
+          // Fetch hidden (inactive) IDs to ensure they are never shown on storefront
+          const verifiedIds = verifiedGames.map(g => g.id);
+          const { getHiddenIds } = await import("@/utils/hiddenProducts");
+          const hiddenIds = await getHiddenIds(verifiedIds);
+
           // Merge dynamic Steam results into local items
           for (const verified of verifiedGames) {
+            // STRICT FILTER: Skip if explicitly disabled (inactive) in database
+            if (hiddenIds.has(verified.id)) {
+              console.log(`[Search API] Strictly filtered out disabled game ID: #${verified.id}`);
+              continue;
+            }
+
             if (!finalItems.some((x) => x.id === verified.id)) {
               const orig = steamItems.find((x: any) => x.id === verified.id);
               if (!verified.price || verified.price.final === 0) continue;
@@ -133,6 +146,7 @@ export async function GET(req: Request) {
                   linux: !!orig.platforms.linux,
                 } : { windows: true, mac: false, linux: false },
                 metascore: verified.metascore,
+                source: verified.source || "DB",
               });
             }
           }
@@ -240,6 +254,7 @@ export async function GET(req: Request) {
       },
       platforms: row.platforms || { windows: true, mac: false, linux: false },
       metascore: row.metascore ? String(row.metascore) : undefined,
+      source: "DB",
     }));
 
     total = dbCount ?? items.length;

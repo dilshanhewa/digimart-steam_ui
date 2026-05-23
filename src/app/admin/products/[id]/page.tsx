@@ -1,13 +1,24 @@
 "use client";
 
-import { useEffect, useState } from "react";
+
+import { useEffect, useState, Suspense } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
-import { supabase } from "@/utils/supabase";
 import AdminShell from "@/components/AdminShell";
 import ProductForm, { ProductFormData } from "@/components/admin/ProductForm";
+import { getProductDetail, updateProduct, deleteProduct } from "../../actions";
 
-export default function EditProductPage() {
+function normalizePlatforms(raw: unknown): string[] {
+  if (Array.isArray(raw)) return raw.map(String);
+  if (raw && typeof raw === "object") {
+    return Object.entries(raw as Record<string, unknown>)
+      .filter(([, v]) => v === true)
+      .map(([k]) => k);
+  }
+  return [];
+}
+
+function EditProductPageContent() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
   const [initial, setInitial] = useState<ProductFormData | null>(null);
@@ -21,18 +32,20 @@ export default function EditProductPage() {
 
   useEffect(() => {
     (async () => {
-      const { data } = await supabase
-        .from("products")
-        .select("id,name,image_url,initial_price_usd,final_price_usd,discount_percent,metascore,genres,platforms,is_active")
-        .eq("id", productId)
-        .maybeSingle();
+      setLoading(true);
+      setError(null);
+      const res = await getProductDetail(productId);
 
-      if (!data) {
+      if (!res.success || !res.data) {
         setNotFound(true);
         setLoading(false);
+        if (res.error) {
+          setError(res.error);
+        }
         return;
       }
 
+      const data = res.data;
       setInitial({
         id: data.id,
         name: data.name ?? "",
@@ -41,38 +54,23 @@ export default function EditProductPage() {
         final_price_usd: data.final_price_usd ?? 0,
         discount_percent: data.discount_percent ?? 0,
         metascore: data.metascore,
-        genres: data.genres ?? [],
-        platforms: data.platforms ?? [],
+        genres: Array.isArray(data.genres) ? data.genres : [],
+        platforms: normalizePlatforms(data.platforms),
         is_active: data.is_active ?? true,
       });
       setLoading(false);
     })();
   }, [productId]);
 
-  const handleSubmit = async (data: ProductFormData) => {
+  const handleSubmit = async (formData: ProductFormData) => {
     setSubmitting(true);
     setError(null);
 
-    const { error: updateError } = await supabase
-      .from("products")
-      .update({
-        name: data.name,
-        image_url: data.image_url,
-        initial_price_usd: data.initial_price_usd,
-        final_price_usd: data.final_price_usd,
-        discount_percent: data.discount_percent,
-        metascore: data.metascore,
-        genres: data.genres,
-        platforms: data.platforms,
-        is_active: data.is_active,
-        is_free: data.final_price_usd === 0,
-      })
-      .eq("id", productId);
-
+    const res = await updateProduct(productId, formData);
     setSubmitting(false);
 
-    if (updateError) {
-      setError(updateError.message);
+    if (!res.success) {
+      setError(res.error ?? "Failed to update product details");
       return;
     }
 
@@ -83,10 +81,11 @@ export default function EditProductPage() {
   const handleDelete = async () => {
     if (!confirm("Permanently delete this product? This cannot be undone. To hide it instead, untick 'Active'.")) return;
     setSubmitting(true);
-    const { error: deleteError } = await supabase.from("products").delete().eq("id", productId);
+    setError(null);
+    const res = await deleteProduct(productId);
     setSubmitting(false);
-    if (deleteError) {
-      setError(deleteError.message);
+    if (!res.success) {
+      setError(res.error ?? "Failed to delete product");
       return;
     }
     router.push("/admin/products");
@@ -94,44 +93,98 @@ export default function EditProductPage() {
 
   return (
     <AdminShell>
-      <div style={{ padding: "28px 32px", maxWidth: 1100 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 24 }}>
-          <Link href="/admin/products" style={{ color: "#475569", textDecoration: "none", fontSize: 18 }}>←</Link>
-          <div style={{ flex: 1 }}>
-            <h1 style={{ fontSize: 20, fontWeight: 700, color: "#f1f5f9", margin: 0 }}>
-              {loading ? "Loading…" : notFound ? "Not Found" : initial?.name}
-            </h1>
-            <p style={{ fontSize: 12, color: "#475569", margin: "4px 0 0", fontFamily: "monospace" }}>
-              ID: {productId}
-            </p>
+      <div className="p-8 max-w-5xl w-full mx-auto space-y-8 font-mono">
+        
+        {/* Header Block */}
+        <div className="flex items-center justify-between border-b border-[#00ffff]/10 pb-6">
+          <div className="flex items-center gap-4">
+            <Link 
+              href="/admin/products" 
+              className="text-[#00ffff]/80 hover:text-white transition-colors duration-150 text-xl"
+            >
+              [← BACK]
+            </Link>
+            <div>
+              <h1 className="hud-title text-2xl font-black text-white tracking-widest">
+                {loading ? "RESOLVING PARAMS..." : notFound ? "RESOURCE NOT FOUND" : "EDIT CONSOLE"}
+              </h1>
+              <p className="text-[11px] text-[#64748b] mt-1 tracking-wider">
+                CARTRIDGE ID: <span className="text-[#ff5e00]">#{productId}</span>
+              </p>
+            </div>
           </div>
-          {saved && <span style={{ fontSize: 11, color: "#22c55e", fontWeight: 600 }}>✓ SAVED</span>}
+          <div className="flex items-center gap-3">
+            {saved && (
+              <span className="text-xs font-black text-[#10b981] tracking-widest px-3 py-1 bg-[#10b981]/10 border border-[#10b981]/25 rounded">
+                [✓ STATE.SAVED]
+              </span>
+            )}
+          </div>
         </div>
 
+        {/* Error Feedback drawer */}
         {error && (
-          <div style={{ marginBottom: 16, padding: "10px 14px", borderRadius: 7, background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.3)", color: "#ef4444", fontSize: 12 }}>
-            {error}
+          <div className="p-4 rounded-lg bg-red-950/20 border border-red-500/25 text-red-400 text-xs flex gap-2 items-center">
+            <span className="hud-dot orange shrink-0" />
+            <span>CRITICAL FAULT DETECTED: <span className="font-bold underline">{error}</span></span>
           </div>
         )}
 
-        {loading && <div style={{ color: "#475569", fontSize: 13 }}>Loading…</div>}
+        {/* Loading overlay indicator */}
+        {loading && (
+          <div className="cyber-card p-12 text-center flex flex-col items-center justify-center space-y-4">
+            <div className="circle-loader-hud" />
+            <div className="text-xs text-[#00ffff] font-black tracking-widest">
+              QUERYING CACHE REGISTRY STACK...
+            </div>
+          </div>
+        )}
 
+        {/* Not Found Screen */}
         {!loading && notFound && (
-          <div style={{ padding: 32, textAlign: "center", color: "#334155", fontSize: 13, background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)", borderRadius: 10 }}>
-            Product not found. <Link href="/admin/products" style={{ color: "#F97316" }}>← Back to products</Link>
+          <div className="cyber-card orange p-12 text-center space-y-6">
+            <div className="text-lg text-white font-bold uppercase tracking-widest">
+              [SYS.FAULT] CARTRIDGE RECORD NOT RETRIEVED
+            </div>
+            <p className="text-xs text-[#64748b] max-w-md mx-auto leading-relaxed">
+              The requested digital cartridge ID #{productId} does not exist in our system. It may have been permanently purged from the Supabase clusters.
+            </p>
+            <Link 
+              href="/admin/products" 
+              className="cyber-btn orange text-xs py-2 inline-flex"
+            >
+              Return to Catalog Register
+            </Link>
           </div>
         )}
 
+        {/* Product Edit Form Area */}
         {!loading && initial && (
-          <ProductForm
-            mode="edit"
-            initial={initial}
-            submitting={submitting}
-            onSubmit={handleSubmit}
-            onDelete={handleDelete}
-          />
+          <div className="cyber-card p-6 md:p-8 border border-[#00ffff]/10 shadow-[0_0_20px_rgba(0,0,0,0.4)]">
+            <ProductForm
+              mode="edit"
+              initial={initial}
+              submitting={submitting}
+              onSubmit={handleSubmit}
+              onDelete={handleDelete}
+            />
+          </div>
         )}
+
       </div>
     </AdminShell>
   );
 }
+
+export default function EditProductPage() {
+  return (
+    <Suspense fallback={
+      <div className="p-8 max-w-5xl w-full mx-auto space-y-8 font-mono text-[#00ffff] text-center">
+        BOOTING PRODUCT CONSOLE...
+      </div>
+    }>
+      <EditProductPageContent />
+    </Suspense>
+  );
+}
+

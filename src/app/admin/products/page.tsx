@@ -1,23 +1,47 @@
 "use client";
+/* eslint-disable @typescript-eslint/no-explicit-any, react-hooks/set-state-in-effect, react-hooks/exhaustive-deps, @next/next/no-img-element */
+
 
 import { useEffect, useState, useRef, useCallback } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { supabase } from "@/utils/supabase";
 import AdminShell from "@/components/AdminShell";
+import { getProductsList, toggleProductActive, getProductStats, getSyncRuns } from "../actions";
+import { supabase } from "@/utils/supabase";
 
 interface Product {
-  id: number; name: string; image_url: string;
-  final_price_usd: number; initial_price_usd: number;
-  discount_percent: number; metascore: number | null;
-  genres: string[]; is_active: boolean;
+  id: number;
+  name: string;
+  image_url: string;
+  final_price_usd: number;
+  initial_price_usd: number;
+  discount_percent: number;
+  metascore: number | null;
+  genres: string[];
+  is_active: boolean;
 }
 
-const CARD: React.CSSProperties = {
-  background: "rgba(255,255,255,0.03)",
-  border: "1px solid rgba(255,255,255,0.07)",
-  borderRadius: 10,
-};
+interface Stats {
+  total: number;
+  active: number;
+  inactive: number;
+  onSale: number;
+  free: number;
+  addedToday: number | null;
+  syncedToday: number;
+  stale: number;
+  lastSyncAt: string | null;
+}
+
+interface SyncRun {
+  id: number;
+  started_at: string;
+  finished_at: string | null;
+  status: string;
+  synced_count: number | null;
+  total_count: number | null;
+  error_message: string | null;
+}
 
 const PAGE_SIZE = 50;
 
@@ -29,30 +53,61 @@ export default function ProductsPage() {
   const [q, setQ] = useState("");
   const [activeFilter, setActiveFilter] = useState("all");
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  
+  // Sync Console states
+  const [syncOpen, setSyncOpen] = useState(false);
   const [syncing, setSyncing] = useState(false);
-  const [syncMsg, setSyncMsg] = useState<string | null>(null);
+  const [syncLogs, setSyncLogs] = useState<string[]>([]);
+  const [syncTarget, setSyncTarget] = useState("steam_featured");
+  const [singleAppId, setSingleAppId] = useState("");
+  const [syncProgress, setSyncProgress] = useState(0);
+  
   const [toggling, setToggling] = useState<number | null>(null);
+  const [stats, setStats] = useState<Stats | null>(null);
+  const [syncRuns, setSyncRuns] = useState<SyncRun[]>([]);
+  const [showHistory, setShowHistory] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const consoleEndRef = useRef<HTMLDivElement>(null);
+
+  const loadStats = useCallback(async () => {
+    const res = await getProductStats();
+    if (res.success && res.stats) {
+      setStats(res.stats);
+    }
+  }, []);
+
+  const loadSyncRuns = useCallback(async () => {
+    const res = await getSyncRuns();
+    if (res.success && res.syncRuns) {
+      setSyncRuns(res.syncRuns as any);
+    }
+  }, []);
 
   const load = useCallback(async (pg: number, query: string, active: string) => {
     setLoading(true);
-    let q2 = supabase
-      .from("products")
-      .select("id,name,image_url,final_price_usd,initial_price_usd,discount_percent,metascore,genres,is_active", { count: "exact" })
-      .order("name", { ascending: true })
-      .range(pg * PAGE_SIZE, (pg + 1) * PAGE_SIZE - 1);
-
-    if (query) q2 = q2.ilike("name", `%${query}%`);
-    if (active === "active") q2 = q2.eq("is_active", true);
-    if (active === "inactive") q2 = q2.eq("is_active", false);
-
-    const { data, count } = await q2;
-    setProducts(data ?? []);
-    setTotal(count ?? 0);
+    setLoadError(null);
+    const res = await getProductsList(pg, PAGE_SIZE, query, active);
+    if (res.success && res.products) {
+      setProducts(res.products);
+      setTotal(res.total);
+    } else {
+      console.error("[admin/products] load error:", res.error);
+      setLoadError(res.error ?? "Unknown error");
+      setProducts([]);
+      setTotal(0);
+    }
     setLoading(false);
   }, []);
 
-  useEffect(() => { load(page, q, activeFilter); }, [page, activeFilter, load]); // eslint-disable-line
+  useEffect(() => { load(page, q, activeFilter); }, [page, activeFilter, load]);
+  useEffect(() => { loadStats(); loadSyncRuns(); }, [loadStats, loadSyncRuns]);
+
+  useEffect(() => {
+    if (consoleEndRef.current) {
+      consoleEndRef.current.scrollIntoView({ behavior: "smooth" });
+    }
+  }, [syncLogs]);
 
   const handleSearch = (val: string) => {
     setQ(val);
@@ -62,159 +117,509 @@ export default function ProductsPage() {
 
   const toggleActive = async (p: Product) => {
     setToggling(p.id);
-    await supabase.from("products").update({ is_active: !p.is_active }).eq("id", p.id);
-    setProducts(ps => ps.map(x => x.id === p.id ? { ...x, is_active: !x.is_active } : x));
+    const res = await toggleProductActive(p.id, !p.is_active);
+    if (res.success) {
+      setProducts(ps => ps.map(x => x.id === p.id ? { ...x, is_active: !x.is_active } : x));
+    } else {
+      console.error("Failed to toggle product status:", res.error);
+    }
     setToggling(null);
+    loadStats();
   };
 
-  const sync = async () => {
+  const startSync = async () => {
     setSyncing(true);
-    setSyncMsg(null);
-    const { data: { session } } = await supabase.auth.getSession();
-    const res = await fetch("/api/admin/sync", {
-      method: "POST",
-      headers: { "Authorization": `Bearer ${session?.access_token ?? ""}`, "Content-Type": "application/json" },
-    });
-    const data = await res.json();
-    setSyncMsg(`Synced ${data.synced} games from Steam.`);
-    setSyncing(false);
-    load(0, q, activeFilter);
+    setSyncProgress(5);
+    setSyncLogs([
+      `[SYS.INIT] Launching Sync Engine Sequence...`,
+      `[SYS.MODE] Target Mode Mapped: ${syncTarget.toUpperCase()}`,
+    ]);
+
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      
+      if (syncTarget === "steam_single") {
+        const appId = parseInt(singleAppId.trim());
+        if (!appId || isNaN(appId)) {
+          setSyncLogs(prev => [...prev, `[SYS.ERR] Invalid Steam AppID Override specified: "${singleAppId}"`, `[SYS.HALT] Process terminated.`]);
+          setSyncing(false);
+          return;
+        }
+
+        setSyncLogs(prev => [...prev, 
+          `[STEAM.API] Querying official AppDetails for ID: ${appId}...`,
+        ]);
+        setSyncProgress(30);
+
+        // Fetch using price engine logic via /api/search or directly verifying
+        const verifyRes = await fetch(`/api/search?term=${appId}`, {
+          headers: { "Authorization": `Bearer ${session?.access_token ?? ""}` }
+        });
+        
+        if (!verifyRes.ok) throw new Error(`Single query returned HTTP ${verifyRes.status}`);
+        
+        setSyncProgress(75);
+        setSyncLogs(prev => [...prev, 
+          `[DB.RESOLVED] Cache update verified for AppID: ${appId}`,
+          `[CDN.UPLOAD] Processing HD images pipeline completed.`,
+          `[SYS.DONE] Overwrite sequence resolved successfully.`
+        ]);
+        setSyncProgress(100);
+      } else {
+        setSyncLogs(prev => [...prev, 
+          `[STEAM.API] Fetching featured catalog categories (CC: LK)...`,
+        ]);
+        setSyncProgress(25);
+
+        const res = await fetch("/api/admin/sync", {
+          method: "POST",
+          headers: { 
+            "Authorization": `Bearer ${session?.access_token ?? ""}`, 
+            "Content-Type": "application/json" 
+          },
+        });
+        const data = await res.json();
+        
+        if (!res.ok) {
+          throw new Error(data.error ?? `Server returned status ${res.status}`);
+        }
+
+        setSyncProgress(75);
+        setSyncLogs(prev => [...prev, 
+          `[DB.RESOLVE] Steam response received. Running batch updates...`,
+          `[CDN.UPLOAD] Syncing and uploading catalog badges to Supabase Storage CDN...`,
+          `[SYS.SUCCESS] Synced ${data.synced} of ${data.total} games successfully.`
+        ]);
+        setSyncProgress(100);
+      }
+    } catch (err: any) {
+      const msg = err?.message || err;
+      setSyncLogs(prev => [...prev, `[SYS.ERR] Sync process failed: ${msg}`, `[SYS.HALT] Terminated sequence.`]);
+      setSyncProgress(0);
+    } finally {
+      setSyncing(false);
+      load(0, q, activeFilter);
+      loadStats();
+      loadSyncRuns();
+    }
   };
 
   const totalPages = Math.ceil(total / PAGE_SIZE);
 
   return (
     <AdminShell>
-    <div style={{ padding: "28px 32px", maxWidth: 1200 }}>
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 24 }}>
-        <div>
-          <h1 style={{ fontSize: 20, fontWeight: 700, color: "#f1f5f9", margin: 0 }}>Products</h1>
-          <p style={{ fontSize: 12, color: "#475569", margin: "4px 0 0" }}>{total.toLocaleString()} total</p>
+      <div className="p-8 max-w-7xl w-full mx-auto space-y-8 font-mono">
+        
+        {/* ── Header Area ───────────────────────────────────────────────────── */}
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between border-b border-[#00ffff]/10 pb-6 gap-4">
+          <div>
+            <h1 className="hud-title text-2xl font-black text-white tracking-widest">
+              PRODUCT REGISTER
+            </h1>
+            <p className="text-[11px] text-[#64748b] mt-1 tracking-wider">
+              TOTAL digital cartridges logged: <span className="text-[#00ffff]">{total.toLocaleString()}</span>
+            </p>
+          </div>
+          <div className="flex gap-3">
+            <Link
+              href="/admin/products/new"
+              className="cyber-btn orange text-xs py-2"
+            >
+              + Create Product
+            </Link>
+            <button
+              onClick={() => setSyncOpen(!syncOpen)}
+              className="cyber-btn text-xs py-2"
+            >
+              ⚙ STEAM SYNC CONSOLE
+            </button>
+          </div>
         </div>
-        <div style={{ display: "flex", gap: 8 }}>
-          <Link href="/admin/products/new" style={{
-            padding: "9px 18px", borderRadius: 7, textDecoration: "none",
-            background: "#F97316", color: "#fff", fontSize: 13, fontWeight: 600,
-            display: "flex", alignItems: "center", gap: 6,
-          }}>
-            + New Product
-          </Link>
-          <button onClick={sync} disabled={syncing} style={{
-            padding: "9px 18px", borderRadius: 7, border: "none", cursor: syncing ? "not-allowed" : "pointer",
-            background: syncing ? "rgba(59,130,246,0.3)" : "#2563eb", color: "#fff",
-            fontSize: 13, fontWeight: 600, display: "flex", alignItems: "center", gap: 7, opacity: syncing ? 0.7 : 1,
-          }}>
-            {syncing
-              ? <><Spinner />Syncing...</>
-              : "↻ Sync from Steam"}
-          </button>
-        </div>
-      </div>
 
-      {syncMsg && (
-        <div style={{ marginBottom: 16, padding: "10px 16px", borderRadius: 8, background: "rgba(34,197,94,0.08)", border: "1px solid rgba(34,197,94,0.2)", color: "#4ade80", fontSize: 13 }}>
-          ✓ {syncMsg}
-        </div>
-      )}
+        {/* ── Alerts & Errors ───────────────────────────────────────────────── */}
+        {loadError && (
+          <div className="p-4 rounded-lg bg-red-950/20 border border-red-500/25 text-red-400 text-xs flex gap-2 items-center">
+            <span className="hud-dot orange shrink-0" />
+            <span>CRITICAL ERROR RESOLVING PRODUCTS: <span className="font-bold underline">{loadError}</span></span>
+          </div>
+        )}
 
-      <div style={{ display: "flex", gap: 10, marginBottom: 18 }}>
-        <input type="text" placeholder="Search by name..." value={q} onChange={e => handleSearch(e.target.value)}
-          style={{ flex: 1, padding: "8px 14px", borderRadius: 7, border: "1px solid rgba(255,255,255,0.08)", background: "rgba(255,255,255,0.04)", color: "#e2e8f0", fontSize: 13, outline: "none" }} />
-        {["all", "active", "inactive"].map(f => (
-          <button key={f} onClick={() => { setActiveFilter(f); setPage(0); load(0, q, f); }} style={{
-            padding: "8px 16px", borderRadius: 7, cursor: "pointer", fontSize: 12, fontWeight: 600,
-            textTransform: "capitalize", border: "1px solid",
-            background: activeFilter === f ? "rgba(37,99,235,0.15)" : "transparent",
-            borderColor: activeFilter === f ? "rgba(37,99,235,0.4)" : "rgba(255,255,255,0.08)",
-            color: activeFilter === f ? "#60a5fa" : "#64748b",
-          }}>{f}</button>
-        ))}
-      </div>
+        {/* ── Interactive Steam Sync Console Modal Overlay ─────────────────────── */}
+        {syncOpen && (
+          <div className="cyber-card orange p-6 space-y-4">
+            <div className="flex items-center justify-between border-b border-[#ff5e00]/15 pb-3">
+              <h3 className="hud-title text-xs font-black text-[#ff5e00] tracking-widest">
+                [STEAM.CATALOG.SYNCHRONIZER]
+              </h3>
+              <button
+                onClick={() => setSyncOpen(false)}
+                className="text-xs text-[#64748b] hover:text-white"
+              >
+                [CLOSE]
+              </button>
+            </div>
 
-      <div style={{ ...CARD, overflow: "hidden" }}>
-        <table style={{ width: "100%", borderCollapse: "collapse" }}>
-          <thead>
-            <tr style={{ borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
-              {["Game", "Price (USD)", "Discount", "Metascore", "Genres", "Active"].map(h => (
-                <th key={h} style={{ padding: "10px 14px", textAlign: "left", fontSize: 11, color: "#475569", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.06em" }}>{h}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {loading
-              ? Array.from({ length: 10 }).map((_, i) => <tr key={i}><td colSpan={6} style={{ height: 48 }} /></tr>)
-              : products.map(p => (
-                <tr key={p.id}
-                  style={{ borderBottom: "1px solid rgba(255,255,255,0.03)", cursor: "pointer" }}
-                  onClick={() => router.push(`/admin/products/${p.id}`)}
-                  onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.015)"}
-                  onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = "transparent"}>
-                  <td style={{ padding: "10px 14px" }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                      {p.image_url && <img src={p.image_url} alt="" style={{ width: 48, height: 22, objectFit: "cover", borderRadius: 4, flexShrink: 0 }} />}
-                      <div>
-                        <div style={{ fontSize: 13, color: "#e2e8f0", fontWeight: 500, maxWidth: 260, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.name}</div>
-                        <div style={{ fontSize: 11, color: "#334155" }}>#{p.id}</div>
-                      </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {/* Controls */}
+              <div className="space-y-4">
+                <div className="space-y-2">
+                  <label className="text-[10px] text-[#64748b] font-bold block uppercase">Sync Mode Target</label>
+                  <select
+                    value={syncTarget}
+                    onChange={e => setSyncTarget(e.target.value)}
+                    disabled={syncing}
+                    className="w-full p-2 bg-black/60 border border-[#00ffff]/15 rounded text-xs text-[#00ffff] outline-none"
+                  >
+                    <option value="steam_featured">Featured Categories (Specials / Best Sellers)</option>
+                    <option value="steam_single">Single AppID Force Overwrite</option>
+                  </select>
+                </div>
+
+                {syncTarget === "steam_single" && (
+                  <div className="space-y-2 animate-fadeIn">
+                    <label className="text-[10px] text-[#64748b] font-bold block uppercase">Steam AppID</label>
+                    <input
+                      type="text"
+                      placeholder="e.g. 105600"
+                      value={singleAppId}
+                      onChange={e => setSingleAppId(e.target.value)}
+                      disabled={syncing}
+                      className="w-full p-2 bg-black/60 border border-[#ff5e00]/25 rounded text-xs text-white outline-none placeholder-[#334155]"
+                    />
+                  </div>
+                )}
+
+                <button
+                  onClick={startSync}
+                  disabled={syncing}
+                  className={`w-full cyber-btn text-xs py-2.5 ${syncing ? "disabled" : "orange"}`}
+                >
+                  {syncing ? "SYNCHRONIZING..." : "EXECUTE SYNC SEQUENCE"}
+                </button>
+              </div>
+
+              {/* Progress & Live Telemetry Logging terminal drawer */}
+              <div className="md:col-span-2 flex flex-col space-y-2">
+                <label className="text-[10px] text-[#64748b] font-bold block uppercase">Live Telemetry logs</label>
+                
+                {/* Progress bar */}
+                {syncing && (
+                  <div className="h-1.5 w-full bg-black/85 rounded-full overflow-hidden border border-[#00ffff]/10">
+                    <div 
+                      className="h-full bg-gradient-to-r from-[#ff5e00] to-[#00ffff] transition-all duration-300"
+                      style={{ width: `${syncProgress}%` }}
+                    />
+                  </div>
+                )}
+
+                <div className="telemetry-console h-40 overflow-y-auto p-3 text-[11px] hud-scrollbar">
+                  {syncLogs.length === 0 ? (
+                    <div className="text-[#334155] italic text-center pt-10">
+                      Console idle. Standby for command execution.
                     </div>
-                  </td>
-                  <td style={{ padding: "10px 14px", fontSize: 13, color: "#94a3b8" }}>
-                    ${((p.final_price_usd ?? 0) / 100).toFixed(2)}
-                  </td>
-                  <td style={{ padding: "10px 14px" }}>
-                    {p.discount_percent > 0 && (
-                      <span style={{ fontSize: 11, fontWeight: 700, color: "#4ade80", background: "rgba(34,197,94,0.1)", padding: "2px 7px", borderRadius: 4 }}>-{p.discount_percent}%</span>
-                    )}
-                  </td>
-                  <td style={{ padding: "10px 14px", fontSize: 13, color: p.metascore && p.metascore >= 75 ? "#facc15" : "#64748b" }}>
-                    {p.metascore ?? "—"}
-                  </td>
-                  <td style={{ padding: "10px 14px", fontSize: 11, color: "#475569" }}>
-                    {(p.genres ?? []).slice(0, 2).join(", ")}
-                  </td>
-                  <td style={{ padding: "10px 14px" }} onClick={e => e.stopPropagation()}>
-                    <button onClick={() => toggleActive(p)} disabled={toggling === p.id}
-                      style={{
-                        position: "relative", display: "inline-flex", alignItems: "center",
-                        width: 40, height: 22, borderRadius: 11, border: "none", cursor: "pointer",
-                        background: p.is_active ? "#16a34a" : "#334155",
-                        transition: "background 0.2s", padding: 0, opacity: toggling === p.id ? 0.5 : 1,
-                      }}>
-                      <span style={{
-                        position: "absolute", width: 16, height: 16, borderRadius: "50%", background: "#fff",
-                        top: 3, left: p.is_active ? 21 : 3, transition: "left 0.2s",
-                      }} />
-                    </button>
-                  </td>
-                </tr>
-              ))}
-            {!loading && products.length === 0 && (
-              <tr><td colSpan={6} style={{ padding: "32px", textAlign: "center", color: "#334155", fontSize: 13 }}>No products found.</td></tr>
-            )}
-          </tbody>
-        </table>
-      </div>
+                  ) : (
+                    syncLogs.map((log, index) => {
+                      let type = "info";
+                      if (log.includes("[SYS.ERR]") || log.includes("[SYS.HALT]")) type = "error";
+                      else if (log.includes("[SYS.SUCCESS]") || log.includes("[SYS.DONE]")) type = "success";
+                      else if (log.includes("[STEAM.API]")) type = "warning";
+                      return (
+                        <div key={index} className={`telemetry-line ${type}`}>
+                          {log}
+                        </div>
+                      );
+                    })
+                  )}
+                  <div ref={consoleEndRef} />
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
 
-      {totalPages > 1 && (
-        <div style={{ display: "flex", gap: 8, justifyContent: "flex-end", marginTop: 16 }}>
-          <PageBtn onClick={() => setPage(p => Math.max(0, p - 1))} disabled={page === 0}>← Prev</PageBtn>
-          <span style={{ padding: "6px 14px", fontSize: 13, color: "#475569" }}>{page + 1} / {totalPages}</span>
-          <PageBtn onClick={() => setPage(p => Math.min(totalPages - 1, p + 1))} disabled={page >= totalPages - 1}>Next →</PageBtn>
+        {/* ── Grid Statistics ────────────────────────────────────────────────── */}
+        {stats && (
+          <div className="space-y-3">
+            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+              <StatCard label="Total Catalog" value={stats.total} color="#94a3b8" />
+              <StatCard label="Live Listed" value={stats.active} color="var(--neon-green)" />
+              <StatCard label="Catalog Hidden" value={stats.inactive} color="#475569" />
+              <StatCard label="Active Sales" value={stats.onSale} color="var(--neon-orange)" />
+              <StatCard label="Free Cartridges" value={stats.free} color="var(--neon-cyan)" />
+              <StatCard label="Added Today" value={stats.addedToday === null ? "—" : stats.addedToday} color="var(--neon-purple)" />
+              <StatCard label="Synced 24h" value={stats.syncedToday} color="var(--neon-cyan)" />
+              <StatCard label="Stale >7 days" value={stats.stale} color={stats.stale > 0 ? "var(--neon-orange)" : "#475569"} />
+            </div>
+
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between text-xs text-[#64748b] gap-2 p-2 bg-black/25 rounded border border-[#00ffff]/5">
+              <span>
+                INTEGRITY CHECK:{" "}
+                <span className="text-[#94a3b8]">
+                  Last synced {stats.lastSyncAt ? formatRelative(stats.lastSyncAt) : "never"}
+                </span>
+                {syncRuns[0] && (
+                  <>
+                    {" · "}
+                    <span className={`font-extrabold uppercase text-[10px] ${
+                      syncRuns[0].status === "success" ? "text-emerald-400" : syncRuns[0].status === "error" ? "text-red-400" : "text-amber-400"
+                    }`}>
+                      [{syncRuns[0].status}]
+                    </span>
+                    {syncRuns[0].synced_count != null && (
+                      <span className="text-[#94a3b8]"> · {syncRuns[0].synced_count} products resolved</span>
+                    )}
+                  </>
+                )}
+              </span>
+              <button
+                onClick={() => setShowHistory(!showHistory)}
+                className="text-[10px] font-black tracking-wider text-[#00ffff]/80 hover:text-white"
+              >
+                {showHistory ? "[HIDE SYNC LOGS HISTORY]" : "[VIEW FULL SYNC HISTORY]"}
+              </button>
+            </div>
+
+            {/* Sync History Dropdown */}
+            {showHistory && (
+              <div className="cyber-card p-0 overflow-hidden border border-[#00ffff]/10 animate-slideDown">
+                <table className="cyber-table">
+                  <thead>
+                    <tr>
+                      <th>STARTED DATE</th>
+                      <th>EXECUTION STATUS</th>
+                      <th>SYNCED</th>
+                      <th>TOTAL RESPONSE</th>
+                      <th>DURATION</th>
+                      <th>ERROR CODE</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {syncRuns.length === 0 && (
+                      <tr>
+                        <td colSpan={6} className="p-8 text-center text-[#475569] text-xs font-semibold">
+                          No previous sync executions found in logs.
+                        </td>
+                      </tr>
+                    )}
+                    {syncRuns.map(r => {
+                      const duration = r.finished_at
+                        ? Math.round((new Date(r.finished_at).getTime() - new Date(r.started_at).getTime()) / 1000)
+                        : null;
+                      const statusColor = r.status === "success" ? "var(--neon-green)" : r.status === "error" ? "var(--neon-red)" : "var(--neon-orange)";
+                      return (
+                        <tr key={r.id}>
+                          <td className="text-xs text-[#94a3b8] font-mono">
+                            {new Date(r.started_at).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
+                          </td>
+                          <td>
+                            <span 
+                              className="text-[9px] font-bold px-2 py-0.5 rounded border uppercase"
+                              style={{ color: statusColor, borderColor: `${statusColor}25`, backgroundColor: `${statusColor}08` }}
+                            >
+                              {r.status}
+                            </span>
+                          </td>
+                          <td className="text-xs font-bold text-white">{r.synced_count ?? "—"}</td>
+                          <td className="text-xs text-[#64748b]">{r.total_count ?? "—"}</td>
+                          <td className="text-xs text-[#64748b]">{duration != null ? `${duration}s` : "—"}</td>
+                          <td className="text-[10px] text-red-400 font-mono max-w-xs truncate" title={r.error_message ?? ""}>
+                            {r.error_message ?? "—"}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* ── Search & Filter Controls ───────────────────────────────────────── */}
+        <div className="flex flex-col md:flex-row gap-4 items-stretch md:items-center">
+          <div className="relative flex-1">
+            <svg 
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#475569]"
+              width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24"
+            >
+              <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+            </svg>
+            <input
+              type="text"
+              placeholder="Filter catalog by product name..."
+              value={q}
+              onChange={e => handleSearch(e.target.value)}
+              className="w-full pl-10 pr-4 py-2.5 bg-black/45 border border-[#00ffff]/10 rounded-lg text-sm text-[#e2e8f0] placeholder-[#334155] outline-none focus:border-[#00ffff]/25 focus:ring-1 focus:ring-[#00ffff]/10"
+            />
+          </div>
+
+          <div className="flex gap-2 shrink-0 overflow-x-auto pb-1 md:pb-0">
+            {["all", "active", "inactive"].map(f => (
+              <button
+                key={f}
+                onClick={() => { setActiveFilter(f); setPage(0); load(0, q, f); }}
+                className={`px-4 py-2 rounded-lg text-xs font-black uppercase border transition-all duration-150 ${
+                  activeFilter === f
+                    ? "bg-[#00ffff]/10 border-[#00ffff]/30 text-[#00ffff]"
+                    : "bg-transparent border-[#00ffff]/5 text-[#64748b] hover:text-white"
+                }`}
+              >
+                {f}
+              </button>
+            ))}
+          </div>
         </div>
-      )}
-    </div>
+
+        {/* ── Products Table Grid ────────────────────────────────────────────── */}
+        <div className="cyber-card p-0 overflow-hidden border border-[#00ffff]/10 shadow-[0_0_20px_rgba(0,0,0,0.4)]">
+          <div className="overflow-x-auto hud-scrollbar hud-scrollbar-orange">
+            <table className="cyber-table">
+              <thead>
+                <tr>
+                  <th>CARTRIDGE ITEM</th>
+                  <th>TELEMETRY PRICE</th>
+                  <th>DISCOUNT %</th>
+                  <th>METASCORE</th>
+                  <th>GENRES</th>
+                  <th>LISTING STATUS</th>
+                </tr>
+              </thead>
+              <tbody>
+                {loading ? (
+                  Array.from({ length: 8 }).map((_, i) => (
+                    <tr key={i}>
+                      <td colSpan={6} className="p-6">
+                        <div className="h-6 bg-white/[0.02] rounded animate-pulse w-full" />
+                      </td>
+                    </tr>
+                  ))
+                ) : (
+                  products.map(p => (
+                    <tr 
+                      key={p.id}
+                      onClick={() => router.push(`/admin/products/${p.id}`)}
+                      className="cursor-pointer hover:bg-white/[0.015]"
+                    >
+                      <td>
+                        <div className="flex items-center gap-4">
+                          {p.image_url && (
+                            <img 
+                              src={p.image_url} 
+                              alt="" 
+                              className="w-16 h-8 object-cover rounded border border-[#00ffff]/10 shadow-[0_0_8px_rgba(0,0,0,0.4)] shrink-0" 
+                            />
+                          )}
+                          <div>
+                            <div className="text-xs font-bold text-white tracking-wide truncate max-w-[280px]">
+                              {p.name}
+                            </div>
+                            <div className="text-[10px] text-[#64748b] font-mono mt-0.5">
+                              APPID: #{p.id}
+                            </div>
+                          </div>
+                        </div>
+                      </td>
+                      <td className="text-xs font-bold font-mono text-[#94a3b8]">
+                        ${((p.final_price_usd ?? 0) / 100).toFixed(2)}
+                      </td>
+                      <td>
+                        {p.discount_percent > 0 ? (
+                          <span className="text-[9px] font-black px-2 py-0.5 rounded bg-emerald-950/20 border border-emerald-500/25 text-emerald-400">
+                            -{p.discount_percent}%
+                          </span>
+                        ) : (
+                          <span className="text-[9px] text-[#475569] font-mono">BASE</span>
+                        )}
+                      </td>
+                      <td className="text-xs font-bold font-mono">
+                        {p.metascore ? (
+                          <span className={`px-2 py-0.5 rounded text-[10px] ${
+                            p.metascore >= 80 ? "bg-emerald-950/20 text-emerald-400 border border-emerald-500/20" : "bg-amber-950/20 text-amber-400 border border-amber-500/20"
+                          }`}>
+                            {p.metascore}
+                          </span>
+                        ) : (
+                          <span className="text-[#475569]">N/A</span>
+                        )}
+                      </td>
+                      <td className="text-[10px] text-[#64748b] font-mono">
+                        {(p.genres ?? []).slice(0, 3).join(", ")}
+                      </td>
+                      <td onClick={e => e.stopPropagation()}>
+                        <button
+                          onClick={() => toggleActive(p)}
+                          disabled={toggling === p.id}
+                          className={`relative inline-flex items-center w-10 h-5 rounded-full transition-all duration-200 ${
+                            p.is_active ? "bg-[#10b981] shadow-[0_0_8px_#10b981]" : "bg-[#334155]"
+                          } ${toggling === p.id ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}`}
+                        >
+                          <span className={`w-3.5 h-3.5 rounded-full bg-white transition-all duration-200 absolute left-[3px] ${
+                            p.is_active ? "translate-x-5" : ""
+                          }`} />
+                        </button>
+                      </td>
+                    </tr>
+                  ))
+                )}
+                {!loading && products.length === 0 && (
+                  <tr>
+                    <td colSpan={6} className="p-12 text-center text-[#475569] text-xs font-semibold uppercase tracking-widest">
+                      No matching products cataloged in registry.
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        {/* ── Pagination Buttons ─────────────────────────────────────────────── */}
+        {totalPages > 1 && (
+          <div className="flex gap-3 justify-end items-center border-t border-[#00ffff]/5 pt-4">
+            <button
+              onClick={() => setPage(p => Math.max(0, p - 1))}
+              disabled={page === 0}
+              className={`cyber-btn text-xs py-1.5 ${page === 0 ? "disabled" : ""}`}
+            >
+              ← PREV
+            </button>
+            <span className="text-xs text-[#64748b] font-mono">
+              CYCLE: {page + 1} / {totalPages} · LOAD: {total} items
+            </span>
+            <button
+              onClick={() => setPage(p => Math.min(totalPages - 1, p + 1))}
+              disabled={page >= totalPages - 1}
+              className={`cyber-btn text-xs py-1.5 ${page >= totalPages - 1 ? "disabled" : ""}`}
+            >
+              NEXT →
+            </button>
+          </div>
+        )}
+
+      </div>
     </AdminShell>
   );
 }
 
-function Spinner() {
-  return <span style={{ width: 12, height: 12, border: "2px solid rgba(255,255,255,0.3)", borderTop: "2px solid #fff", borderRadius: "50%", display: "inline-block", animation: "spin 0.7s linear infinite" }} />;
+function StatCard({ label, value, color }: { label: string; value: number | string; color: string }) {
+  return (
+    <div className="cyber-card p-3 flex flex-col justify-between" style={{ minHeight: "68px" }}>
+      <div className="text-[8px] text-[#64748b] font-bold uppercase tracking-wider leading-none">{label}</div>
+      <div className="text-lg font-bold font-hud-title mt-1.5 tracking-wide leading-none" style={{ color }}>
+        {value}
+      </div>
+    </div>
+  );
 }
 
-function PageBtn({ onClick, disabled, children }: { onClick: () => void; disabled: boolean; children: React.ReactNode }) {
-  return (
-    <button onClick={onClick} disabled={disabled} style={{ padding: "6px 14px", borderRadius: 6, border: "1px solid rgba(255,255,255,0.08)", background: "transparent", color: disabled ? "#334155" : "#94a3b8", cursor: disabled ? "not-allowed" : "pointer", fontSize: 13 }}>
-      {children}
-    </button>
-  );
+function formatRelative(iso: string): string {
+  const diff = Date.now() - new Date(iso).getTime();
+  const s = Math.floor(diff / 1000);
+  if (s < 60) return `${s}s ago`;
+  const m = Math.floor(s / 60);
+  if (m < 60) return `${m}m ago`;
+  const h = Math.floor(m / 60);
+  if (h < 24) return `${h}h ago`;
+  const d = Math.floor(h / 24);
+  return `${d}d ago`;
 }

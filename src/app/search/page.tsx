@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SearchClient from "@/components/SearchClient";
-import { getExchangeRate } from "@/utils/currency";
+import { getExchangeRate } from "@/utils/exchangeRate";
 
 export default async function SearchPage() {
   const rate = await getExchangeRate();

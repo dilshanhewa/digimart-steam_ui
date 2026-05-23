@@ -6,8 +6,10 @@ import { useEffect, useState } from "react";
 export default function Footer() {
   const [systemTime, setSystemTime] = useState("");
   const [ping, setPing] = useState(24);
+  const [currentYear, setCurrentYear] = useState(2026);
 
   useEffect(() => {
+    setCurrentYear(new Date().getFullYear());
     const updateTime = () => {
       const now = new Date();
       setSystemTime(now.toLocaleTimeString("en-US", { hour12: false }));
@@ -166,7 +168,7 @@ export default function Footer() {
         <div className="mt-12 pt-8" style={{ borderTop: "1px solid rgba(255,255,255,0.04)" }}>
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="flex items-center gap-3.5 flex-wrap justify-center text-center md:text-left text-[11px] text-gray-600">
-              <span>© {new Date().getFullYear()} GAMEVAULT.SYS</span>
+              <span>© {currentYear} GAMEVAULT.SYS</span>
               <span className="hidden md:inline">|</span>
               <span>POWERED BY STEAM WORKSPACE API</span>
               <span className="hidden md:inline">|</span>

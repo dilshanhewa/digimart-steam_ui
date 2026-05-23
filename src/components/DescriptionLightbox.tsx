@@ -144,13 +144,14 @@ export default function DescriptionLightbox({ html, screenshots = [], shortDescr
           </p>
         )}
         <div
-          className="text-gray-400 text-sm leading-relaxed
-            [&_img]:rounded-xl [&_img]:my-3 [&_img]:border [&_img]:border-white/5
+          className="text-gray-400 text-sm leading-relaxed max-w-full overflow-x-hidden
+            [&_img]:max-w-full [&_img]:h-auto [&_img]:rounded-xl [&_img]:my-3 [&_img]:border [&_img]:border-white/5
             [&_img]:cursor-zoom-in [&_img]:transition-all [&_img]:duration-300
             [&_img]:hover:scale-[1.01] [&_img]:hover:border-[#a78bfa]/40 [&_img]:hover:shadow-[0_0_20px_rgba(167,139,250,0.15)]
             [&_h2]:text-white [&_h2]:font-black [&_h2]:mt-6 [&_h2]:mb-2 [&_h2]:text-base
             [&_h3]:text-white [&_h3]:font-bold [&_h3]:mt-4
-            [&_strong]:text-white [&_ul]:list-disc [&_ul]:pl-5 [&_li]:mb-1"
+            [&_strong]:text-white [&_ul]:list-disc [&_ul]:pl-5 [&_li]:mb-1
+            [&_table]:w-full [&_table]:max-w-full [&_table]:block [&_table]:overflow-x-auto [&_table]:my-4"
           onClick={handleContainerClick}
           dangerouslySetInnerHTML={{ __html: html }}
         />

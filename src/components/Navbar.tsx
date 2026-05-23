@@ -346,7 +346,7 @@ export default function Navbar() {
                           <div className="flex-1 min-w-0">
                             <p className="text-xs font-bold text-white truncate">{item.name}</p>
                             <p className="text-[10px] font-black tracking-wide" style={{ color: "#F97316", fontFamily: "var(--font-bc)" }}>
-                              {item.priceFormatted} TODAY
+                              {item.priceFormatted} / MO
                             </p>
                           </div>
                           <button

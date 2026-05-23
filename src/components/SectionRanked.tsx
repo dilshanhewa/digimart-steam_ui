@@ -52,26 +52,39 @@ function RankedItem({ item, rank, rate }: { item: GameItem; rank: number; rate: 
       </div>
 
       {/* Name */}
-      {/* Name */}
-      <p className="flex-1 text-gray-200 font-extrabold line-clamp-1 transition-colors animate-fade-in"
-        style={{
-          fontFamily:'var(--font-barlow)',
-          fontSize: 'clamp(16px, 1.2vw + 6px, 20px)',
-        }}
-        onMouseEnter={e=>(e.currentTarget as HTMLElement).style.color='#f4ff00'}
-        onMouseLeave={e=>(e.currentTarget as HTMLElement).style.color=''}>
-        {item.name}
-      </p>
-
+      <div className="flex-1 flex items-center gap-2 min-w-0">
+        <p className="text-gray-200 font-extrabold line-clamp-1 transition-colors animate-fade-in truncate"
+          style={{
+            fontFamily:'var(--font-barlow)',
+            fontSize: 'clamp(14px, 1vw + 5px, 18px)',
+          }}
+          onMouseEnter={e=>(e.currentTarget as HTMLElement).style.color='#f4ff00'}
+          onMouseLeave={e=>(e.currentTarget as HTMLElement).style.color=''}>
+          {item.name}
+        </p>
+        <span className="text-[7.5px] px-1 py-0.5 rounded uppercase font-black transition-all shrink-0"
+          style={{
+            fontFamily: "var(--font-bc)",
+            letterSpacing: "0.05em",
+            background: item.source === "API" ? "rgba(249,115,22,0.12)" : "rgba(16,185,129,0.12)",
+            border: item.source === "API" ? "1px solid rgba(249,115,22,0.35)" : "1px solid rgba(16,185,129,0.35)",
+            color: item.source === "API" ? "#F97316" : "#10B981",
+            textShadow: item.source === "API" ? "0 0 4px rgba(249,115,22,0.45)" : "0 0 4px rgba(16,185,129,0.45)",
+            boxShadow: item.source === "API" ? "0 0 8px rgba(249,115,22,0.15)" : "0 0 8px rgba(16,185,129,0.15)"
+          }}>
+          {item.source || "DB"}
+        </span>
+      </div>
+ 
       {/* Price */}
-      <div className="flex flex-col items-end gap-1.5 shrink-0 text-right">
-        <div className="flex items-center gap-1.5 animate-fade-in">
+      <div className="flex flex-col items-end gap-1 shrink-0 text-right">
+        <div className="flex items-center gap-1 animate-fade-in">
           {discounted && (
             <span className="font-black text-black px-1.5 py-0.5 rounded animate-pulse"
               style={{
                 background:'#f4ff00',
                 fontFamily:'var(--font-bc)',
-                fontSize: 'clamp(11px, 0.6vw + 6px, 13px)',
+                fontSize: 'clamp(9px, 0.6vw + 5px, 12px)',
               }}>
               -{pct}%
             </span>
@@ -82,51 +95,51 @@ function RankedItem({ item, rank, rate }: { item: GameItem; rank: number; rate: 
                 fontFamily:'var(--font-bc)',
                 color:'#f4ff00',
                 filter:'drop-shadow(0 0 5px rgba(244,255,0,0.45))',
-                fontSize: 'clamp(20px, 1.2vw + 10px, 25px)',
+                fontSize: 'clamp(16px, 1vw + 8px, 22px)',
               }}>
                 {formatKokoInstallment((item.price.final / 100) * rate)}
               </span>
             ) : (
               <span className="font-black text-[#f4ff00]" style={{
                 fontFamily:'var(--font-bc)',
-                fontSize: 'clamp(18px, 1.2vw + 8px, 23px)',
+                fontSize: 'clamp(15px, 1vw + 6px, 20px)',
               }}>FREE</span>
             )
           ) : (
             <span className="font-black text-[#00c8ff]" style={{
               fontFamily:'var(--font-bc)',
-              fontSize: 'clamp(18px, 1.2vw + 8px, 23px)',
+              fontSize: 'clamp(15px, 1vw + 6px, 20px)',
             }}>FREE</span>
           )}
         </div>
         {item.price && item.price.final > 0 && (
-          <div className="flex items-center gap-1.5 text-gray-100 font-extrabold uppercase tracking-wider"
+          <div className="flex items-center gap-1 text-gray-100 font-extrabold uppercase tracking-wider"
             style={{
               fontFamily: 'var(--font-bc)',
-              fontSize: 'clamp(14px, 0.8vw + 6px, 15px)',
+              fontSize: 'clamp(10px, 0.6vw + 5px, 13px)',
             }}>
-            <span className="text-[#c084fc]">TODAY</span>
-            <span className="text-gray-500">•</span>
-            <span>Total: {formatKokoTotal((item.price.final / 100) * rate)}</span>
+            <span className="text-gray-400">PAY ONLY</span>
+            <span className="text-white">{formatKokoInstallment((item.price.final / 100) * rate)}</span>
+            <span className="text-orange-400">TODAY</span>
           </div>
         )}
       </div>
-
+ 
       <span className="text-sm transition-colors" style={{color:'rgba(244,255,0,0.4)'}}
         onMouseEnter={e=>(e.currentTarget as HTMLElement).style.color='#f4ff00'}
         onMouseLeave={e=>(e.currentTarget as HTMLElement).style.color='rgba(244,255,0,0.4)'}>→</span>
     </Link>
   );
 }
-
+ 
 interface Props { title: string; emoji: string; accentClass: string; items: GameItem[]; genre?: string; borderClass?: string; rate: number; }
-
+ 
 export default function SectionRanked({ title, items, genre, rate }: Props) {
   if (!items.length) return null;
   const half  = Math.ceil(items.length / 2);
   const left  = items.slice(0, half);
   const right = items.slice(half);
-
+ 
   return (
     <section>
       <div className="flex items-center gap-4 mb-5">
@@ -149,14 +162,14 @@ export default function SectionRanked({ title, items, genre, rate }: Props) {
           </Link>
         )}
       </div>
-
+ 
       <div className="rounded-2xl p-4" style={{
         background:'linear-gradient(160deg,#0c0c0e 0%,#080809 100%)',
         border:'1px solid rgba(244,255,0,0.08)',
         borderLeft:'2px solid rgba(244,255,0,0.35)',
         boxShadow:'inset 0 1px 0 rgba(255,255,255,0.02)',
       }}>
-        <div className="grid grid-cols-2 gap-x-4 md:gap-x-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-4 md:gap-x-6 gap-y-1">
           <div>{left.map((item,i)  => <RankedItem key={item.id} item={item} rank={i+1} rate={rate} />)}</div>
           <div>{right.map((item,i) => <RankedItem key={item.id} item={item} rank={half + i + 1} rate={rate} />)}</div>
         </div>

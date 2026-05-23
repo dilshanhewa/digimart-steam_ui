@@ -69,6 +69,7 @@ export async function GET(
             final: row.final_price_usd,
           },
           metascore: row.metascore ? String(row.metascore) : undefined,
+          source: "DB",
         }));
       console.log(`[Genre API] Loaded ${mapped.length} games for genre '${genre}' directly from Supabase Cache.`);
       return NextResponse.json({ items: mapped });
@@ -98,7 +99,14 @@ export async function GET(
     }));
 
     const verified = await verifyAndEnrichGames(mapped);
-    return NextResponse.json({ items: verified.slice(0, count) });
+
+    // Fetch hidden (inactive) IDs to ensure they are never shown on storefront fallback
+    const verifiedIds = verified.map(g => g.id);
+    const { getHiddenIds } = await import("@/utils/hiddenProducts");
+    const hiddenIds = await getHiddenIds(verifiedIds);
+    const activeVerified = verified.filter(g => !hiddenIds.has(g.id));
+
+    return NextResponse.json({ items: activeVerified.slice(0, count) });
   } catch (err) {
     console.error(`[Genre API] Steam fallback failed for genre ${genre}:`, err);
     return NextResponse.json({ items: [] });
