@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
-import { Barlow_Condensed, Barlow } from "next/font/google";
+import { Righteous, Poppins } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/contexts/AuthContext";
 
-const bc = Barlow_Condensed({
-  weight: ["600", "700", "800", "900"],
+// Righteous → --font-bc (display headings, prices, labels)
+const bc = Righteous({
+  weight: "400",
   subsets: ["latin"],
   variable: "--font-bc",
   display: "swap",
 });
 
-const barlow = Barlow({
-  weight: ["400", "500", "600", "700"],
+// Poppins → --font-barlow (body, paragraphs, UI text)
+const barlow = Poppins({
+  weight: ["400", "600", "800"],
   subsets: ["latin"],
   variable: "--font-barlow",
   display: "swap",

@@ -1,0 +1,1 @@
+{"nodes": [{"id": "api_featured_route", "label": "Featured API Route (GET)", "file_type": "code", "source_file": "src/app/api/featured/route.ts", "source_location": "line 3", "source_url": null, "captured_at": null, "author": null, "contributor": null}], "edges": [], "hyperedges": []}

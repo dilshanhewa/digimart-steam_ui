@@ -91,7 +91,7 @@ export default function AddToCartButton({ id, name, image, priceFormatted }: Add
 
       {isAdding ? (
         <>
-          <span className="w-4 h-4 rounded-full border-2 border-[#f4ff00] border-t-transparent animate-spin" />
+          <span className="w-4 h-4 rounded-full border-2 border-white/80 border-t-transparent animate-spin" />
           <span>INDEXING MODULE...</span>
         </>
       ) : isInCart ? (
