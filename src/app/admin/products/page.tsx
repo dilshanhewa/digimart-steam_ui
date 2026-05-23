@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState, useRef, useCallback } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { supabase } from "@/utils/supabase";
 import AdminShell from "@/components/AdminShell";
 
@@ -20,6 +22,7 @@ const CARD: React.CSSProperties = {
 const PAGE_SIZE = 50;
 
 export default function ProductsPage() {
+  const router = useRouter();
   const [products, setProducts] = useState<Product[]>([]);
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(0);
@@ -88,15 +91,24 @@ export default function ProductsPage() {
           <h1 style={{ fontSize: 20, fontWeight: 700, color: "#f1f5f9", margin: 0 }}>Products</h1>
           <p style={{ fontSize: 12, color: "#475569", margin: "4px 0 0" }}>{total.toLocaleString()} total</p>
         </div>
-        <button onClick={sync} disabled={syncing} style={{
-          padding: "9px 18px", borderRadius: 7, border: "none", cursor: syncing ? "not-allowed" : "pointer",
-          background: syncing ? "rgba(59,130,246,0.3)" : "#2563eb", color: "#fff",
-          fontSize: 13, fontWeight: 600, display: "flex", alignItems: "center", gap: 7, opacity: syncing ? 0.7 : 1,
-        }}>
-          {syncing
-            ? <><Spinner />Syncing...</>
-            : "↻ Sync from Steam"}
-        </button>
+        <div style={{ display: "flex", gap: 8 }}>
+          <Link href="/admin/products/new" style={{
+            padding: "9px 18px", borderRadius: 7, textDecoration: "none",
+            background: "#F97316", color: "#fff", fontSize: 13, fontWeight: 600,
+            display: "flex", alignItems: "center", gap: 6,
+          }}>
+            + New Product
+          </Link>
+          <button onClick={sync} disabled={syncing} style={{
+            padding: "9px 18px", borderRadius: 7, border: "none", cursor: syncing ? "not-allowed" : "pointer",
+            background: syncing ? "rgba(59,130,246,0.3)" : "#2563eb", color: "#fff",
+            fontSize: 13, fontWeight: 600, display: "flex", alignItems: "center", gap: 7, opacity: syncing ? 0.7 : 1,
+          }}>
+            {syncing
+              ? <><Spinner />Syncing...</>
+              : "↻ Sync from Steam"}
+          </button>
+        </div>
       </div>
 
       {syncMsg && (
@@ -132,7 +144,11 @@ export default function ProductsPage() {
             {loading
               ? Array.from({ length: 10 }).map((_, i) => <tr key={i}><td colSpan={6} style={{ height: 48 }} /></tr>)
               : products.map(p => (
-                <tr key={p.id} style={{ borderBottom: "1px solid rgba(255,255,255,0.03)" }}>
+                <tr key={p.id}
+                  style={{ borderBottom: "1px solid rgba(255,255,255,0.03)", cursor: "pointer" }}
+                  onClick={() => router.push(`/admin/products/${p.id}`)}
+                  onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.015)"}
+                  onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = "transparent"}>
                   <td style={{ padding: "10px 14px" }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                       {p.image_url && <img src={p.image_url} alt="" style={{ width: 48, height: 22, objectFit: "cover", borderRadius: 4, flexShrink: 0 }} />}
@@ -156,7 +172,7 @@ export default function ProductsPage() {
                   <td style={{ padding: "10px 14px", fontSize: 11, color: "#475569" }}>
                     {(p.genres ?? []).slice(0, 2).join(", ")}
                   </td>
-                  <td style={{ padding: "10px 14px" }}>
+                  <td style={{ padding: "10px 14px" }} onClick={e => e.stopPropagation()}>
                     <button onClick={() => toggleActive(p)} disabled={toggling === p.id}
                       style={{
                         position: "relative", display: "inline-flex", alignItems: "center",
