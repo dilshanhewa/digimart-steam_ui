@@ -13,7 +13,7 @@ const CARD: React.CSSProperties = {
 };
 
 const STATUS_COLORS: Record<string, string> = {
-  pending: "#f59e0b", processing: "#3b82f6", delivered: "#22c55e", cancelled: "#ef4444",
+  pending: "#f59e0b", processing: "#3b82f6", delivered: "#22c55e", cancelled: "#ef4444", refunded: "#a855f7",
 };
 
 function fmt(n: number) {

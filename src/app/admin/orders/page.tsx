@@ -6,7 +6,7 @@ import { supabase } from "@/utils/supabase";
 import AdminShell from "@/components/AdminShell";
 
 const STATUS_COLORS: Record<string, string> = {
-  pending: "#f59e0b", processing: "#3b82f6", delivered: "#22c55e", cancelled: "#ef4444",
+  pending: "#f59e0b", processing: "#3b82f6", delivered: "#22c55e", cancelled: "#ef4444", refunded: "#a855f7",
 };
 
 const CARD: React.CSSProperties = {
@@ -84,7 +84,7 @@ export default function OrdersPage() {
           </div>
 
           {/* Status filters */}
-          {[{ v: "", l: "All" }, { v: "pending", l: "Pending" }, { v: "processing", l: "Processing" }, { v: "delivered", l: "Delivered" }, { v: "cancelled", l: "Cancelled" }].map(({ v, l }) => (
+          {[{ v: "", l: "All" }, { v: "pending", l: "Pending" }, { v: "processing", l: "Processing" }, { v: "delivered", l: "Delivered" }, { v: "cancelled", l: "Cancelled" }, { v: "refunded", l: "Refunded" }].map(({ v, l }) => (
             <button key={v} onClick={() => { setStatusFilter(v); setPage(0); load(0, v, search); }}
               style={{
                 padding: "7px 14px", borderRadius: 7, cursor: "pointer", fontSize: 12, fontWeight: 600, border: "1px solid",

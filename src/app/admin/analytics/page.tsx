@@ -5,7 +5,7 @@ import { supabase } from "@/utils/supabase";
 import AdminShell from "@/components/AdminShell";
 
 const STATUS_COLORS: Record<string, string> = {
-  pending: "#f59e0b", processing: "#3b82f6", delivered: "#22c55e", cancelled: "#ef4444",
+  pending: "#f59e0b", processing: "#3b82f6", delivered: "#22c55e", cancelled: "#ef4444", refunded: "#a855f7",
 };
 
 const CARD: React.CSSProperties = {
@@ -63,7 +63,7 @@ export default function AnalyticsPage() {
         statusMap.set(o.status, (statusMap.get(o.status) ?? 0) + 1);
       });
       setStatusBreak(
-        ["pending", "processing", "delivered", "cancelled"]
+        ["pending", "processing", "delivered", "cancelled", "refunded"]
           .map(s => ({ status: s, count: statusMap.get(s) ?? 0 }))
           .filter(s => s.count > 0)
       );

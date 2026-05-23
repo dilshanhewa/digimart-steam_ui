@@ -6,9 +6,10 @@ import Link from "next/link";
 import { supabase } from "@/utils/supabase";
 import AdminShell from "@/components/AdminShell";
 
-const STATUSES = ["pending", "processing", "delivered", "cancelled"];
+const STATUSES = ["pending", "processing", "delivered", "cancelled", "refunded"];
+const DESTRUCTIVE = new Set(["cancelled", "refunded"]);
 const STATUS_COLORS: Record<string, string> = {
-  pending: "#f59e0b", processing: "#3b82f6", delivered: "#22c55e", cancelled: "#ef4444",
+  pending: "#f59e0b", processing: "#3b82f6", delivered: "#22c55e", cancelled: "#ef4444", refunded: "#a855f7",
 };
 const CARD: React.CSSProperties = {
   background: "rgba(255,255,255,0.03)",
@@ -16,7 +17,7 @@ const CARD: React.CSSProperties = {
   borderRadius: 10, padding: "20px 24px",
 };
 
-const NOTES_KEY = (id: string) => `gv_admin_notes_${id}`;
+interface StatusHistoryEntry { status: string; at: string; reason?: string; }
 
 export default function OrderDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -25,27 +26,54 @@ export default function OrderDetailPage() {
   const [updating, setUpdating] = useState(false);
   const [copied, setCopied]   = useState<string | null>(null);
   const [notes, setNotes]     = useState("");
+  const [notesSaving, setNotesSaving] = useState(false);
   const [notesSaved, setNotesSaved] = useState(false);
+  const [confirmStatus, setConfirmStatus] = useState<string | null>(null);
+  const [reasonText, setReasonText] = useState("");
 
   useEffect(() => {
     supabase.from("orders").select("*").eq("id", id).single()
       .then(({ data }) => {
         setOrder(data);
         setLoading(false);
-        // Load admin notes from localStorage
-        setNotes(localStorage.getItem(NOTES_KEY(id)) ?? "");
+        setNotes(data?.admin_notes ?? "");
       });
   }, [id]);
 
-  const updateStatus = useCallback(async (status: string) => {
+  const applyStatus = useCallback(async (status: string, reason?: string) => {
     setUpdating(true);
-    await supabase.from("orders").update({ status }).eq("id", id);
-    setOrder((o: any) => ({ ...o, status }));
-    setUpdating(false);
-  }, [id]);
+    const now = new Date().toISOString();
+    const prevHistory: StatusHistoryEntry[] = order?.status_history ?? [];
+    const nextHistory: StatusHistoryEntry[] = [
+      ...prevHistory,
+      { status, at: now, ...(reason ? { reason } : {}) },
+    ];
 
-  const saveNotes = () => {
-    localStorage.setItem(NOTES_KEY(id), notes);
+    const patch: Record<string, any> = { status, status_history: nextHistory };
+    if (status === "delivered") patch.delivered_at = now;
+    if (status === "refunded") patch.refund_reason = reason ?? "";
+
+    await supabase.from("orders").update(patch).eq("id", id);
+    setOrder((o: any) => ({ ...o, ...patch }));
+    setUpdating(false);
+    setConfirmStatus(null);
+    setReasonText("");
+  }, [id, order]);
+
+  const updateStatus = useCallback((status: string) => {
+    if (order?.status === status) return;
+    if (DESTRUCTIVE.has(status)) {
+      setConfirmStatus(status);
+      setReasonText("");
+      return;
+    }
+    applyStatus(status);
+  }, [order, applyStatus]);
+
+  const saveNotes = async () => {
+    setNotesSaving(true);
+    await supabase.from("orders").update({ admin_notes: notes }).eq("id", id);
+    setNotesSaving(false);
     setNotesSaved(true);
     setTimeout(() => setNotesSaved(false), 2000);
   };
@@ -189,7 +217,7 @@ export default function OrderDetailPage() {
               <div style={CARD}>
                 <SectionLabel>Admin Notes</SectionLabel>
                 <p style={{ fontSize: 11, color: "#334155", marginTop: 6, marginBottom: 12 }}>
-                  Internal notes — only visible to admin. Stored locally on this device.
+                  Internal notes — only visible to admin. Saved to the order.
                 </p>
                 <textarea
                   value={notes}
@@ -201,13 +229,13 @@ export default function OrderDetailPage() {
                   onBlur={e => { e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)"; }}
                 />
                 <div style={{ marginTop: 10, display: "flex", justifyContent: "flex-end" }}>
-                  <button onClick={saveNotes} style={{
-                    padding: "7px 16px", borderRadius: 7, border: "none", cursor: "pointer", fontSize: 12, fontWeight: 600,
+                  <button onClick={saveNotes} disabled={notesSaving} style={{
+                    padding: "7px 16px", borderRadius: 7, border: "none", cursor: notesSaving ? "default" : "pointer", fontSize: 12, fontWeight: 600,
                     background: notesSaved ? "rgba(34,197,94,0.15)" : "rgba(249,115,22,0.15)",
                     color: notesSaved ? "#4ade80" : "#F97316",
-                    transition: "all 0.2s",
+                    transition: "all 0.2s", opacity: notesSaving ? 0.6 : 1,
                   }}>
-                    {notesSaved ? "✓ Saved" : "Save Notes"}
+                    {notesSaving ? "Saving…" : notesSaved ? "✓ Saved" : "Save Notes"}
                   </button>
                 </div>
               </div>
@@ -251,10 +279,109 @@ export default function OrderDetailPage() {
                 {updating && <div style={{ fontSize: 11, color: "#475569", marginTop: 8, textAlign: "center" }}>Updating…</div>}
               </div>
 
+              {/* Refund reason (read-only display) */}
+              {order.status === "refunded" && order.refund_reason && (
+                <div style={CARD}>
+                  <SectionLabel>Refund Reason</SectionLabel>
+                  <div style={{ marginTop: 10, fontSize: 13, color: "#e2e8f0", lineHeight: 1.5 }}>
+                    {order.refund_reason}
+                  </div>
+                </div>
+              )}
+
+              {/* Activity log */}
+              {Array.isArray(order.status_history) && order.status_history.length > 0 && (
+                <div style={CARD}>
+                  <SectionLabel>Activity</SectionLabel>
+                  <div style={{ marginTop: 12, display: "flex", flexDirection: "column", gap: 10 }}>
+                    {order.status_history.slice().reverse().map((entry: StatusHistoryEntry, i: number) => (
+                      <div key={i} style={{ display: "flex", gap: 10, fontSize: 12 }}>
+                        <span style={{
+                          width: 8, height: 8, borderRadius: "50%", marginTop: 5, flexShrink: 0,
+                          background: STATUS_COLORS[entry.status] ?? "#64748b",
+                        }} />
+                        <div style={{ flex: 1, minWidth: 0 }}>
+                          <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}>
+                            <span style={{ color: STATUS_COLORS[entry.status] ?? "#94a3b8", fontWeight: 600, textTransform: "capitalize" }}>
+                              {entry.status}
+                            </span>
+                            <span style={{ color: "#475569", fontSize: 10, whiteSpace: "nowrap" }}>
+                              {new Date(entry.at).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
+                            </span>
+                          </div>
+                          {entry.reason && (
+                            <div style={{ marginTop: 2, fontSize: 11, color: "#64748b", lineHeight: 1.4 }}>
+                              {entry.reason}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
             </div>
           </div>
         </>)}
       </div>
+
+      {/* Confirmation modal for destructive status changes */}
+      {confirmStatus && (
+        <div
+          onClick={() => !updating && setConfirmStatus(null)}
+          style={{
+            position: "fixed", inset: 0, background: "rgba(0,0,0,0.6)",
+            display: "flex", alignItems: "center", justifyContent: "center", zIndex: 100, padding: 20,
+          }}
+        >
+          <div
+            onClick={e => e.stopPropagation()}
+            style={{
+              background: "#0f172a", border: `1px solid ${STATUS_COLORS[confirmStatus]}40`,
+              borderRadius: 12, padding: 24, maxWidth: 420, width: "100%",
+            }}
+          >
+            <div style={{ fontSize: 14, fontWeight: 700, color: "#f1f5f9", marginBottom: 6, textTransform: "capitalize" }}>
+              Mark order as {confirmStatus}?
+            </div>
+            <div style={{ fontSize: 12, color: "#64748b", marginBottom: 16 }}>
+              {confirmStatus === "refunded"
+                ? "This records a refund. Please add a reason — it will be saved with the order."
+                : "This will cancel the order. You can optionally add a reason."}
+            </div>
+            <textarea
+              value={reasonText}
+              onChange={e => setReasonText(e.target.value)}
+              placeholder={confirmStatus === "refunded" ? "Refund reason (required)…" : "Reason (optional)…"}
+              rows={3}
+              style={{ width: "100%", padding: "10px 12px", borderRadius: 7, border: "1px solid rgba(255,255,255,0.08)", background: "rgba(0,0,0,0.3)", color: "#e2e8f0", fontSize: 13, outline: "none", resize: "vertical", fontFamily: "inherit", boxSizing: "border-box", marginBottom: 14 }}
+            />
+            <div style={{ display: "flex", gap: 8, justifyContent: "flex-end" }}>
+              <button
+                onClick={() => setConfirmStatus(null)}
+                disabled={updating}
+                style={{ padding: "8px 16px", borderRadius: 7, border: "1px solid rgba(255,255,255,0.08)", background: "transparent", color: "#94a3b8", fontSize: 12, fontWeight: 600, cursor: updating ? "default" : "pointer" }}
+              >
+                Cancel
+              </button>
+              <button
+                onClick={() => applyStatus(confirmStatus, reasonText.trim() || undefined)}
+                disabled={updating || (confirmStatus === "refunded" && !reasonText.trim())}
+                style={{
+                  padding: "8px 16px", borderRadius: 7, border: "none", color: "#fff", fontSize: 12, fontWeight: 600,
+                  background: STATUS_COLORS[confirmStatus],
+                  cursor: updating ? "default" : "pointer",
+                  opacity: (updating || (confirmStatus === "refunded" && !reasonText.trim())) ? 0.5 : 1,
+                  textTransform: "capitalize",
+                }}
+              >
+                {updating ? "Updating…" : confirmStatus}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </AdminShell>
   );
 }
