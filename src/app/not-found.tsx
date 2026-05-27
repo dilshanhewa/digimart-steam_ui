@@ -10,7 +10,7 @@ export default function NotFound() {
       <main className="flex-1 flex flex-col items-center justify-center p-4 relative overflow-hidden">
         {/* Background glow effects */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-red-600/10 rounded-full blur-[120px] pointer-events-none" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] bg-yellow-500/10 rounded-full blur-[80px] pointer-events-none" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] bg-[#df2531]/10 rounded-full blur-[80px] pointer-events-none" />
         
         {/* Content */}
         <div className="relative z-10 text-center flex flex-col items-center max-w-2xl">
@@ -44,7 +44,7 @@ export default function NotFound() {
           <Link href="/" 
                 className="group relative inline-flex items-center justify-center gap-3 px-8 py-4 bg-white text-black rounded-full font-black uppercase tracking-wider overflow-hidden transition-transform hover:scale-105 active:scale-95"
                 style={{ fontFamily: "var(--font-bc)" }}>
-            <span className="absolute inset-0 bg-gradient-to-r from-yellow-400 to-orange-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            <span className="absolute inset-0 bg-gradient-to-r from-[#df2531] to-orange-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             <span className="relative flex items-center gap-2 group-hover:text-white transition-colors duration-300">
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
               RESPAWN AT BASE

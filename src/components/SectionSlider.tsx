@@ -15,6 +15,7 @@ function SliderCard({ id, name, image, price, rate, source }: GameItem & { rate:
     <Link
       href={`/game/${id}`}
       className="card-epic group block relative"
+      style={{ maxWidth: 220, minWidth: 200, width: 220, flexShrink: 0 }}
       onMouseEnter={e => {
         const el = e.currentTarget as HTMLElement;
         el.style.borderColor = 'rgba(223,37,49,0.5)';
@@ -46,13 +47,13 @@ function SliderCard({ id, name, image, price, rate, source }: GameItem & { rate:
         <div style={{position:'absolute',bottom:0,right:0,width:1.5,height:'100%',background:'var(--red)'}} />
       </div>
 
-      <div className="relative w-full aspect-[460/215] overflow-hidden">
+      <div className="relative w-full overflow-hidden" style={{ height: 160 }}>
         <GamingImage
           src={image || getSteamHeaderUrl(id)}
           alt={name}
           fill
-          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
-          className="object-cover group-hover:scale-110 transition-transform duration-500"
+          sizes="220px"
+          className="object-cover"
           steamId={id}
         />
         <div className="absolute inset-0"
@@ -68,7 +69,7 @@ function SliderCard({ id, name, image, price, rate, source }: GameItem & { rate:
       </div>
 
       {/* Body */}
-      <div className="p-4 relative z-10 space-y-2">
+      <div className="p-3 relative z-10 space-y-2">
         {/* Source badge */}
         <div style={{ position: "absolute", top: 8, right: 12 }}>
           <span className="text-[8px] px-1 py-0.5 rounded uppercase font-black transition-all"
@@ -85,10 +86,11 @@ function SliderCard({ id, name, image, price, rate, source }: GameItem & { rate:
           </span>
         </div>
 
-        <p className="text-white font-extrabold line-clamp-1 mb-1.5 tracking-wide pr-10"
+        <p className="text-white line-clamp-1 mb-1.5 pr-10"
           style={{
             fontFamily: 'var(--font-barlow)',
-            fontSize: 'clamp(13px, 0.8vw + 10px, 18px)',
+            fontSize: 13,
+            fontWeight: 600,
           }}>{name}</p>
         {price ? (
           <div className="w-full">
@@ -104,11 +106,11 @@ function SliderCard({ id, name, image, price, rate, source }: GameItem & { rate:
                       {formatKokoInstallment((price.initial / 100) * rate)}
                     </span>
                   )}
-                  <span className="font-black" style={{
+                  <span style={{
                     color: 'var(--red)',
                     fontFamily: 'var(--font-bc)',
-                    filter: 'drop-shadow(0 0 8px rgba(223,37,49,0.5))',
-                    fontSize: 'clamp(16px, 1.2vw + 12px, 26px)',
+                    fontSize: 16,
+                    fontWeight: 700,
                   }}>
                     {formatKokoInstallment((price.final / 100) * rate)}
                   </span>
@@ -138,11 +140,11 @@ function SliderCard({ id, name, image, price, rate, source }: GameItem & { rate:
                 </div>
               </div>
             ) : (
-              <span className="font-black" style={{
+              <span style={{
                 color: 'var(--red)',
                 fontFamily: 'var(--font-bc)',
-                filter: 'drop-shadow(0 0 8px rgba(223,37,49,0.5))',
-                fontSize: 'clamp(15px, 1.2vw + 8px, 20px)',
+                fontSize: 16,
+                fontWeight: 700,
               }}>
                 {fmt(price.final)}
               </span>
@@ -206,7 +208,7 @@ export default function SectionSlider({ title, items, genre, rate }: Props) {
         borderLeft: '2px solid rgba(223,37,49,0.35)',
         boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.02)',
       }}>
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-4">
+        <div style={{ display: 'flex', gap: 12, overflowX: 'auto', paddingBottom: 4 }}>
           {items.filter((g, i, arr) => arr.findIndex(x => x.id === g.id) === i).map(g => (
             <SliderCard key={g.id} {...g} rate={rate} />
           ))}

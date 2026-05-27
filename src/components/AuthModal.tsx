@@ -54,8 +54,8 @@ function Field({
   return (
     <div className="space-y-1.5">
       <label className="block text-[10px] font-black uppercase tracking-[0.12em]"
-        style={{ color: "rgba(244,255,0,0.55)", fontFamily: "var(--font-bc)" }}>
-        {label}{required && <span style={{ color: "#f4ff00" }}> *</span>}
+        style={{ color: "rgba(223,37,49,0.55)", fontFamily: "var(--font-bc)" }}>
+        {label}{required && <span style={{ color: "#df2531" }}> *</span>}
       </label>
       <div className="relative">
         <input
@@ -71,8 +71,8 @@ function Field({
             fontFamily: "var(--font-barlow)",
           }}
           onFocus={e => {
-            e.currentTarget.style.border = "1px solid rgba(244,255,0,0.4)";
-            e.currentTarget.style.boxShadow = "0 0 0 2px rgba(244,255,0,0.08), 0 0 14px rgba(244,255,0,0.06)";
+            e.currentTarget.style.border = "1px solid rgba(223,37,49,0.4)";
+            e.currentTarget.style.boxShadow = "0 0 0 2px rgba(223,37,49,0.08), 0 0 14px rgba(223,37,49,0.06)";
           }}
           onBlur={e => {
             e.currentTarget.style.border = "1px solid rgba(255,255,255,0.07)";
@@ -247,26 +247,26 @@ export default function AuthModal({ onClose, onSuccess, defaultTab = "login" }: 
       <div className="relative w-full max-w-md overflow-hidden rounded-2xl"
         style={{
           background: CARD_BG,
-          border: "1px solid rgba(244,255,0,0.22)",
-          boxShadow: "0 0 0 1px rgba(244,255,0,0.06), 0 40px 100px rgba(0,0,0,0.95), 0 0 60px rgba(244,255,0,0.08)",
+          border: "1px solid rgba(223,37,49,0.22)",
+          boxShadow: "0 0 0 1px rgba(223,37,49,0.06), 0 40px 100px rgba(0,0,0,0.95), 0 0 60px rgba(223,37,49,0.08)",
         }}>
 
         {/* Top accent strip */}
-        <div className="h-[2px]" style={{ background: "linear-gradient(90deg,transparent,#f4ff00 35%,#00c8ff 65%,transparent)" }} />
+        <div className="h-[2px]" style={{ background: "linear-gradient(90deg,transparent,#df2531 35%,#00c8ff 65%,transparent)" }} />
 
         {/* Corner brackets */}
         <span className="absolute top-4 left-4 text-[10px] font-black pointer-events-none select-none"
-          style={{ color: "rgba(244,255,0,0.2)", fontFamily: "var(--font-bc)", letterSpacing: 0 }}>◤</span>
+          style={{ color: "rgba(223,37,49,0.2)", fontFamily: "var(--font-bc)", letterSpacing: 0 }}>◤</span>
         <span className="absolute top-4 right-4 text-[10px] font-black pointer-events-none select-none"
-          style={{ color: "rgba(244,255,0,0.2)", fontFamily: "var(--font-bc)" }}>◥</span>
+          style={{ color: "rgba(223,37,49,0.2)", fontFamily: "var(--font-bc)" }}>◥</span>
         <span className="absolute bottom-4 left-4 text-[10px] font-black pointer-events-none select-none"
-          style={{ color: "rgba(244,255,0,0.2)", fontFamily: "var(--font-bc)" }}>◣</span>
+          style={{ color: "rgba(223,37,49,0.2)", fontFamily: "var(--font-bc)" }}>◣</span>
         <span className="absolute bottom-4 right-4 text-[10px] font-black pointer-events-none select-none"
-          style={{ color: "rgba(244,255,0,0.2)", fontFamily: "var(--font-bc)" }}>◢</span>
+          style={{ color: "rgba(223,37,49,0.2)", fontFamily: "var(--font-bc)" }}>◢</span>
 
         {/* Subtle grid background */}
         <div className="absolute inset-0 pointer-events-none opacity-[0.025]"
-          style={{ backgroundImage: "linear-gradient(rgba(244,255,0,1) 1px,transparent 1px),linear-gradient(90deg,rgba(244,255,0,1) 1px,transparent 1px)", backgroundSize: "40px 40px" }} />
+          style={{ backgroundImage: "linear-gradient(rgba(223,37,49,1) 1px,transparent 1px),linear-gradient(90deg,rgba(223,37,49,1) 1px,transparent 1px)", backgroundSize: "40px 40px" }} />
 
         <div className="relative p-7">
 
@@ -274,7 +274,7 @@ export default function AuthModal({ onClose, onSuccess, defaultTab = "login" }: 
           <div className="flex items-center justify-between mb-6">
             <div>
               <div className="flex items-center gap-1.5 mb-1">
-                <span className="font-black text-[11px]" style={{ fontFamily: "var(--font-bc)", color: "rgba(244,255,0,0.45)", letterSpacing: "0.1em" }}>//</span>
+                <span className="font-black text-[11px]" style={{ fontFamily: "var(--font-bc)", color: "rgba(223,37,49,0.45)", letterSpacing: "0.1em" }}>//</span>
                 <span className="font-black text-xs uppercase tracking-[0.1em] text-white" style={{ fontFamily: "var(--font-bc)" }}>
                   {emailConfirmScreen
                     ? "CHECK YOUR EMAIL"
@@ -296,7 +296,7 @@ export default function AuthModal({ onClose, onSuccess, defaultTab = "login" }: 
           {emailConfirmScreen && (
             <div className="space-y-5 text-center py-4">
               <div className="w-16 h-16 mx-auto rounded-full flex items-center justify-center text-3xl"
-                style={{ background: "rgba(244,255,0,0.08)", border: "1px solid rgba(244,255,0,0.2)" }}>
+                style={{ background: "rgba(223,37,49,0.08)", border: "1px solid rgba(223,37,49,0.2)" }}>
                 📧
               </div>
               <div>
@@ -305,7 +305,7 @@ export default function AuthModal({ onClose, onSuccess, defaultTab = "login" }: 
                 </p>
                 <p className="text-xs text-gray-400 leading-relaxed">
                   A confirmation link has been sent to{" "}
-                  <span style={{ color: "#f4ff00" }}>{rEmail}</span>.
+                  <span style={{ color: "#df2531" }}>{rEmail}</span>.
                   Click the link to activate your runner profile.
                 </p>
               </div>
@@ -315,7 +315,7 @@ export default function AuthModal({ onClose, onSuccess, defaultTab = "login" }: 
               </div>
               <button onClick={onClose}
                 className="w-full py-3 rounded-xl font-black uppercase tracking-widest text-sm transition-all"
-                style={{ fontFamily: "var(--font-bc)", background: "#f4ff00", color: "#000", boxShadow: "0 0 18px rgba(244,255,0,0.25)" }}>
+                style={{ fontFamily: "var(--font-bc)", background: "#df2531", color: "#000", boxShadow: "0 0 18px rgba(223,37,49,0.25)" }}>
                 CLOSE TERMINAL
               </button>
             </div>
@@ -329,10 +329,10 @@ export default function AuthModal({ onClose, onSuccess, defaultTab = "login" }: 
                   className="flex-1 py-2 text-xs font-black uppercase tracking-[0.08em] rounded-lg transition-all duration-200"
                   style={{
                     fontFamily: "var(--font-bc)",
-                    background: tab === t ? "rgba(244,255,0,0.12)" : "transparent",
-                    color: tab === t ? "#f4ff00" : "rgba(255,255,255,0.25)",
-                    border: tab === t ? "1px solid rgba(244,255,0,0.3)" : "1px solid transparent",
-                    boxShadow: tab === t ? "0 0 14px rgba(244,255,0,0.1)" : "none",
+                    background: tab === t ? "rgba(223,37,49,0.12)" : "transparent",
+                    color: tab === t ? "#df2531" : "rgba(255,255,255,0.25)",
+                    border: tab === t ? "1px solid rgba(223,37,49,0.3)" : "1px solid transparent",
+                    boxShadow: tab === t ? "0 0 14px rgba(223,37,49,0.1)" : "none",
                   }}>
                   {t === "login" ? "SIGN IN" : "REGISTER"}
                 </button>
@@ -343,19 +343,19 @@ export default function AuthModal({ onClose, onSuccess, defaultTab = "login" }: 
           {/* Auth log terminal */}
           {logs.length > 0 && (
             <div className="mb-5 p-4 rounded-xl space-y-1.5"
-              style={{ background: "rgba(0,0,0,0.5)", border: "1px solid rgba(244,255,0,0.1)" }}>
+              style={{ background: "rgba(0,0,0,0.5)", border: "1px solid rgba(223,37,49,0.1)" }}>
               {logs.map((line, i) => (
                 <div key={i} className="flex items-start gap-2 text-[10px]" style={{ fontFamily: "var(--font-bc)", letterSpacing: "0.04em" }}>
                   <span style={{ color: "rgba(0,200,255,0.6)" }}>❯</span>
-                  <span style={{ color: i === logs.length - 1 ? "rgba(244,255,0,0.9)" : "rgba(244,255,0,0.45)" }}>{line}</span>
+                  <span style={{ color: i === logs.length - 1 ? "rgba(223,37,49,0.9)" : "rgba(223,37,49,0.45)" }}>{line}</span>
                 </div>
               ))}
               {!done && (
                 <div className="flex items-center gap-1.5 pt-1">
-                  <span className="text-[10px]" style={{ color: "rgba(244,255,0,0.5)", fontFamily: "var(--font-bc)" }}>❯</span>
+                  <span className="text-[10px]" style={{ color: "rgba(223,37,49,0.5)", fontFamily: "var(--font-bc)" }}>❯</span>
                   <span className="inline-flex gap-1">
                     {[0, 1, 2].map(i => (
-                      <span key={i} className="w-1 h-1 rounded-full bg-yellow-400 animate-bounce" style={{ animationDelay: `${i * 0.15}s` }} />
+                      <span key={i} className="w-1 h-1 rounded-full bg-[#df2531] animate-bounce" style={{ animationDelay: `${i * 0.15}s` }} />
                     ))}
                   </span>
                 </div>
@@ -399,7 +399,7 @@ export default function AuthModal({ onClose, onSuccess, defaultTab = "login" }: 
 
               <button type="submit"
                 className="w-full py-3.5 mt-2 rounded-xl font-black uppercase tracking-widest text-sm transition-all duration-200 relative overflow-hidden group"
-                style={{ fontFamily: "var(--font-bc)", background: "#f4ff00", color: "#000", boxShadow: "0 0 22px rgba(244,255,0,0.3)" }}>
+                style={{ fontFamily: "var(--font-bc)", background: "#df2531", color: "#000", boxShadow: "0 0 22px rgba(223,37,49,0.3)" }}>
                 <span className="absolute inset-0 bg-white/10 -translate-x-full group-hover:translate-x-full transition-transform duration-500 pointer-events-none" />
                 ⚡ ACCESS RUNNER DECK
               </button>
@@ -424,9 +424,9 @@ export default function AuthModal({ onClose, onSuccess, defaultTab = "login" }: 
                       color: "rgba(255,255,255,0.35)",
                     }}
                     onMouseEnter={e => {
-                      (e.currentTarget as HTMLElement).style.background = "rgba(244,255,0,0.06)";
-                      (e.currentTarget as HTMLElement).style.borderColor = "rgba(244,255,0,0.2)";
-                      (e.currentTarget as HTMLElement).style.color = "rgba(244,255,0,0.8)";
+                      (e.currentTarget as HTMLElement).style.background = "rgba(223,37,49,0.06)";
+                      (e.currentTarget as HTMLElement).style.borderColor = "rgba(223,37,49,0.2)";
+                      (e.currentTarget as HTMLElement).style.color = "rgba(223,37,49,0.8)";
                     }}
                     onMouseLeave={e => {
                       (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.03)";
@@ -442,9 +442,9 @@ export default function AuthModal({ onClose, onSuccess, defaultTab = "login" }: 
                 No account?{" "}
                 <button type="button" onClick={() => setTab("register")}
                   className="font-black transition-colors"
-                  style={{ color: "rgba(244,255,0,0.6)" }}
-                  onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = "#f4ff00"}
-                  onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = "rgba(244,255,0,0.6)"}>
+                  style={{ color: "rgba(223,37,49,0.6)" }}
+                  onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = "#df2531"}
+                  onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = "rgba(223,37,49,0.6)"}>
                   CREATE RUNNER PROFILE →
                 </button>
               </p>
@@ -481,7 +481,7 @@ export default function AuthModal({ onClose, onSuccess, defaultTab = "login" }: 
 
               <button type="submit"
                 className="w-full py-3.5 mt-2 rounded-xl font-black uppercase tracking-widest text-sm transition-all duration-200 relative overflow-hidden group"
-                style={{ fontFamily: "var(--font-bc)", background: "#f4ff00", color: "#000", boxShadow: "0 0 22px rgba(244,255,0,0.3)" }}>
+                style={{ fontFamily: "var(--font-bc)", background: "#df2531", color: "#000", boxShadow: "0 0 22px rgba(223,37,49,0.3)" }}>
                 <span className="absolute inset-0 bg-white/10 -translate-x-full group-hover:translate-x-full transition-transform duration-500 pointer-events-none" />
                 ⚡ ACTIVATE RUNNER PROFILE
               </button>
@@ -490,9 +490,9 @@ export default function AuthModal({ onClose, onSuccess, defaultTab = "login" }: 
                 Already a runner?{" "}
                 <button type="button" onClick={() => setTab("login")}
                   className="font-black transition-colors"
-                  style={{ color: "rgba(244,255,0,0.6)" }}
-                  onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = "#f4ff00"}
-                  onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = "rgba(244,255,0,0.6)"}>
+                  style={{ color: "rgba(223,37,49,0.6)" }}
+                  onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = "#df2531"}
+                  onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = "rgba(223,37,49,0.6)"}>
                   SIGN IN →
                 </button>
               </p>
@@ -508,7 +508,7 @@ export default function AuthModal({ onClose, onSuccess, defaultTab = "login" }: 
         </div>
 
         {/* Bottom scan line */}
-        <div className="h-[1px]" style={{ background: "linear-gradient(90deg,transparent,rgba(244,255,0,0.15),rgba(0,200,255,0.1),transparent)" }} />
+        <div className="h-[1px]" style={{ background: "linear-gradient(90deg,transparent,rgba(223,37,49,0.15),rgba(0,200,255,0.1),transparent)" }} />
       </div>
     </div>
   );

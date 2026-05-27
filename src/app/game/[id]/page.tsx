@@ -280,14 +280,14 @@ function SH({ title }: { title: string }) {
   return (
     <div className="flex items-center gap-3 mb-5">
       <div className="relative w-0.5 h-5 rounded-full shrink-0">
-        <div className="absolute inset-0 rounded-full" style={{background:'linear-gradient(180deg,#f4ff00,rgba(244,255,0,0.2))'}} />
-        <div className="absolute inset-0 rounded-full blur-sm" style={{background:'#f4ff00',opacity:.5}} />
+        <div className="absolute inset-0 rounded-full" style={{background:'linear-gradient(180deg,#df2531,rgba(223,37,49,0.2))'}} />
+        <div className="absolute inset-0 rounded-full blur-sm" style={{background:'#df2531',opacity:.5}} />
       </div>
       <div className="flex items-center gap-1.5">
-        <span className="font-black" style={{fontFamily:'var(--font-bc)',fontSize:'0.75rem',color:'rgba(244,255,0,0.5)',letterSpacing:'0.1em'}}>//</span>
+        <span className="font-black" style={{fontFamily:'var(--font-bc)',fontSize:'0.75rem',color:'rgba(223,37,49,0.5)',letterSpacing:'0.1em'}}>//</span>
         <h2 className="font-black uppercase tracking-[0.08em] text-white" style={{fontFamily:'var(--font-bc)',fontSize:'0.9rem'}}>{title}</h2>
       </div>
-      <div style={{flex:1,height:1,background:'linear-gradient(90deg,rgba(244,255,0,0.4),rgba(0,200,255,0.15),transparent)'}} />
+      <div style={{flex:1,height:1,background:'linear-gradient(90deg,rgba(223,37,49,0.4),rgba(0,200,255,0.15),transparent)'}} />
     </div>
   );
 }
@@ -321,12 +321,12 @@ async function GamePageContent({ id }: { id: string }) {
         <HeroImage heroUrl={heroUrl} headerImage={game.header_image} alt={game.name} />
         <div className="absolute inset-0" style={{background:"linear-gradient(to bottom,rgba(7,7,9,0.05) 0%,rgba(7,7,9,0.6) 55%,#070709 100%)"}} />
         <div className="absolute inset-0" style={{background:"linear-gradient(to right,rgba(7,7,9,0.75) 0%,transparent 60%)"}} />
-        <div className="absolute inset-0 pointer-events-none" style={{backgroundImage:"linear-gradient(rgba(244,255,0,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(244,255,0,0.025) 1px,transparent 1px)",backgroundSize:"60px 60px"}} />
-        <div className="absolute top-0 left-1/4 w-[500px] h-[300px] pointer-events-none" style={{background:"radial-gradient(circle,rgba(244,255,0,0.08),transparent)",filter:"blur(60px)"}} />
+        <div className="absolute inset-0 pointer-events-none" style={{backgroundImage:"linear-gradient(rgba(223,37,49,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(223,37,49,0.025) 1px,transparent 1px)",backgroundSize:"60px 60px"}} />
+        <div className="absolute top-0 left-1/4 w-[500px] h-[300px] pointer-events-none" style={{background:"radial-gradient(circle,rgba(223,37,49,0.08),transparent)",filter:"blur(60px)"}} />
         <div className="absolute bottom-0 left-0 right-0 max-w-7xl mx-auto px-6 pb-5 flex items-end justify-between">
           <GameLogo src={logoUrl} alt={game.name} />
           <Link href="/" className="gd-back text-xs font-black uppercase tracking-widest transition-colors"
-            style={{fontFamily:"var(--font-bc)",color:"rgba(244,255,0,0.3)"}}>
+            style={{fontFamily:"var(--font-bc)",color:"rgba(223,37,49,0.3)"}}>
             ← STORE
           </Link>
         </div>
@@ -363,7 +363,7 @@ async function GamePageContent({ id }: { id: string }) {
                       style={{background:`linear-gradient(135deg,${mcColor(game.metacritic.score)},${mcColor(game.metacritic.score)}88)`,color:"#000",fontFamily:"var(--font-bc)"}}>
                       {game.metacritic.score}
                     </span>
-                    <span className="text-yellow-400 text-xs font-black" style={{fontFamily:"var(--font-bc)"}}>METACRITIC</span>
+                    <span className="text-[#df2531] text-xs font-black" style={{fontFamily:"var(--font-bc)"}}>METACRITIC</span>
                   </a>
                 )}
                 {summary && (
@@ -381,7 +381,7 @@ async function GamePageContent({ id }: { id: string }) {
             {firstMovie?.mp4?.max && (
               <section>
                 <SH title="TRAILER" />
-                <div className="rounded-2xl overflow-hidden" style={{border:"1px solid rgba(244,255,0,0.12)"}}>
+                <div className="rounded-2xl overflow-hidden" style={{border:"1px solid rgba(223,37,49,0.12)"}}>
                   <VideoPlayer mp4={firstMovie.mp4.max} webm={firstMovie.webm?.max} thumbnail={firstMovie.thumbnail} name={firstMovie.name} />
                 </div>
               </section>
@@ -450,7 +450,7 @@ async function GamePageContent({ id }: { id: string }) {
                   <div className="flex flex-wrap gap-2 mb-5">
                     {game.achievements.highlighted.map(a => (
                       <div key={a.name} className="flex items-center gap-2 px-3 py-2 rounded-xl"
-                        style={{background:"rgba(244,255,0,0.05)",border:"1px solid rgba(244,255,0,0.1)"}}>
+                        style={{background:"rgba(223,37,49,0.05)",border:"1px solid rgba(223,37,49,0.1)"}}>
                         <img src={a.path} alt={a.name} className="w-6 h-6 rounded-lg" />
                         <span className="text-gray-400 text-xs font-semibold">{a.name}</span>
                       </div>
@@ -465,10 +465,10 @@ async function GamePageContent({ id }: { id: string }) {
                     <div key={a.name} className="px-4 py-3 rounded-xl" style={CARD}>
                       <div className="flex items-center justify-between mb-2">
                         <span className="text-gray-300 text-xs font-semibold">{fmtAch(a.name)}</span>
-                        <span className="text-xs font-black" style={{fontFamily:"var(--font-bc)",color:"#f4ff00"}}>{a.percent.toFixed(1)}%</span>
+                        <span className="text-xs font-black" style={{fontFamily:"var(--font-bc)",color:"#df2531"}}>{a.percent.toFixed(1)}%</span>
                       </div>
                       <div className="h-1.5 rounded-full" style={{background:"rgba(255,255,255,0.04)"}}>
-                        <div className="h-1.5 rounded-full" style={{width:`${a.percent}%`,background:"linear-gradient(90deg,rgba(244,255,0,0.6),#f4ff00)",boxShadow:"0 0 6px rgba(244,255,0,0.3)"}} />
+                        <div className="h-1.5 rounded-full" style={{width:`${a.percent}%`,background:"linear-gradient(90deg,rgba(223,37,49,0.6),#df2531)",boxShadow:"0 0 6px rgba(223,37,49,0.3)"}} />
                       </div>
                     </div>
                   ))}
@@ -483,8 +483,8 @@ async function GamePageContent({ id }: { id: string }) {
 
             {/* Price box */}
             <div className="rounded-2xl overflow-hidden"
-              style={{background:"linear-gradient(160deg,#0e0e10,#080809)",border:"1px solid rgba(244,255,0,0.2)",boxShadow:"0 0 40px rgba(244,255,0,0.06)"}}>
-              <div className="h-[2px]" style={{background:"linear-gradient(90deg,transparent,#f4ff00 30%,#00c8ff 70%,transparent)"}} />
+              style={{background:"linear-gradient(160deg,#0e0e10,#080809)",border:"1px solid rgba(223,37,49,0.2)",boxShadow:"0 0 40px rgba(223,37,49,0.06)"}}>
+              <div className="h-[2px]" style={{background:"linear-gradient(90deg,transparent,#df2531 30%,#00c8ff 70%,transparent)"}} />
               <div className="p-5 space-y-4">
                 {/* Header image */}
                 <div className="relative rounded-xl overflow-hidden" style={{border:"1px solid rgba(255,255,255,0.05)"}}>
@@ -503,7 +503,7 @@ async function GamePageContent({ id }: { id: string }) {
                         {hasDiscount && (
                           <div className="relative">
                             <span className="block text-black font-black px-2.5 py-1 rounded-lg"
-                              style={{background:"#f4ff00", fontFamily:"var(--font-bc)", fontSize: "clamp(11px, 0.6vw + 6px, 13px)"}}>
+                              style={{background:"#df2531", fontFamily:"var(--font-bc)", fontSize: "clamp(11px, 0.6vw + 6px, 13px)"}}>
                               -{game.price_overview.discount_percent}%
                             </span>
                           </div>
@@ -518,9 +518,9 @@ async function GamePageContent({ id }: { id: string }) {
                               {formatKokoInstallment((game.price_overview.initial / 100) * rate)}
                             </span>
                           )}
-                          <p className="font-black text-[#f4ff00]" style={{
+                          <p className="font-black text-[#df2531]" style={{
                             fontFamily:"var(--font-bc)",
-                            filter:"drop-shadow(0 0 8px rgba(244,255,0,0.45))",
+                            filter:"drop-shadow(0 0 8px rgba(223,37,49,0.45))",
                             fontSize: "clamp(24px, 2vw + 12px, 32px)",
                           }}>
                             {formatKokoInstallment((game.price_overview.final / 100) * rate)}
@@ -559,7 +559,7 @@ async function GamePageContent({ id }: { id: string }) {
                           {/* Body block using full width! */}
                           <div className="space-y-2">
                             <p className="font-extrabold text-gray-100 leading-snug" style={{ fontSize: "clamp(17px, 1vw + 10px, 20px)" }}>
-                              Total Payment: <span className="text-[#f4ff00] font-black drop-shadow-[0_0_8px_rgba(244,255,0,0.35)]">{formatKokoTotal((game.price_overview.final / 100) * rate)}</span>
+                              Total Payment: <span className="text-[#df2531] font-black drop-shadow-[0_0_8px_rgba(223,37,49,0.35)]">{formatKokoTotal((game.price_overview.final / 100) * rate)}</span>
                             </p>
                             <p className="text-gray-100 leading-relaxed font-semibold" style={{ fontSize: "clamp(14px, 0.8vw + 6px, 15px)" }}>
                               Includes 10% profit margin and 14% gateway charge. Remaining installments charged automatically every 30 days.
@@ -585,13 +585,13 @@ async function GamePageContent({ id }: { id: string }) {
                     priceFormatted={formatKokoInstallment((game.price_overview.final / 100) * rate)}
                   />
                   <button className="gd-wishlist w-full py-2.5 text-sm font-black uppercase tracking-widest rounded-xl"
-                    style={{fontFamily:"var(--font-bc)",background:"transparent",border:"1px solid rgba(244,255,0,0.2)",color:"rgba(244,255,0,0.4)"}}>
+                    style={{fontFamily:"var(--font-bc)",background:"transparent",border:"1px solid rgba(223,37,49,0.2)",color:"rgba(223,37,49,0.4)"}}>
                     ♡ WISHLIST
                   </button>
                 </div>
                 {/* Live count */}
                 {playerCount !== null && (
-                  <div className="flex items-center gap-2.5 pt-3" style={{borderTop:"1px solid rgba(244,255,0,0.08)"}}>
+                  <div className="flex items-center gap-2.5 pt-3" style={{borderTop:"1px solid rgba(223,37,49,0.08)"}}>
                     <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse shrink-0" style={{boxShadow:"0 0 6px #4ade80"}} />
                     <span className="font-black text-green-400 text-sm" style={{fontFamily:"var(--font-bc)"}}>{fmtPlayers(playerCount)}</span>
                     <span className="text-gray-700 text-xs">playing right now</span>
@@ -602,7 +602,7 @@ async function GamePageContent({ id }: { id: string }) {
 
             {/* Game info */}
             <div className="rounded-2xl p-5 space-y-4" style={CARD}>
-              <div className="h-[1px] mb-1" style={{background:"linear-gradient(90deg,rgba(244,255,0,0.4),rgba(0,200,255,0.15),transparent)"}} />
+              <div className="h-[1px] mb-1" style={{background:"linear-gradient(90deg,rgba(223,37,49,0.4),rgba(0,200,255,0.15),transparent)"}} />
               {[
                 { label:"DEVELOPER", val: game.developers?.join(", ") },
                 { label:"PUBLISHER", val: game.publishers?.join(", ") },
@@ -610,7 +610,7 @@ async function GamePageContent({ id }: { id: string }) {
               ].filter(r=>r.val).map(r=>(
                 <div key={r.label} className="pb-3" style={{borderBottom:"1px solid rgba(255,255,255,0.03)"}}>
                   <p className="text-xs font-black uppercase tracking-[0.1em] mb-1"
-                    style={{color:"rgba(244,255,0,0.6)",fontFamily:"var(--font-bc)"}}>{r.label}</p>
+                    style={{color:"rgba(223,37,49,0.6)",fontFamily:"var(--font-bc)"}}>{r.label}</p>
                   <p className="text-sm text-white font-semibold">{r.val}</p>
                 </div>
               ))}
@@ -618,12 +618,12 @@ async function GamePageContent({ id }: { id: string }) {
               {game.genres?.length > 0 && (
                 <div className="pb-3" style={{borderBottom:"1px solid rgba(255,255,255,0.03)"}}>
                   <p className="text-xs font-black uppercase tracking-[0.1em] mb-2"
-                    style={{color:"rgba(244,255,0,0.6)",fontFamily:"var(--font-bc)"}}>GENRES</p>
+                    style={{color:"rgba(223,37,49,0.6)",fontFamily:"var(--font-bc)"}}>GENRES</p>
                   <div className="flex flex-wrap gap-1.5">
                     {game.genres.map(g=>(
                       <Link key={g.id} href={`/search?genre=${g.description.toLowerCase()}`}
                         className="gd-genre text-xs px-2.5 py-1 rounded-lg font-semibold transition-all"
-                        style={{background:"rgba(244,255,0,0.08)",border:"1px solid rgba(244,255,0,0.2)",color:"rgba(244,255,0,0.8)"}}>
+                        style={{background:"rgba(223,37,49,0.08)",border:"1px solid rgba(223,37,49,0.2)",color:"rgba(223,37,49,0.8)"}}>
                         {g.description}
                       </Link>
                     ))}
@@ -633,7 +633,7 @@ async function GamePageContent({ id }: { id: string }) {
               {/* Platforms */}
               <div className="pb-3" style={{borderBottom:"1px solid rgba(255,255,255,0.03)"}}>
                 <p className="text-xs font-black uppercase tracking-[0.1em] mb-2"
-                  style={{color:"rgba(244,255,0,0.6)",fontFamily:"var(--font-bc)"}}>PLATFORMS</p>
+                  style={{color:"rgba(223,37,49,0.6)",fontFamily:"var(--font-bc)"}}>PLATFORMS</p>
                 <div className="flex gap-2">
                   {game.platforms.windows && <span className="text-xs px-2.5 py-1 rounded-lg font-bold" style={{background:"rgba(59,130,246,0.12)",border:"1px solid rgba(59,130,246,0.25)",color:"#93c5fd"}}>Windows</span>}
                   {game.platforms.mac     && <span className="text-xs px-2.5 py-1 rounded-lg font-bold" style={{background:"rgba(107,114,128,0.12)",border:"1px solid rgba(107,114,128,0.25)",color:"#9ca3af"}}>Mac</span>}
@@ -644,7 +644,7 @@ async function GamePageContent({ id }: { id: string }) {
               {game.supported_languages && (
                 <div className="space-y-2">
                   <p className="text-xs font-black uppercase tracking-[0.1em]"
-                    style={{color:"rgba(244,255,0,0.6)",fontFamily:"var(--font-bc)"}}>LANGUAGES</p>
+                    style={{color:"rgba(223,37,49,0.6)",fontFamily:"var(--font-bc)"}}>LANGUAGES</p>
                   <div className="flex flex-wrap gap-1.5 pt-1">
                     {stripHtml(game.supported_languages)
                       .replace(/\*/g, "")
@@ -680,7 +680,7 @@ async function GamePageContent({ id }: { id: string }) {
             {game.categories?.length > 0 && (
               <div className="rounded-2xl p-5" style={CARD}>
                 <p className="text-xs font-black uppercase tracking-[0.1em] mb-3"
-                  style={{color:"rgba(244,255,0,0.6)",fontFamily:"var(--font-bc)"}}>FEATURES</p>
+                  style={{color:"rgba(223,37,49,0.6)",fontFamily:"var(--font-bc)"}}>FEATURES</p>
                 <div className="flex flex-wrap gap-1.5">
                   {game.categories.map(c=>(
                     <span key={c.id} className="text-xs px-2.5 py-1 rounded-lg"
@@ -696,7 +696,7 @@ async function GamePageContent({ id }: { id: string }) {
             {moreMovies.length > 0 && (
               <div className="rounded-2xl p-5" style={CARD}>
                 <p className="text-xs font-black uppercase tracking-[0.1em] mb-3"
-                  style={{color:"rgba(244,255,0,0.6)",fontFamily:"var(--font-bc)"}}>MORE VIDEOS</p>
+                  style={{color:"rgba(223,37,49,0.6)",fontFamily:"var(--font-bc)"}}>MORE VIDEOS</p>
                 <div className="space-y-3">
                   {moreMovies.map(m=>(
                     <div key={m.id}>

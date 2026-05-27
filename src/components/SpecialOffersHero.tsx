@@ -55,24 +55,17 @@ export default function SpecialOffersHero({ specials, rate }: Props) {
   if (!specials || specials.length === 0) return null;
 
   return (
-    <section 
-      className="max-w-7xl mx-auto px-4 pt-10 pb-6 relative z-10"
+    <div
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
-      <div className="flex items-center justify-between mb-6">
-        <h2 className="text-2xl md:text-3xl font-black uppercase text-white tracking-widest flex items-center gap-3" style={{ fontFamily: 'var(--font-bc)' }}>
-          <span className="text-orange-500">🔥</span> FEATURED DEALS
-        </h2>
-      </div>
-
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         
         {/* Main Hero Card */}
-        <div className="lg:col-span-8 relative rounded-[24px] overflow-hidden min-h-[460px] border shadow-2xl flex flex-col justify-end p-6 md:p-10 group"
-          style={{ background: "var(--surface-1)", borderColor: "var(--border)" }}>
+        <div className="lg:col-span-8 relative rounded-xl overflow-hidden border flex flex-col justify-end p-6 md:p-10 group"
+          style={{ background: "var(--surface-2)", borderColor: "var(--border)", height: '360px', width: '100%' }}>
           <div className="absolute inset-0 z-0">
-            <GamingImage src={activeGame.large_capsule_image} alt={activeGame.name} fill sizes="100vw" className="object-cover transition-transform duration-1000 group-hover:scale-105" steamId={activeGame.id} />
+            <GamingImage src={activeGame.large_capsule_image} alt={activeGame.name} fill sizes="100vw" className="object-cover object-center transition-transform duration-1000 group-hover:scale-105" steamId={activeGame.id} />
             <div className="absolute inset-0 bg-gradient-to-t from-[#000000] via-[#000000]/80 to-transparent" />
             <div className="absolute inset-0 bg-gradient-to-r from-[#000000] via-[#000000]/40 to-transparent" />
           </div>
@@ -100,7 +93,7 @@ export default function SpecialOffersHero({ specials, rate }: Props) {
                       {formatKokoInstallment((activeGame.original_price / 100) * rate)}
                     </span>
                   )}
-                  <span className="font-black text-3xl leading-none" style={{fontFamily: 'var(--font-bc)', color: "var(--red)", filter: "drop-shadow(0 0 8px rgba(223,37,49,0.5))"}}>
+                  <span className="font-black text-3xl leading-none" style={{fontFamily: 'var(--font-bc)', color: "var(--red)"}}>
                     {formatKokoInstallment((activeGame.final_price / 100) * rate)}
                   </span>
                 </div>
@@ -122,23 +115,17 @@ export default function SpecialOffersHero({ specials, rate }: Props) {
             <div className="flex flex-wrap gap-4">
               <Link
                 href={`/game/${activeGame.id}`}
-                className="font-black uppercase tracking-widest px-8 py-3.5 rounded-xl active:scale-95 text-sm text-white"
-                style={{ background: "var(--red)", boxShadow: "0 0 20px rgba(223,37,49,0.3)", transition: "all 150ms ease" }}
-                onMouseEnter={e => {
-                  (e.currentTarget as HTMLElement).style.background = "var(--red-dark)";
-                  (e.currentTarget as HTMLElement).style.transform = "translateY(-1px)";
-                }}
-                onMouseLeave={e => {
-                  (e.currentTarget as HTMLElement).style.background = "var(--red)";
-                  (e.currentTarget as HTMLElement).style.transform = "";
-                }}
+                className="font-black uppercase tracking-widest px-8 py-3.5 active:scale-95 text-sm text-white"
+                style={{ background: "var(--red)", borderRadius: 8, transition: "background 150ms ease" }}
+                onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = "rgba(223,37,49,0.8)"}
+                onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = "var(--red)"}
               >
                 Get it Now
               </Link>
               <Link
                 href={`/game/${activeGame.id}`}
-                className="font-black uppercase tracking-widest px-8 py-3.5 rounded-xl active:scale-95 text-sm backdrop-blur-sm"
-                style={{ background: "var(--surface-3)", border: "1px solid var(--border)", color: "var(--text)", transition: "all 150ms ease" }}
+                className="font-black uppercase tracking-widest px-8 py-3.5 active:scale-95 text-sm backdrop-blur-sm"
+                style={{ background: "var(--surface-3)", border: "1px solid var(--border)", color: "var(--text)", borderRadius: 8, transition: "border-color 150ms ease" }}
                 onMouseEnter={e => (e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.18)"}
                 onMouseLeave={e => (e.currentTarget as HTMLElement).style.borderColor = "var(--border)"}
               >
@@ -150,13 +137,13 @@ export default function SpecialOffersHero({ specials, rate }: Props) {
 
         {/* Rotator Sidebar */}
         <div className="lg:col-span-4 flex flex-col gap-3 relative">
-          {specials.map((g, idx) => {
+          {specials.slice(0, 3).map((g, idx) => {
             const active = idx === activeIndex;
             return (
               <button
                 key={g.id}
                 onClick={() => { setActiveIndex(idx); setProgress(0); }}
-                className={`flex-1 flex flex-col justify-center w-full text-left rounded-2xl transition-all duration-300 relative overflow-hidden group/item cursor-pointer border ${active ? 'border-[rgba(223,37,49,0.4)] bg-[#141414]' : 'border-[rgba(255,255,255,0.07)] bg-[#0e0e0e] hover:bg-[#141414]'}`}
+                className={`flex-1 flex flex-col justify-center w-full text-left rounded-xl transition-all duration-300 relative overflow-hidden group/item cursor-pointer border ${active ? 'border-[var(--red)] bg-[#141414]' : 'border-[rgba(255,255,255,0.07)] bg-[#141414] hover:bg-[#141414]'}`}
                 style={{ padding: "12px 16px" }}
               >
                 <div className="flex items-center gap-4 relative z-10">
@@ -180,7 +167,7 @@ export default function SpecialOffersHero({ specials, rate }: Props) {
                 
                 {/* Progress bar overlay */}
                 {active && (
-                  <div className="absolute bottom-0 left-0 h-1 transition-all duration-75" style={{ width: `${progress}%`, background: "var(--red)", boxShadow: "0 0 10px rgba(223,37,49,0.7)" }} />
+                  <div className="absolute bottom-0 left-0 h-1 transition-all duration-75" style={{ width: `${progress}%`, background: "var(--red)" }} />
                 )}
               </button>
             );
@@ -188,6 +175,6 @@ export default function SpecialOffersHero({ specials, rate }: Props) {
         </div>
 
       </div>
-    </section>
+    </div>
   );
 }

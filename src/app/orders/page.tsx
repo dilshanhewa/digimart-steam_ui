@@ -27,7 +27,7 @@ interface Order {
 
 function StatusBadge({ status }: { status: Order["status"] }) {
   const styles: Record<Order["status"], { color: string; bg: string; border: string; label: string }> = {
-    pending: { color: "#f4ff00", bg: "rgba(244,255,0,0.08)", border: "rgba(244,255,0,0.25)", label: "PENDING" },
+    pending: { color: "#df2531", bg: "rgba(223,37,49,0.08)", border: "rgba(223,37,49,0.25)", label: "PENDING" },
     completed: { color: "#4ade80", bg: "rgba(74,222,128,0.08)", border: "rgba(74,222,128,0.25)", label: "COMPLETED" },
     cancelled: { color: "#f87171", bg: "rgba(248,113,113,0.08)", border: "rgba(248,113,113,0.25)", label: "CANCELLED" },
   };
@@ -91,13 +91,13 @@ export default function OrdersPage() {
         {/* Header */}
         <div className="flex items-center gap-3 mb-10">
           <div className="relative w-0.5 h-6 rounded-full shrink-0">
-            <div className="absolute inset-0 rounded-full" style={{ background: "linear-gradient(180deg,#f4ff00,rgba(244,255,0,0.15))" }} />
+            <div className="absolute inset-0 rounded-full" style={{ background: "linear-gradient(180deg,#df2531,rgba(223,37,49,0.15))" }} />
           </div>
-          <span className="font-black" style={{ fontFamily: "var(--font-bc)", color: "rgba(244,255,0,0.45)", fontSize: "0.8rem", letterSpacing: "0.1em" }}>//</span>
+          <span className="font-black" style={{ fontFamily: "var(--font-bc)", color: "rgba(223,37,49,0.45)", fontSize: "0.8rem", letterSpacing: "0.1em" }}>//</span>
           <h1 className="font-black uppercase tracking-[0.08em] text-white" style={{ fontFamily: "var(--font-bc)", fontSize: "1.5rem" }}>
             PAYMENT LOGS
           </h1>
-          <div style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(244,255,0,0.4),rgba(0,200,255,0.15),transparent)" }} />
+          <div style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(223,37,49,0.4),rgba(0,200,255,0.15),transparent)" }} />
         </div>
 
         {/* Not logged in */}
@@ -109,7 +109,7 @@ export default function OrdersPage() {
             </p>
             <Link href="/"
               className="px-8 py-3 rounded-xl font-black uppercase tracking-widest text-sm"
-              style={{ fontFamily: "var(--font-bc)", background: "#f4ff00", color: "#000", boxShadow: "0 0 18px rgba(244,255,0,0.25)" }}>
+              style={{ fontFamily: "var(--font-bc)", background: "#df2531", color: "#000", boxShadow: "0 0 18px rgba(223,37,49,0.25)" }}>
               BACK TO STORE
             </Link>
           </div>
@@ -121,10 +121,10 @@ export default function OrdersPage() {
             <div className="relative w-14 h-14">
               <div className="absolute inset-0 rounded-full border border-dashed border-cyan-500/30 animate-spin" />
               <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-2 h-2 rounded-full bg-yellow-400 animate-pulse" style={{ filter: "blur(1px)" }} />
+                <div className="w-2 h-2 rounded-full bg-[#df2531] animate-pulse" style={{ filter: "blur(1px)" }} />
               </div>
             </div>
-            <p className="text-xs font-black uppercase tracking-widest text-yellow-400" style={{ fontFamily: "var(--font-bc)" }}>
+            <p className="text-xs font-black uppercase tracking-widest text-[#df2531]" style={{ fontFamily: "var(--font-bc)" }}>
               FETCHING LOGS...
             </p>
           </div>
@@ -150,7 +150,7 @@ export default function OrdersPage() {
             </p>
             <Link href="/"
               className="px-8 py-3 rounded-xl font-black uppercase tracking-widest text-sm"
-              style={{ fontFamily: "var(--font-bc)", background: "#f4ff00", color: "#000", boxShadow: "0 0 18px rgba(244,255,0,0.25)" }}>
+              style={{ fontFamily: "var(--font-bc)", background: "#df2531", color: "#000", boxShadow: "0 0 18px rgba(223,37,49,0.25)" }}>
               BROWSE STORE
             </Link>
           </div>
@@ -160,14 +160,14 @@ export default function OrdersPage() {
         {!isLoading && !fetchError && orders.length > 0 && (
           <div className="space-y-4">
             {orders.map(order => (
-              <div key={order.id} style={{ ...CARD, border: "1px solid rgba(244,255,0,0.08)" }} className="overflow-hidden">
-                <div className="h-[2px]" style={{ background: "linear-gradient(90deg,transparent,#f4ff00 30%,#00c8ff 70%,transparent)" }} />
+              <div key={order.id} style={{ ...CARD, border: "1px solid rgba(223,37,49,0.08)" }} className="overflow-hidden">
+                <div className="h-[2px]" style={{ background: "linear-gradient(90deg,transparent,#df2531 30%,#00c8ff 70%,transparent)" }} />
                 <div className="p-5">
 
                   {/* Order header */}
                   <div className="flex items-start justify-between gap-3 mb-4">
                     <div>
-                      <p className="text-[10px] font-black uppercase tracking-widest mb-1" style={{ color: "rgba(244,255,0,0.5)", fontFamily: "var(--font-bc)" }}>
+                      <p className="text-[10px] font-black uppercase tracking-widest mb-1" style={{ color: "rgba(223,37,49,0.5)", fontFamily: "var(--font-bc)" }}>
                         ORDER ID
                       </p>
                       <p className="text-xs font-bold text-gray-400" style={{ fontFamily: "var(--font-barlow)" }}>
@@ -185,7 +185,7 @@ export default function OrdersPage() {
                     {order.items.map((item, idx) => (
                       <div key={idx} className="flex items-center justify-between text-xs">
                         <span className="text-gray-300 font-medium truncate max-w-[70%]">{item.name}</span>
-                        <span className="text-yellow-400 font-black shrink-0 ml-2" style={{ fontFamily: "var(--font-bc)" }}>{item.priceFormatted}</span>
+                        <span className="text-[#df2531] font-black shrink-0 ml-2" style={{ fontFamily: "var(--font-bc)" }}>{item.priceFormatted}</span>
                       </div>
                     ))}
                   </div>
@@ -201,8 +201,8 @@ export default function OrdersPage() {
                       </p>
                     </div>
                     <div className="text-right">
-                      <p className="text-[10px] font-black uppercase tracking-widest mb-0.5" style={{ color: "rgba(244,255,0,0.4)", fontFamily: "var(--font-bc)" }}>GRAND TOTAL</p>
-                      <p className="font-black text-lg" style={{ fontFamily: "var(--font-bc)", color: "#f4ff00" }}>{fmt(order.grand_total)}</p>
+                      <p className="text-[10px] font-black uppercase tracking-widest mb-0.5" style={{ color: "rgba(223,37,49,0.4)", fontFamily: "var(--font-bc)" }}>GRAND TOTAL</p>
+                      <p className="font-black text-lg" style={{ fontFamily: "var(--font-bc)", color: "#df2531" }}>{fmt(order.grand_total)}</p>
                     </div>
                   </div>
                 </div>

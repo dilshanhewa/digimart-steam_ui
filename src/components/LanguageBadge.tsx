@@ -14,10 +14,10 @@ export default function LanguageBadge({ lang }: { lang: string }) {
       }}
       onMouseEnter={(e) => {
         const el = e.currentTarget as HTMLElement;
-        el.style.borderColor = "rgba(244,255,0,0.45)";
-        el.style.color = "#f4ff00";
-        el.style.boxShadow = "0 0 8px rgba(244,255,0,0.2)";
-        el.style.background = "rgba(244,255,0,0.04)";
+        el.style.borderColor = "rgba(223,37,49,0.45)";
+        el.style.color = "#df2531";
+        el.style.boxShadow = "0 0 8px rgba(223,37,49,0.2)";
+        el.style.background = "rgba(223,37,49,0.04)";
       }}
       onMouseLeave={(e) => {
         const el = e.currentTarget as HTMLElement;

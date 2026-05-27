@@ -24,7 +24,7 @@ function Skeleton({ type }: { type: SectionType }) {
     return (
       <div
         className="bg-[#0d0d0f] border border-[#1a1a1e] rounded-2xl p-4 animate-pulse"
-        style={{ borderLeft: "2px solid rgba(244,255,0,0.1)" }}
+        style={{ borderLeft: "2px solid rgba(223,37,49,0.1)" }}
       >
         <div className="grid md:grid-cols-2 gap-3">
           {Array.from({ length: 10 }).map((_, i) => (
@@ -57,12 +57,12 @@ function Skeleton({ type }: { type: SectionType }) {
   return (
     <div
       className="bg-[#0d0d0f] border border-[#1a1a1e] rounded-2xl p-4 animate-pulse"
-      style={{ borderLeft: "2px solid rgba(244,255,0,0.15)" }}
+      style={{ borderLeft: "2px solid rgba(223,37,49,0.15)" }}
     >
       <div className="flex gap-3 overflow-hidden">
         {Array.from({ length: 6 }).map((_, i) => (
           <div key={i} className="flex-none w-[calc((100%-12px)/2)] md:w-[calc((100%-2*12px)/3)] lg:w-[calc((100%-3*12px)/4)] aspect-[460/300] bg-[#111113] border border-[#1a1a1e] rounded-2xl"
-            style={{background:'linear-gradient(135deg,rgba(244,255,0,0.03),transparent)'}} />
+            style={{background:'linear-gradient(135deg,rgba(223,37,49,0.03),transparent)'}} />
         ))}
       </div>
     </div>
@@ -125,10 +125,10 @@ export default function LazyGenreSection({
         <div className="mb-5">
           <div className="flex items-center gap-3">
             <div className="relative w-0.5 h-6 rounded-full shrink-0">
-              <div className="absolute inset-0 rounded-full" style={{background:'linear-gradient(180deg,#f4ff00,rgba(244,255,0,0.2))'}} />
+              <div className="absolute inset-0 rounded-full" style={{background:'linear-gradient(180deg,#df2531,rgba(223,37,49,0.2))'}} />
             </div>
             <h2 className="font-black text-xl md:text-2xl uppercase tracking-[0.06em]" style={{fontFamily:'var(--font-bc)'}}>
-              <span style={{color:'rgba(244,255,0,0.5)'}}>// </span>
+              <span style={{color:'rgba(223,37,49,0.5)'}}>// </span>
               <span className="text-white">{title}</span>
             </h2>
           </div>

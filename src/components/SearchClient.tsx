@@ -67,14 +67,14 @@ function FilterBox({ title, badge, children }: { title: string; badge?: number; 
       <button onClick={() => setOpen(v => !v)}
         className="flex items-center justify-between w-full mb-0.5 group text-left px-1.5 py-1 rounded-lg hover:bg-white/[0.02] transition-colors">
         <div className="flex items-center">
-          <span className="font-black text-[10px] mr-1.5" style={{fontFamily: "var(--font-bc)", color: "rgba(244,255,0,0.4)"}}>//</span>
+          <span className="font-black text-[10px] mr-1.5" style={{fontFamily: "var(--font-bc)", color: "rgba(223,37,49,0.4)"}}>//</span>
           <span className="text-[11px] font-black uppercase tracking-[0.1em]"
             style={{color: "rgba(255,255,255,0.85)", fontFamily: "var(--font-bc)"}}>
             {title}
           </span>
           {badge ? (
             <span className="ml-2 w-4 h-4 rounded flex items-center justify-center text-[9px] font-black text-black"
-              style={{background: "linear-gradient(135deg,#f4ff00,#00c8ff)"}}>
+              style={{background: "linear-gradient(135deg,#df2531,#00c8ff)"}}>
               {badge}
             </span>
           ) : null}
@@ -93,12 +93,12 @@ function RadioOpt({ label, active, onClick }: { label: string; active: boolean; 
   return (
     <button onClick={onClick}
       className="flex items-center gap-2.5 w-full px-2 py-2 rounded-xl text-left transition-all"
-      style={{background: active ? "rgba(244,255,0,0.06)" : "transparent"}}>
+      style={{background: active ? "rgba(223,37,49,0.06)" : "transparent"}}>
       <div className="w-4 h-4 rounded-full border flex items-center justify-center shrink-0 transition-all"
-        style={{borderColor: active ? "#f4ff00" : "rgba(255,255,255,0.12)", borderWidth: "1.5px"}}>
-        {active && <div className="w-1.5 h-1.5 rounded-full" style={{background: "#f4ff00", boxShadow: "0 0 6px #f4ff00"}} />}
+        style={{borderColor: active ? "#df2531" : "rgba(255,255,255,0.12)", borderWidth: "1.5px"}}>
+        {active && <div className="w-1.5 h-1.5 rounded-full" style={{background: "#df2531", boxShadow: "0 0 6px #df2531"}} />}
       </div>
-      <span className="text-xs font-semibold tracking-wide transition-colors" style={{color: active ? "#f4ff00" : "rgba(255,255,255,0.45)"}}>
+      <span className="text-xs font-semibold tracking-wide transition-colors" style={{color: active ? "#df2531" : "rgba(255,255,255,0.45)"}}>
         {label}
       </span>
     </button>
@@ -126,13 +126,13 @@ function GamingToggle({ on, onClick }: { on: boolean; onClick: () => void }) {
     <button onClick={onClick}
       className="relative w-12 h-6 rounded-full transition-all shrink-0"
       style={{
-        background: on ? "linear-gradient(135deg,#f4ff00,#00c8ff)" : "rgba(255,255,255,0.07)",
-        boxShadow: on ? "0 0 12px rgba(244,255,0,0.3)" : "none",
+        background: on ? "linear-gradient(135deg,#df2531,#00c8ff)" : "rgba(255,255,255,0.07)",
+        boxShadow: on ? "0 0 12px rgba(223,37,49,0.3)" : "none",
         transition: "all 0.25s ease",
       }}>
       <div className="absolute top-0.5 w-5 h-5 bg-black rounded-full shadow-md transition-all flex items-center justify-center"
         style={{left: on ? "26px" : "2px", transition: "left 0.25s ease"}}>
-        {on && <div className="w-1.5 h-1.5 rounded-full bg-[#f4ff00]" />}
+        {on && <div className="w-1.5 h-1.5 rounded-full bg-[#df2531]" />}
       </div>
     </button>
   );
@@ -332,11 +332,11 @@ export default function SearchClient({ rate }: { rate: number }) {
             {/* Mobile filter toggle */}
             <button type="button" onClick={() => setSidebarOpen(v => !v)}
               className="lg:hidden flex items-center gap-2 px-4 py-3.5 rounded-xl font-black text-sm transition-all relative"
-              style={{background:"rgba(244,255,0,0.08)",border:"1px solid rgba(244,255,0,0.25)",color:"#f4ff00",fontFamily:"var(--font-bc)"}}>
+              style={{background:"rgba(223,37,49,0.08)",border:"1px solid rgba(223,37,49,0.25)",color:"#df2531",fontFamily:"var(--font-bc)"}}>
               ⚙ FILTERS
               {activeCount > 0 && (
                 <span className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full text-[10px] font-black text-black flex items-center justify-center"
-                  style={{background:"linear-gradient(135deg,#f4ff00,#00c8ff)"}}>
+                  style={{background:"linear-gradient(135deg,#df2531,#00c8ff)"}}>
                   {activeCount}
                 </span>
               )}
@@ -412,8 +412,8 @@ export default function SearchClient({ rate }: { rate: number }) {
 
             {/* Corner brackets */}
             <div className="absolute top-2 left-2 w-3.5 h-3.5 pointer-events-none opacity-30">
-              <div className="absolute top-0 left-0 w-full h-[1.5px] bg-[#f4ff00]" />
-              <div className="absolute top-0 left-0 w-[1.5px] h-full bg-[#f4ff00]" />
+              <div className="absolute top-0 left-0 w-full h-[1.5px] bg-[#df2531]" />
+              <div className="absolute top-0 left-0 w-[1.5px] h-full bg-[#df2531]" />
             </div>
             <div className="absolute bottom-2 right-2 w-3.5 h-3.5 pointer-events-none opacity-30">
               <div className="absolute bottom-0 right-0 w-full h-[1.5px] bg-[#00c8ff]" />
@@ -421,18 +421,18 @@ export default function SearchClient({ rate }: { rate: number }) {
             </div>
 
             {/* Top gradient line */}
-            <div className="h-[2px] relative z-10" style={{background:"linear-gradient(90deg,transparent,#f4ff00 30%,#00c8ff 70%,transparent)"}} />
+            <div className="h-[2px] relative z-10" style={{background:"linear-gradient(90deg,transparent,#df2531 30%,#00c8ff 70%,transparent)"}} />
 
             <div className="px-4 pt-4 pb-2">
               {/* Sidebar header */}
               <div className="flex items-center justify-between mb-2">
                 <h2 className="font-black text-white text-sm uppercase tracking-[0.06em] flex items-center"
                   style={{fontFamily:"var(--font-bc)"}}>
-                  <span className="text-[10px] font-black mr-1.5" style={{fontFamily: "var(--font-bc)", color: "rgba(244,255,0,0.6)"}}>//</span>
+                  <span className="text-[10px] font-black mr-1.5" style={{fontFamily: "var(--font-bc)", color: "rgba(223,37,49,0.6)"}}>//</span>
                   Filters
                   {activeCount > 0 && (
                     <span className="ml-2 text-[10px] w-4.5 h-4.5 rounded inline-flex items-center justify-center font-black text-black"
-                      style={{background:"linear-gradient(135deg,#f4ff00,#00c8ff)"}}>
+                      style={{background:"linear-gradient(135deg,#df2531,#00c8ff)"}}>
                       {activeCount}
                     </span>
                   )}
@@ -462,9 +462,9 @@ export default function SearchClient({ rate }: { rate: number }) {
                       <button key={o.value} onClick={() => setMaxPrice(o.value)}
                         className="py-2 rounded-xl text-xs font-bold text-center transition-all"
                         style={{
-                          background: active ? "rgba(244,255,0,0.12)" : "rgba(255,255,255,0.03)",
-                          border: active ? "1px solid rgba(244,255,0,0.4)" : "1px solid rgba(255,255,255,0.05)",
-                          color: active ? "#f4ff00" : "rgba(255,255,255,0.35)",
+                          background: active ? "rgba(223,37,49,0.12)" : "rgba(255,255,255,0.03)",
+                          border: active ? "1px solid rgba(223,37,49,0.4)" : "1px solid rgba(255,255,255,0.05)",
+                          color: active ? "#df2531" : "rgba(255,255,255,0.35)",
                         }}>
                         {o.label}
                       </button>
@@ -477,7 +477,7 @@ export default function SearchClient({ rate }: { rate: number }) {
               <FilterBox title="Deals" badge={sale ? 1 : undefined}>
                 <div className="flex items-center justify-between px-2 py-1">
                   <div>
-                    <p className="text-sm font-semibold animate-fade-in" style={{color: sale ? "#f4ff00" : "rgba(255,255,255,0.45)"}}>On Sale Only</p>
+                    <p className="text-sm font-semibold animate-fade-in" style={{color: sale ? "#df2531" : "rgba(255,255,255,0.45)"}}>On Sale Only</p>
                     <p className="text-xs text-gray-500">Discounted games</p>
                   </div>
                   <GamingToggle on={sale} onClick={() => setSale(v => !v)} />
@@ -543,7 +543,7 @@ export default function SearchClient({ rate }: { rate: number }) {
                     style={{
                       background: "rgba(3, 3, 5, 0.72)",
                       backdropFilter: "blur(6px)",
-                      border: "1px solid rgba(244, 255, 0, 0.08)",
+                      border: "1px solid rgba(223,37,49, 0.08)",
                     }}>
                     
                     {/* Glowing spinning matrix core */}
@@ -552,7 +552,7 @@ export default function SearchClient({ rate }: { rate: number }) {
                       <div style={{
                         position: "absolute", inset: -8,
                         borderRadius: "50%",
-                        background: "radial-gradient(circle,rgba(244,255,0,0.18),transparent)",
+                        background: "radial-gradient(circle,rgba(223,37,49,0.18),transparent)",
                         filter: "blur(6px)",
                         animation: "gv-pulse-dot 1.4s ease-in-out infinite",
                       }} />
@@ -561,7 +561,7 @@ export default function SearchClient({ rate }: { rate: number }) {
                         position: "absolute", inset: 0,
                         borderRadius: "50%",
                         border: "3px solid transparent",
-                        borderTopColor: "#f4ff00",
+                        borderTopColor: "#df2531",
                         borderRightColor: "#00c8ff",
                         animation: "gv-spin 0.8s cubic-bezier(0.4,0,0.6,1) infinite",
                       }} />
@@ -570,7 +570,7 @@ export default function SearchClient({ rate }: { rate: number }) {
                         position: "absolute", inset: 8,
                         borderRadius: "50%",
                         border: "2px solid transparent",
-                        borderBottomColor: "rgba(244, 255, 0, 0.6)",
+                        borderBottomColor: "rgba(223,37,49, 0.6)",
                         borderLeftColor: "rgba(0, 200, 255, 0.4)",
                         animation: "gv-spin 1.2s cubic-bezier(0.4,0,0.6,1) infinite reverse",
                       }} />
@@ -578,7 +578,7 @@ export default function SearchClient({ rate }: { rate: number }) {
 
                     {/* HUD Status Readings */}
                     <div className="text-center space-y-1">
-                      <p className="text-[#f4ff00] font-black text-sm uppercase tracking-[0.2em] animate-pulse"
+                      <p className="text-[#df2531] font-black text-sm uppercase tracking-[0.2em] animate-pulse"
                         style={{ fontFamily: "var(--font-heading)" }}>
                         // RE-SCANNING DECKS...
                       </p>
@@ -615,7 +615,7 @@ export default function SearchClient({ rate }: { rate: number }) {
                   }}>
                   {/* Left: Info status line */}
                   <div className="text-xs uppercase tracking-widest font-black" style={{fontFamily: "var(--font-bc)", color: "rgba(255,255,255,0.4)"}}>
-                    <span className="text-[#f4ff00]">// PAGE CONFIG:</span> {page + 1} <span className="text-gray-500">OF</span> {totalPages} 
+                    <span className="text-[#df2531]">// PAGE CONFIG:</span> {page + 1} <span className="text-gray-500">OF</span> {totalPages} 
                     <span className="mx-2 text-gray-500">•</span> 
                     <span className="text-[#00c8ff]">SHOWING:</span> {allItems.length} <span className="text-gray-500">OF</span> {results?.total} ITEMS
                   </div>
@@ -669,7 +669,7 @@ export default function SearchClient({ rate }: { rate: number }) {
                           className="w-8 h-8 text-[11px] font-black rounded-lg transition-all border flex items-center justify-center select-none"
                           style={
                             active
-                              ? { background: "#f4ff00", borderColor: "#f4ff00", color: "#000", boxShadow: "0 0 10px rgba(244,255,0,0.35)", cursor: "default" }
+                              ? { background: "#df2531", borderColor: "#df2531", color: "#000", boxShadow: "0 0 10px rgba(223,37,49,0.35)", cursor: "default" }
                               : { background: "rgba(255,255,255,0.02)", borderColor: "rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.6)", cursor: "pointer" }
                           }
                         >

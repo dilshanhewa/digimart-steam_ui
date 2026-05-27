@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GameVault LK — Sri Lanka's Gaming Marketplace</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --red: #E8192C;
+  --red-dark: #B01020;
+  --red-dim: rgba(232,25,44,0.15);
+  --black: #060608;
+  --s1: #0e0e12;
+  --s2: #14141a;
+  --s3: #1c1c24;
+  --border: rgba(255,255,255,0.07);
+  --border-red: rgba(232,25,44,0.25);
+  --text: #EBEBEB;
+  --muted: #7a7a8a;
+  --faint: #3a3a4a;
+  --accent: #ff6b35;
+  --green: #22c55e;
+  --font-head: 'Rajdhani', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--text);font-family:var(--font-body);overflow-x:hidden;min-height:100vh;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--s1);}
+::-webkit-scrollbar-thumb{background:var(--faint);border-radius:10px;}
+
+/* ─── TOP BAR ─── */
+.topbar{background:var(--red);padding:7px 32px;display:flex;align-items:center;justify-content:center;gap:20px;font-size:12px;font-weight:500;letter-spacing:0.04em;}
+.topbar a{color:#fff;text-decoration:none;font-weight:700;border-bottom:1px solid rgba(255,255,255,0.4);}
+
+/* ─── NAV ─── */
+nav{
+  position:sticky;top:0;z-index:200;
+  background:rgba(6,6,8,0.95);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.nav-inner{max-width:1320px;margin:0 auto;padding:0 32px;height:68px;display:flex;align-items:center;gap:32px;}
+.logo{font-family:var(--font-head);font-size:28px;font-weight:700;letter-spacing:0.06em;text-decoration:none;color:var(--text);white-space:nowrap;}
+.logo em{font-style:normal;color:var(--red);}
+.logo sub{font-size:11px;font-weight:500;color:var(--muted);margin-left:4px;letter-spacing:0.1em;vertical-align:middle;}
+
+.nav-links{display:flex;gap:2px;list-style:none;margin-left:8px;}
+.nav-links a{font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;padding:6px 14px;border-radius:6px;transition:all 0.2s;letter-spacing:0.02em;}
+.nav-links a:hover,.nav-links a.active{color:var(--text);background:var(--s3);}
+
+.nav-search{flex:1;max-width:320px;display:flex;align-items:center;background:var(--s2);border:1px solid var(--border);border-radius:8px;overflow:hidden;transition:border-color 0.2s;}
+.nav-search:focus-within{border-color:var(--border-red);}
+.nav-search input{flex:1;background:none;border:none;outline:none;color:var(--text);font-family:var(--font-body);font-size:13px;padding:9px 14px;}
+.nav-search input::placeholder{color:var(--muted);}
+.nav-search button{background:none;border:none;color:var(--muted);cursor:pointer;padding:9px 14px;font-size:14px;transition:color 0.2s;}
+.nav-search button:hover{color:var(--text);}
+
+.nav-right{display:flex;align-items:center;gap:10px;margin-left:auto;}
+.btn-ghost{padding:8px 18px;border:1px solid var(--border);border-radius:7px;background:transparent;color:var(--muted);font-family:var(--font-body);font-size:13px;font-weight:500;cursor:pointer;transition:all 0.2s;}
+.btn-ghost:hover{border-color:rgba(255,255,255,0.18);color:var(--text);}
+.btn-red{padding:8px 20px;border-radius:7px;border:none;background:var(--red);color:#fff;font-family:var(--font-body);font-size:13px;font-weight:600;cursor:pointer;transition:all 0.2s;}
+.btn-red:hover{background:var(--red-dark);}
+
+/* ─── HERO ─── */
+.hero{
+  position:relative;
+  background:var(--s1);
+  border-bottom:1px solid var(--border);
+  overflow:hidden;
+  padding:64px 32px 72px;
+}
+.hero-grid-bg{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size:48px 48px;
+  mask-image:radial-gradient(ellipse 90% 90% at 50% 50%, black 20%, transparent 100%);
+}
+.hero-glow{position:absolute;inset:0;background:radial-gradient(ellipse 55% 65% at 30% 50%, rgba(232,25,44,0.09) 0%, transparent 70%);}
+.hero-inner{position:relative;z-index:1;max-width:1320px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;background:var(--red-dim);border:1px solid var(--border-red);border-radius:20px;margin-bottom:20px;}
+.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--red);animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3};}
+.hero-badge span{font-size:11px;font-weight:600;color:var(--red);letter-spacing:0.1em;text-transform:uppercase;}
+.hero h1{font-family:var(--font-head);font-size:clamp(44px,5.5vw,80px);font-weight:700;line-height:1.0;letter-spacing:0.01em;margin-bottom:18px;}
+.hero h1 strong{color:var(--red);}
+.hero-desc{font-size:16px;color:var(--muted);line-height:1.7;margin-bottom:32px;max-width:460px;}
+.hero-desc b{color:var(--text);}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-primary{padding:13px 28px;background:var(--red);color:#fff;border:none;border-radius:8px;font-family:var(--font-body);font-size:14px;font-weight:600;cursor:pointer;transition:all 0.2s;display:inline-flex;align-items:center;gap:8px;}
+.btn-primary:hover{background:var(--red-dark);transform:translateY(-1px);box-shadow:0 8px 24px rgba(232,25,44,0.25);}
+.btn-secondary{padding:13px 28px;background:var(--s3);color:var(--text);border:1px solid var(--border);border-radius:8px;font-family:var(--font-body);font-size:14px;font-weight:500;cursor:pointer;transition:all 0.2s;}
+.btn-secondary:hover{border-color:rgba(255,255,255,0.15);}
+
+.hero-stats{display:flex;gap:32px;margin-top:40px;padding-top:32px;border-top:1px solid var(--border);}
+.hstat{display:flex;flex-direction:column;gap:2px;}
+.hstat-num{font-family:var(--font-head);font-size:32px;font-weight:700;color:var(--text);line-height:1;}
+.hstat-num span{color:var(--red);}
+.hstat-label{font-size:11px;color:var(--muted);letter-spacing:0.07em;text-transform:uppercase;}
+
+/* FEATURED GAME PREVIEW */
+.hero-visual{display:flex;flex-direction:column;gap:12px;}
+.hero-featured{background:var(--s2);border:1px solid var(--border);border-radius:14px;overflow:hidden;position:relative;}
+.hero-featured-img{width:100%;height:220px;object-fit:cover;display:block;background:var(--s3);}
+.hero-featured-img-placeholder{width:100%;height:220px;background:linear-gradient(135deg,#1a0a0e 0%,#2a0a12 50%,#120810 100%);display:flex;align-items:center;justify-content:center;font-size:64px;}
+.hero-featured-info{padding:16px 20px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.hero-featured-title{font-family:var(--font-head);font-size:20px;font-weight:700;letter-spacing:0.02em;}
+.hero-featured-sub{font-size:12px;color:var(--muted);margin-top:2px;}
+.hero-mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.hero-mini-card{background:var(--s2);border:1px solid var(--border);border-radius:10px;overflow:hidden;cursor:pointer;transition:all 0.2s;}
+.hero-mini-card:hover{border-color:var(--border-red);transform:translateY(-2px);}
+.mini-thumb{width:100%;height:80px;object-fit:cover;display:block;background:var(--s3);}
+.mini-thumb-placeholder{width:100%;height:80px;display:flex;align-items:center;justify-content:center;font-size:28px;background:var(--s3);}
+.mini-label{padding:8px 10px;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.mini-price{padding:0 10px 8px;font-family:var(--font-head);font-size:14px;color:var(--red);font-weight:700;}
+
+/* ─── TRUST BAR ─── */
+.trust-bar{background:var(--s2);border-bottom:1px solid var(--border);padding:14px 32px;}
+.trust-bar-inner{max-width:1320px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+.trust-item{display:flex;align-items:center;gap:10px;}
+.trust-icon{font-size:18px;}
+.trust-text{font-size:12px;color:var(--muted);} .trust-text strong{color:var(--text);}
+.trust-div{width:1px;height:28px;background:var(--border);}
+
+/* ─── MAIN LAYOUT ─── */
+.page-wrap{max-width:1320px;margin:0 auto;padding:0 32px;}
+
+/* ─── SECTION HEADER ─── */
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;padding-top:56px;}
+.sec-title{font-family:var(--font-head);font-size:28px;font-weight:700;letter-spacing:0.03em;display:flex;align-items:center;gap:12px;}
+.sec-title .pill{font-size:11px;font-weight:600;padding:3px 10px;background:var(--red-dim);color:var(--red);border:1px solid var(--border-red);border-radius:20px;letter-spacing:0.08em;text-transform:uppercase;font-family:var(--font-body);}
+.sec-link{font-size:13px;color:var(--red);text-decoration:none;font-weight:500;transition:opacity 0.2s;}
+.sec-link:hover{opacity:0.8;}
+
+/* ─── STEAM GAMES GRID ─── */
+.games-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;}
+@media(max-width:1100px){.games-grid{grid-template-columns:repeat(4,1fr);}}
+@media(max-width:860px){.games-grid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:600px){.games-grid{grid-template-columns:repeat(2,1fr);}}
+
+.game-card{
+  background:var(--s1);
+  border:1px solid var(--border);
+  border-radius:12px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:all 0.25s;
+  position:relative;
+  display:flex;flex-direction:column;
+}
+.game-card:hover{border-color:var(--border-red);transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,0.6),0 0 0 1px var(--border-red);}
+.game-card:hover .card-overlay{opacity:1;}
+
+.game-thumb{width:100%;aspect-ratio:460/215;object-fit:cover;display:block;background:var(--s3);}
+.game-thumb-placeholder{width:100%;aspect-ratio:460/215;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:var(--s3);color:var(--faint);}
+.game-thumb-placeholder .gi{font-size:36px;opacity:0.5;}
+.game-thumb-placeholder .gl{font-family:var(--font-head);font-size:13px;letter-spacing:0.05em;opacity:0.4;}
+
+.card-overlay{position:absolute;top:0;left:0;right:0;aspect-ratio:460/215;background:linear-gradient(to bottom,transparent 40%,rgba(6,6,8,0.9));opacity:0;transition:opacity 0.25s;pointer-events:none;}
+
+.game-badges{position:absolute;top:10px;left:10px;display:flex;gap:5px;flex-wrap:wrap;}
+.badge-genre{font-size:10px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;padding:3px 7px;border-radius:4px;background:rgba(6,6,8,0.82);color:var(--muted);backdrop-filter:blur(4px);}
+.badge-sale{font-size:10px;font-weight:700;padding:3px 7px;border-radius:4px;background:var(--green);color:#000;}
+.badge-new{font-size:10px;font-weight:700;padding:3px 7px;border-radius:4px;background:var(--accent);color:#fff;}
+
+.game-body{padding:14px;flex:1;display:flex;flex-direction:column;gap:8px;}
+.game-name{font-size:14px;font-weight:600;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.game-platform{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px;}
+
+.game-price-row{display:flex;align-items:center;justify-content:space-between;margin-top:auto;}
+.game-price{font-family:var(--font-head);font-size:20px;font-weight:700;color:var(--red);line-height:1;}
+.game-price.free{color:var(--green);}
+.game-original{font-size:12px;color:var(--faint);text-decoration:line-through;margin-left:4px;}
+.add-btn{width:32px;height:32px;border-radius:7px;border:1px solid var(--border-red);background:var(--red-dim);color:var(--red);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;flex-shrink:0;}
+.add-btn:hover{background:var(--red);color:#fff;}
+
+/* LOADING STATE */
+.games-loading{display:flex;align-items:center;justify-content:center;padding:80px 0;flex-direction:column;gap:16px;}
+.spinner{width:40px;height:40px;border:3px solid var(--s3);border-top-color:var(--red);border-radius:50%;animation:spin 0.8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.loading-text{font-size:14px;color:var(--muted);}
+
+.error-msg{background:rgba(232,25,44,0.08);border:1px solid var(--border-red);border-radius:10px;padding:20px 24px;color:var(--muted);font-size:14px;display:flex;align-items:center;gap:12px;}
+
+/* STEAM NOTICE */
+.steam-notice{display:flex;align-items:center;gap:10px;padding:12px 16px;background:rgba(23,116,237,0.08);border:1px solid rgba(23,116,237,0.2);border-radius:8px;margin-bottom:20px;font-size:12px;color:var(--muted);}
+.steam-notice strong{color:#4c9ef5;}
+
+/* ─── CATEGORIES ─── */
+.cats-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;}
+@media(max-width:1000px){.cats-grid{grid-template-columns:repeat(3,1fr);}}
+.cat-card{background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:22px 18px;cursor:pointer;transition:all 0.25s;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden;}
+.cat-card::after{content:'';position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse at top, var(--red-dim), transparent 70%);transition:opacity 0.3s;}
+.cat-card:hover{border-color:var(--border-red);transform:translateY(-3px);}
+.cat-card:hover::after{opacity:1;}
+.cat-icon{font-size:28px;position:relative;z-index:1;}
+.cat-name{font-family:var(--font-head);font-size:16px;font-weight:700;letter-spacing:0.03em;position:relative;z-index:1;}
+.cat-count{font-size:11px;color:var(--muted);position:relative;z-index:1;}
+
+/* ─── HOW IT WORKS ─── */
+.how-section{background:var(--s1);border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-top:60px;padding:60px 32px;}
+.how-inner{max-width:1320px;margin:0 auto;}
+.how-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:40px;position:relative;}
+.how-steps::before{content:'';position:absolute;top:24px;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,var(--border-red),var(--border-red),transparent);}
+.step{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;position:relative;}
+.step-num{width:48px;height:48px;border-radius:50%;background:var(--s2);border:1px solid var(--border-red);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-size:20px;font-weight:700;color:var(--red);z-index:1;box-shadow:0 0 16px var(--red-dim);}
+.step-title{font-family:var(--font-head);font-size:17px;font-weight:700;letter-spacing:0.03em;}
+.step-text{font-size:13px;color:var(--muted);line-height:1.6;}
+
+/* ─── ACCOUNT CARDS ─── */
+.acc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.acc-card{background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:14px;transition:all 0.25s;}
+.acc-card:hover{border-color:var(--border-red);transform:translateY(-2px);}
+.acc-top{display:flex;align-items:center;gap:14px;}
+.acc-avatar{width:48px;height:48px;background:var(--s3);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;border:1px solid var(--border);flex-shrink:0;}
+.acc-name{font-size:15px;font-weight:600;}
+.acc-meta{font-size:12px;color:var(--muted);margin-top:2px;}
+.acc-tags{display:flex;flex-wrap:wrap;gap:6px;}
+.acc-tag{font-size:11px;padding:3px 9px;border-radius:4px;background:var(--s3);color:var(--muted);border:1px solid var(--border);}
+.acc-tag.hi{background:var(--red-dim);color:var(--red);border-color:var(--border-red);}
+.acc-bottom{display:flex;align-items:center;justify-content:space-between;}
+.acc-price{font-family:var(--font-head);font-size:22px;font-weight:700;color:var(--text);}
+.acc-price small{font-family:var(--font-body);font-size:11px;color:var(--muted);font-weight:400;}
+.acc-type{font-size:11px;font-weight:700;padding:5px 12px;border-radius:5px;letter-spacing:0.05em;text-transform:uppercase;}
+.acc-type.bid{background:rgba(255,107,53,0.12);color:var(--accent);border:1px solid rgba(255,107,53,0.3);}
+.acc-type.buy{background:rgba(34,197,94,0.1);color:var(--green);border:1px solid rgba(34,197,94,0.25);}
+.kyc-bar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(34,197,94,0.06);border-radius:6px;border:1px solid rgba(34,197,94,0.15);}
+.kyc-dot{width:6px;height:6px;border-radius:50%;background:var(--green);}
+.kyc-text{font-size:11px;color:var(--muted);}
+
+/* ─── FOOTER ─── */
+footer{background:var(--s1);border-top:1px solid var(--border);margin-top:80px;padding:56px 32px 32px;}
+.footer-inner{max-width:1320px;margin:0 auto;}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;padding-bottom:48px;border-bottom:1px solid var(--border);}
+.footer-logo{font-family:var(--font-head);font-size:26px;font-weight:700;letter-spacing:0.06em;margin-bottom:12px;}
+.footer-logo em{font-style:normal;color:var(--red);}
+.footer-about{font-size:13px;color:var(--muted);line-height:1.7;}
+.footer-col h4{font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.footer-col a{font-size:13px;color:var(--muted);text-decoration:none;transition:color 0.2s;}
+.footer-col a:hover{color:var(--text);}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:28px;flex-wrap:wrap;gap:16px;}
+.footer-copy{font-size:12px;color:var(--faint);}
+.footer-badges{display:flex;gap:8px;}
+.f-badge{font-size:11px;font-weight:600;padding:4px 10px;border-radius:4px;background:var(--s3);color:var(--muted);border:1px solid var(--border);}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;}
+  .hero-visual{display:none;}
+  .footer-top{grid-template-columns:1fr 1fr;}
+  .how-steps{grid-template-columns:repeat(2,1fr);}
+  .how-steps::before{display:none;}
+  .cats-grid{grid-template-columns:repeat(3,1fr);}
+  .acc-grid{grid-template-columns:1fr;}
+}
+@media(max-width:600px){
+  nav .nav-links,.nav-search{display:none;}
+  .hero{padding:40px 20px 56px;}
+  .page-wrap{padding:0 20px;}
+  .cats-grid{grid-template-columns:repeat(2,1fr);}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  🇱🇰 Sri Lanka's #1 Gaming Marketplace &nbsp;·&nbsp; Pay in <strong>LKR</strong> — No USD card needed &nbsp;·&nbsp; <a href="#">Free delivery on orders over LKR 2,500 →</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">GAME<em>VAULT</em><sub>LK</sub></a>
+    <ul class="nav-links">
+      <li><a href="#" class="active">Home</a></li>
+      <li><a href="#">Steam Games</a></li>
+      <li><a href="#">PS5 Digital</a></li>
+      <li><a href="#">Wallet Cards</a></li>
+      <li><a href="#">Accounts</a></li>
+      <li><a href="#">Deals</a></li>
+    </ul>
+    <div class="nav-search">
+      <input type="text" placeholder="Search games, keys, accounts…"/>
+      <button>🔍</button>
+    </div>
+    <div class="nav-right">
+      <button class="btn-ghost">Sign In</button>
+      <button class="btn-red">Register</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-badge">
+        <div class="hero-badge-dot"></div>
+        <span>Live now — Steam sale prices updated</span>
+      </div>
+      <h1>Buy PC Games<br>in <strong>Sri Lankan</strong><br>Rupees</h1>
+      <p class="hero-desc">No USD credit card. No conversion hassle. Buy Steam games, PS5 titles, wallet top-ups, and verified accounts — all priced and paid in <b>LKR</b>.</p>
+      <div class="hero-btns">
+        <button class="btn-primary">🎮 Browse Games</button>
+        <button class="btn-secondary">How it works →</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><div class="hstat-num">12<span>k+</span></div><div class="hstat-label">Games Listed</div></div>
+        <div class="hstat"><div class="hstat-num">4<span>.8★</span></div><div class="hstat-label">Avg Rating</div></div>
+        <div class="hstat"><div class="hstat-num">8<span>k+</span></div><div class="hstat-label">Happy Buyers</div></div>
+        <div class="hstat"><div class="hstat-num">24<span>/7</span></div><div class="hstat-label">Support</div></div>
+      </div>
+    </div>
+    <div class="hero-visual" id="heroVisual">
+      <div class="hero-featured" id="heroFeatured">
+        <div class="hero-featured-img-placeholder" id="heroImg">🎮</div>
+        <div class="hero-featured-info">
+          <div>
+            <div class="hero-featured-title" id="heroTitle">Loading…</div>
+            <div class="hero-featured-sub" id="heroSub">Steam · PC</div>
+          </div>
+          <button class="btn-red" style="font-size:13px;padding:9px 20px;">Buy Now</button>
+        </div>
+      </div>
+      <div class="hero-mini-grid" id="heroMini"></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-bar-inner">
+    <div class="trust-item"><span class="trust-icon">🔒</span><span class="trust-text"><strong>NIC-Verified</strong> KYC on all sellers</span></div>
+    <div class="trust-div"></div>
+    <div class="trust-item"><span class="trust-icon">⚡</span><span class="trust-text"><strong>Instant</strong> key delivery</span></div>
+    <div class="trust-div"></div>
+    <div class="trust-item"><span class="trust-icon">🛡</span><span class="trust-text"><strong>48-hour</strong> buyer protection</span></div>
+    <div class="trust-div"></div>
+    <div class="trust-item"><span class="trust-icon">💬</span><span class="trust-text"><strong>Live support</strong> via AnyDesk</span></div>
+    <div class="trust-div"></div>
+    <div class="trust-item"><span class="trust-icon">🇱🇰</span><span class="trust-text"><strong>LKR only</strong> — no USD card needed</span></div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="page-wrap">
+
+  <!-- CATEGORIES -->
+  <div class="sec-head">
+    <div class="sec-title">Browse by Category</div>
+  </div>
+  <div class="cats-grid">
+    <div class="cat-card"><div class="cat-icon">🎯</div><div class="cat-name">Action</div><div class="cat-count">3,200+ games</div></div>
+    <div class="cat-card"><div class="cat-icon">🗺</div><div class="cat-name">Adventure</div><div class="cat-count">2,800+ games</div></div>
+    <div class="cat-card"><div class="cat-icon">⚔️</div><div class="cat-name">RPG</div><div class="cat-count">2,100+ games</div></div>
+    <div class="cat-card"><div class="cat-icon">🏁</div><div class="cat-name">Sports</div><div class="cat-count">980+ games</div></div>
+    <div class="cat-card"><div class="cat-icon">🧠</div><div class="cat-name">Strategy</div><div class="cat-count">1,500+ games</div></div>
+    <div class="cat-card"><div class="cat-icon">👾</div><div class="cat-name">Indie</div><div class="cat-count">5,000+ games</div></div>
+  </div>
+
+  <!-- STEAM GAMES -->
+  <div class="sec-head">
+    <div class="sec-title">
+      Top Steam Games
+      <span class="pill">Live Prices</span>
+    </div>
+    <a href="#" class="sec-link">View all Steam games →</a>
+  </div>
+
+  <div class="steam-notice">
+    <span>🔵</span>
+    <span>Prices pulled live from the <strong>Steam Store API</strong>. Prices shown in USD — GameVault charges in LKR at the current exchange rate.</span>
+  </div>
+
+  <div id="gamesContainer">
+    <div class="games-loading">
+      <div class="spinner"></div>
+      <div class="loading-text">Fetching live Steam prices…</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="how-section">
+  <div class="how-inner">
+    <div class="sec-head" style="padding-top:0;">
+      <div class="sec-title">How GameVault Works</div>
+    </div>
+    <div class="how-steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-title">Find Your Game</div>
+        <div class="step-text">Browse 12,000+ Steam & PS5 titles. Filter by genre, price, or platform.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-title">Pay in LKR</div>
+        <div class="step-text">Checkout using PayKoko, bank transfer, or any local payment method.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-title">Get Your Key</div>
+        <div class="step-text">Your Steam/PS5 activation key is delivered instantly to your email.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-title">Play & Enjoy</div>
+        <div class="step-text">Activate on your platform and start playing. 48-hour buyer protection included.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ACCOUNTS SECTION -->
+<div class="page-wrap">
+  <div class="sec-head">
+    <div class="sec-title">Verified Game Accounts</div>
+    <a href="#" class="sec-link">View all accounts →</a>
+  </div>
+  <div class="acc-grid">
+    <div class="acc-card">
+      <div class="acc-top">
+        <div class="acc-avatar">🎮</div>
+        <div>
+          <div class="acc-name">Steam Account — 12yr old</div>
+          <div class="acc-meta">480 games · Level 64 · Clean history</div>
+        </div>
+      </div>
+      <div class="acc-tags">
+        <span class="acc-tag hi">480 games</span>
+        <span class="acc-tag">No VAC ban</span>
+        <span class="acc-tag">2FA ready</span>
+        <span class="acc-tag">12 years old</span>
+      </div>
+      <div class="acc-bottom">
+        <div class="acc-price">LKR 28,500 <small>Open for bidding</small></div>
+        <div class="acc-type bid">Bidding</div>
+      </div>
+      <div class="kyc-bar"><div class="kyc-dot"></div><span class="kyc-text">NIC Verified Seller · Inspected by GameVault</span></div>
+    </div>
+    <div class="acc-card">
+      <div class="acc-top">
+        <div class="acc-avatar">🏆</div>
+        <div>
+          <div class="acc-name">Steam Account — 6yr old</div>
+          <div class="acc-meta">95 games · Level 28 · CS2 Prime</div>
+        </div>
+      </div>
+      <div class="acc-tags">
+        <span class="acc-tag hi">CS2 Prime</span>
+        <span class="acc-tag">95 games</span>
+        <span class="acc-tag">No ban history</span>
+      </div>
+      <div class="acc-bottom">
+        <div class="acc-price">LKR 12,000 <small>Fixed price</small></div>
+        <div class="acc-type buy">Buy Now</div>
+      </div>
+      <div class="kyc-bar"><div class="kyc-dot"></div><span class="kyc-text">NIC Verified Seller · Inspected by GameVault</span></div>
+    </div>
+    <div class="acc-card">
+      <div class="acc-top">
+        <div class="acc-avatar">⚡</div>
+        <div>
+          <div class="acc-name">PS5 Account — US Region</div>
+          <div class="acc-meta">22 games · PS Plus active</div>
+        </div>
+      </div>
+      <div class="acc-tags">
+        <span class="acc-tag hi">PS Plus 6mo</span>
+        <span class="acc-tag">22 games</span>
+        <span class="acc-tag">US Region</span>
+      </div>
+      <div class="acc-bottom">
+        <div class="acc-price">LKR 18,000 <small>Auction ends in 22h</small></div>
+        <div class="acc-type bid">Bidding</div>
+      </div>
+      <div class="kyc-bar"><div class="kyc-dot"></div><span class="kyc-text">NIC Verified Seller · Inspected by GameVault</span></div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:24px;padding-bottom:20px;">
+    <button class="btn-secondary" style="font-size:13px;padding:11px 28px;">Sell your account →</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">GAME<em>VAULT</em> LK</div>
+        <p class="footer-about">Sri Lanka's most trusted gaming marketplace. Steam, PS5, wallet cards, and verified account trading — all in one place, all in LKR.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#">Steam Games</a></li>
+          <li><a href="#">PS5 Digital</a></li>
+          <li><a href="#">Wallet Cards</a></li>
+          <li><a href="#">Sale Items</a></li>
+          <li><a href="#">Request a Game</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Marketplace</h4>
+        <ul>
+          <li><a href="#">Buy an Account</a></li>
+          <li><a href="#">Sell your Account</a></li>
+          <li><a href="#">Live Auctions</a></li>
+          <li><a href="#">KYC Process</a></li>
+          <li><a href="#">Buyer Protection</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">How it works</a></li>
+          <li><a href="#">Payment FAQ</a></li>
+          <li><a href="#">Contact us</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 GameVault LK · Operated in Sri Lanka · All rights reserved.</p>
+      <div class="footer-badges">
+        <span class="f-badge">PayKoko</span>
+        <span class="f-badge">KYC Verified</span>
+        <span class="f-badge">Zero Scam Policy</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ─── STEAM APP IDs — 10 popular games ───
+const STEAM_IDS = [
+  { appid: 730,    genre: 'FPS',       name: 'Counter-Strike 2' },
+  { appid: 1172470,genre: 'FPS',       name: 'Apex Legends' },
+  { appid: 1245620,genre: 'Action',    name: 'Elden Ring' },
+  { appid: 1091500,genre: 'Action',    name: 'Cyberpunk 2077' },
+  { appid: 814380, genre: 'Action',    name: 'Sekiro' },
+  { appid: 1086940,genre: 'RPG',       name: 'Baldur\'s Gate 3' },
+  { appid: 2050650,genre: 'Shooter',   name: 'Resident Evil 4' },
+  { appid: 1938090,genre: 'Adventure', name: 'God of War' },
+  { appid: 1716740,genre: 'Sports',    name: 'EA Sports FC 24' },
+  { appid: 252490, genre: 'Survival',  name: 'Rust' },
+];
+
+// USD to LKR rough rate
+const USD_TO_LKR = 310;
+
+function formatLKR(usdCents) {
+  const lkr = Math.round((usdCents / 100) * USD_TO_LKR);
+  return 'LKR ' + lkr.toLocaleString();
+}
+
+function steamThumb(appid) {
+  return `https://cdn.akamai.steamstatic.com/steam/apps/${appid}/header.jpg`;
+}
+
+function steamCapsule(appid) {
+  return `https://cdn.akamai.steamstatic.com/steam/apps/${appid}/library_600x900.jpg`;
+}
+
+async function fetchGameDetails(appid) {
+  const url = `https://store.steampowered.com/api/appdetails?appids=${appid}&cc=us&l=english`;
+  // Steam API blocks cross-origin in browser — use CORS proxy for demo
+  const proxy = `https://corsproxy.io/?${encodeURIComponent(url)}`;
+  const r = await fetch(proxy);
+  const json = await r.json();
+  return json[appid]?.data || null;
+}
+
+async function loadGames() {
+  const container = document.getElementById('gamesContainer');
+
+  try {
+    // Fetch all 10 in parallel
+    const results = await Promise.allSettled(
+      STEAM_IDS.map(g => fetchGameDetails(g.appid).then(d => ({ ...g, data: d })))
+    );
+
+    const games = results.map((r, i) => {
+      if (r.status === 'fulfilled' && r.value.data) {
+        return r.value;
+      }
+      // Fallback with Steam ID info
+      return { ...STEAM_IDS[i], data: null };
+    });
+
+    // Build grid
+    const grid = document.createElement('div');
+    grid.className = 'games-grid';
+
+    games.forEach(g => {
+      const d = g.data;
+      const name = d?.name || g.name;
+      const thumb = steamThumb(g.appid);
+      const isFree = d?.is_free || false;
+      const priceObj = d?.price_overview;
+      const finalPrice = priceObj?.final;
+      const originalPrice = priceObj?.initial;
+      const discount = priceObj?.discount_percent;
+
+      let priceHTML = '';
+      if (isFree) {
+        priceHTML = `<span class="game-price free">FREE</span>`;
+      } else if (finalPrice) {
+        const discountBadge = discount > 0 ? `<span style="font-size:11px;background:var(--green);color:#000;padding:2px 6px;border-radius:4px;font-weight:700;margin-left:6px;">-${discount}%</span>` : '';
+        const origHTML = (discount > 0 && originalPrice) ? `<span class="game-original">$${(originalPrice/100).toFixed(2)}</span>` : '';
+        priceHTML = `
+          <div style="display:flex;flex-direction:column;gap:1px;">
+            <div style="display:flex;align-items:center;gap:4px;">
+              <span class="game-price">$${(finalPrice/100).toFixed(2)}</span>
+              ${origHTML}
+              ${discountBadge}
+            </div>
+            <div style="font-size:10px;color:var(--muted);">${formatLKR(finalPrice)}</div>
+          </div>
+        `;
+      } else {
+        priceHTML = `<span class="game-price" style="font-size:13px;color:var(--muted);">N/A</span>`;
+      }
+
+      const discountBadgeTop = (discount > 0) ? `<span class="badge-sale">-${discount}%</span>` : '';
+      const isNewBadge = g.appid === 2050650 || g.appid === 1938090 ? `<span class="badge-new">NEW</span>` : '';
+
+      const card = document.createElement('div');
+      card.className = 'game-card';
+      card.innerHTML = `
+        <div style="position:relative;">
+          <img class="game-thumb"
+            src="${thumb}"
+            alt="${name}"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+          />
+          <div class="game-thumb-placeholder" style="display:none;">
+            <div class="gi">🎮</div>
+            <div class="gl">${name}</div>
+          </div>
+          <div class="card-overlay"></div>
+          <div class="game-badges">
+            <span class="badge-genre">${g.genre}</span>
+            ${discountBadgeTop}
+            ${isNewBadge}
+          </div>
+        </div>
+        <div class="game-body">
+          <div class="game-name">${name}</div>
+          <div class="game-platform">🖥 Steam · PC</div>
+          <div class="game-price-row">
+            ${priceHTML}
+            <button class="add-btn" title="Add to cart">+</button>
+          </div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+
+    container.innerHTML = '';
+    container.appendChild(grid);
+
+    // Update hero with first game
+    updateHero(games);
+
+  } catch (err) {
+    container.innerHTML = `
+      <div class="error-msg">
+        ⚠️ Could not reach Steam API right now. This is a browser CORS limitation — in production, your backend server fetches Steam data server-side.
+        <br><br>Showing fallback layout with sample data below.
+      </div>
+    `;
+    renderFallback(container);
+  }
+
+  // Add to cart interactions
+  document.querySelectorAll('.add-btn').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      btn.textContent = '✓';
+      btn.style.background = 'var(--green)';
+      btn.style.color = '#000';
+      btn.style.borderColor = 'var(--green)';
+      setTimeout(() => {
+        btn.textContent = '+';
+        btn.style.background = '';
+        btn.style.color = '';
+        btn.style.borderColor = '';
+      }, 1400);
+    });
+  });
+}
+
+function updateHero(games) {
+  // Featured = first game
+  const g = games[0];
+  const name = g.data?.name || g.name;
+  document.getElementById('heroTitle').textContent = name;
+  const img = document.getElementById('heroImg');
+  const heroThumb = steamThumb(g.appid);
+  img.outerHTML = `<img class="hero-featured-img" id="heroImg" src="${heroThumb}" alt="${name}" onerror="this.outerHTML='<div class=hero-featured-img-placeholder id=heroImg>🎮</div>'"/>`;
+
+  // Mini cards = next 3 games
+  const mini = document.getElementById('heroMini');
+  mini.innerHTML = '';
+  games.slice(1, 4).forEach(g2 => {
+    const n2 = g2.data?.name || g2.name;
+    const t2 = steamThumb(g2.appid);
+    const p2 = g2.data?.price_overview?.final;
+    const price2 = g2.data?.is_free ? 'FREE' : (p2 ? `$${(p2/100).toFixed(2)}` : '—');
+    const el = document.createElement('div');
+    el.className = 'hero-mini-card';
+    el.innerHTML = `
+      <img class="mini-thumb" src="${t2}" alt="${n2}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+      <div class="mini-thumb-placeholder" style="display:none;">🎮</div>
+      <div class="mini-label">${n2}</div>
+      <div class="mini-price">${price2}</div>
+    `;
+    mini.appendChild(el);
+  });
+}
+
+function renderFallback(container) {
+  // Show static fallback grid if API fails
+  const fallbackGames = STEAM_IDS.map(g => ({
+    name: g.name, genre: g.genre, appid: g.appid,
+    price: ['Free', '$59.99', '$39.99', '$29.99', '$49.99'][Math.floor(Math.random() * 5)]
+  }));
+  const grid = document.createElement('div');
+  grid.className = 'games-grid';
+  grid.style.marginTop = '16px';
+  fallbackGames.forEach(g => {
+    const el = document.createElement('div');
+    el.className = 'game-card';
+    const thumb = steamThumb(g.appid);
+    el.innerHTML = `
+      <div style="position:relative;">
+        <img class="game-thumb" src="${thumb}" alt="${g.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"/>
+        <div class="game-thumb-placeholder" style="display:none;"><div class="gi">🎮</div><div class="gl">${g.name}</div></div>
+        <div class="card-overlay"></div>
+        <div class="game-badges"><span class="badge-genre">${g.genre}</span></div>
+      </div>
+      <div class="game-body">
+        <div class="game-name">${g.name}</div>
+        <div class="game-platform">🖥 Steam · PC</div>
+        <div class="game-price-row">
+          <span class="game-price${g.price==='Free'?' free':''}">${g.price}</span>
+          <button class="add-btn">+</button>
+        </div>
+      </div>`;
+    grid.appendChild(el);
+  });
+  container.appendChild(grid);
+
+  document.querySelectorAll('.add-btn').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      btn.textContent = '✓';
+      btn.style.background = 'var(--green)';
+      btn.style.color = '#000';
+      setTimeout(() => { btn.textContent = '+'; btn.style.background = ''; btn.style.color = ''; }, 1400);
+    });
+  });
+}
+
+// Kick off on load
+loadGames();
+</script>
+</body>
+</html>

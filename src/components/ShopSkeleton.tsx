@@ -17,8 +17,8 @@ export function GameCardSkeleton({ index }: { index: number }) {
     >
       {/* Corner bracket TL */}
       <div className="absolute top-2 left-2 w-3.5 h-3.5 pointer-events-none opacity-20">
-        <div className="absolute top-0 left-0 w-full h-[1px] bg-[#f4ff00]" />
-        <div className="absolute top-0 left-0 w-[1px] h-full bg-[#f4ff00]" />
+        <div className="absolute top-0 left-0 w-full h-[1px] bg-[#df2531]" />
+        <div className="absolute top-0 left-0 w-[1px] h-full bg-[#df2531]" />
       </div>
       
       {/* Corner bracket BR */}
@@ -33,14 +33,14 @@ export function GameCardSkeleton({ index }: { index: number }) {
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
-            background: "linear-gradient(90deg, transparent, rgba(244, 255, 0, 0.04) 35%, rgba(0, 200, 255, 0.04) 50%, transparent 65%)",
+            background: "linear-gradient(90deg, transparent, rgba(223,37,49, 0.04) 35%, rgba(0, 200, 255, 0.04) 50%, transparent 65%)",
             animation: "gv-shimmer 2s infinite ease-in-out",
             ...delayStyle
           }}
         />
         {/* Scanning Line overlay */}
         <div
-          className="absolute inset-x-0 h-[1.5px] bg-[#f4ff00]/15 opacity-40 blur-[0.5px]"
+          className="absolute inset-x-0 h-[1.5px] bg-[#df2531]/15 opacity-40 blur-[0.5px]"
           style={{
             animation: "scan 4s infinite linear",
             ...delayStyle
@@ -71,7 +71,7 @@ export function GameCardSkeleton({ index }: { index: number }) {
               style={{ width: "25%", ...delayStyle }}
             />
             <div
-              className="h-7 rounded bg-[#f4ff00]/5 animate-pulse border border-[#f4ff00]/10"
+              className="h-7 rounded bg-[#df2531]/5 animate-pulse border border-[#df2531]/10"
               style={{ width: "35%", ...delayStyle }}
             />
             <div

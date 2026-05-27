@@ -46,7 +46,7 @@ export default function ResetPasswordPage() {
 
   const CARD = {
     background: "linear-gradient(160deg,#0d0d10,#080809)",
-    border: "1px solid rgba(244,255,0,0.15)",
+    border: "1px solid rgba(223,37,49,0.15)",
     borderRadius: 16,
   } as const;
 
@@ -65,26 +65,26 @@ export default function ResetPasswordPage() {
         {/* Header */}
         <div className="flex items-center gap-3 mb-10">
           <div className="relative w-0.5 h-6 rounded-full shrink-0">
-            <div className="absolute inset-0 rounded-full" style={{ background: "linear-gradient(180deg,#f4ff00,rgba(244,255,0,0.15))" }} />
+            <div className="absolute inset-0 rounded-full" style={{ background: "linear-gradient(180deg,#df2531,rgba(223,37,49,0.15))" }} />
           </div>
-          <span className="font-black" style={{ fontFamily: "var(--font-bc)", color: "rgba(244,255,0,0.45)", fontSize: "0.8rem", letterSpacing: "0.1em" }}>//</span>
+          <span className="font-black" style={{ fontFamily: "var(--font-bc)", color: "rgba(223,37,49,0.45)", fontSize: "0.8rem", letterSpacing: "0.1em" }}>//</span>
           <h1 className="font-black uppercase tracking-[0.08em] text-white" style={{ fontFamily: "var(--font-bc)", fontSize: "1.5rem" }}>
             RESET PASSKEY
           </h1>
-          <div style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(244,255,0,0.4),rgba(0,200,255,0.15),transparent)" }} />
+          <div style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(223,37,49,0.4),rgba(0,200,255,0.15),transparent)" }} />
         </div>
 
         <div style={CARD} className="overflow-hidden relative">
-          <div className="h-[2px]" style={{ background: "linear-gradient(90deg,transparent,#f4ff00 35%,#00c8ff 65%,transparent)" }} />
+          <div className="h-[2px]" style={{ background: "linear-gradient(90deg,transparent,#df2531 35%,#00c8ff 65%,transparent)" }} />
 
           <span className="absolute top-4 left-4 text-[10px] pointer-events-none select-none font-black"
-            style={{ color: "rgba(244,255,0,0.2)", fontFamily: "var(--font-bc)" }}>◤</span>
+            style={{ color: "rgba(223,37,49,0.2)", fontFamily: "var(--font-bc)" }}>◤</span>
           <span className="absolute top-4 right-4 text-[10px] pointer-events-none select-none font-black"
-            style={{ color: "rgba(244,255,0,0.2)", fontFamily: "var(--font-bc)" }}>◥</span>
+            style={{ color: "rgba(223,37,49,0.2)", fontFamily: "var(--font-bc)" }}>◥</span>
           <span className="absolute bottom-4 left-4 text-[10px] pointer-events-none select-none font-black"
-            style={{ color: "rgba(244,255,0,0.2)", fontFamily: "var(--font-bc)" }}>◣</span>
+            style={{ color: "rgba(223,37,49,0.2)", fontFamily: "var(--font-bc)" }}>◣</span>
           <span className="absolute bottom-4 right-4 text-[10px] pointer-events-none select-none font-black"
-            style={{ color: "rgba(244,255,0,0.2)", fontFamily: "var(--font-bc)" }}>◢</span>
+            style={{ color: "rgba(223,37,49,0.2)", fontFamily: "var(--font-bc)" }}>◢</span>
 
           <div className="relative p-7">
 
@@ -108,12 +108,12 @@ export default function ResetPasswordPage() {
               <div className="text-center space-y-4 py-4">
                 <div className="relative w-14 h-14 mx-auto">
                   <div className="absolute inset-0 rounded-full border border-dashed border-cyan-500/30 animate-spin" />
-                  <div className="absolute inset-2 rounded-full border border-yellow-400/20" />
+                  <div className="absolute inset-2 rounded-full border border-[#df2531]/20" />
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="w-2 h-2 rounded-full bg-yellow-400 animate-pulse" style={{ filter: "blur(1px)" }} />
+                    <div className="w-2 h-2 rounded-full bg-[#df2531] animate-pulse" style={{ filter: "blur(1px)" }} />
                   </div>
                 </div>
-                <p className="text-xs font-black uppercase tracking-widest text-yellow-400" style={{ fontFamily: "var(--font-bc)" }}>
+                <p className="text-xs font-black uppercase tracking-widest text-[#df2531]" style={{ fontFamily: "var(--font-bc)" }}>
                   AWAITING RECOVERY TOKEN...
                 </p>
                 <p className="text-[10px] text-gray-600" style={{ fontFamily: "var(--font-bc)" }}>
@@ -136,8 +136,8 @@ export default function ResetPasswordPage() {
                 {/* New Password */}
                 <div className="space-y-1.5">
                   <label className="block text-[10px] font-black uppercase tracking-[0.12em]"
-                    style={{ color: "rgba(244,255,0,0.55)", fontFamily: "var(--font-bc)" }}>
-                    NEW PASSKEY <span style={{ color: "#f4ff00" }}>*</span>
+                    style={{ color: "rgba(223,37,49,0.55)", fontFamily: "var(--font-bc)" }}>
+                    NEW PASSKEY <span style={{ color: "#df2531" }}>*</span>
                   </label>
                   <div className="relative">
                     <input
@@ -148,7 +148,7 @@ export default function ResetPasswordPage() {
                       placeholder="Min. 6 characters"
                       className="w-full px-4 py-2.5 pr-10 text-sm text-white placeholder:text-gray-700 rounded-xl outline-none transition-all"
                       style={inputStyle}
-                      onFocus={e => { e.currentTarget.style.border = "1px solid rgba(244,255,0,0.4)"; e.currentTarget.style.boxShadow = "0 0 0 2px rgba(244,255,0,0.08)"; }}
+                      onFocus={e => { e.currentTarget.style.border = "1px solid rgba(223,37,49,0.4)"; e.currentTarget.style.boxShadow = "0 0 0 2px rgba(223,37,49,0.08)"; }}
                       onBlur={e => { e.currentTarget.style.border = "1px solid rgba(255,255,255,0.07)"; e.currentTarget.style.boxShadow = "none"; }}
                     />
                     <button type="button" tabIndex={-1} onClick={() => setShowNew(s => !s)}
@@ -161,8 +161,8 @@ export default function ResetPasswordPage() {
                 {/* Confirm Password */}
                 <div className="space-y-1.5">
                   <label className="block text-[10px] font-black uppercase tracking-[0.12em]"
-                    style={{ color: "rgba(244,255,0,0.55)", fontFamily: "var(--font-bc)" }}>
-                    CONFIRM PASSKEY <span style={{ color: "#f4ff00" }}>*</span>
+                    style={{ color: "rgba(223,37,49,0.55)", fontFamily: "var(--font-bc)" }}>
+                    CONFIRM PASSKEY <span style={{ color: "#df2531" }}>*</span>
                   </label>
                   <div className="relative">
                     <input
@@ -173,7 +173,7 @@ export default function ResetPasswordPage() {
                       placeholder="Repeat passkey"
                       className="w-full px-4 py-2.5 pr-10 text-sm text-white placeholder:text-gray-700 rounded-xl outline-none transition-all"
                       style={inputStyle}
-                      onFocus={e => { e.currentTarget.style.border = "1px solid rgba(244,255,0,0.4)"; e.currentTarget.style.boxShadow = "0 0 0 2px rgba(244,255,0,0.08)"; }}
+                      onFocus={e => { e.currentTarget.style.border = "1px solid rgba(223,37,49,0.4)"; e.currentTarget.style.boxShadow = "0 0 0 2px rgba(223,37,49,0.08)"; }}
                       onBlur={e => { e.currentTarget.style.border = "1px solid rgba(255,255,255,0.07)"; e.currentTarget.style.boxShadow = "none"; }}
                     />
                     <button type="button" tabIndex={-1} onClick={() => setShowConfirm(s => !s)}
@@ -205,7 +205,7 @@ export default function ResetPasswordPage() {
 
                 <button type="submit" disabled={busy}
                   className="w-full py-3.5 rounded-xl font-black uppercase tracking-widest text-sm transition-all duration-200 relative overflow-hidden group disabled:opacity-50 disabled:cursor-not-allowed"
-                  style={{ fontFamily: "var(--font-bc)", background: "#f4ff00", color: "#000", boxShadow: "0 0 22px rgba(244,255,0,0.3)" }}>
+                  style={{ fontFamily: "var(--font-bc)", background: "#df2531", color: "#000", boxShadow: "0 0 22px rgba(223,37,49,0.3)" }}>
                   <span className="absolute inset-0 bg-white/10 -translate-x-full group-hover:translate-x-full transition-transform duration-500 pointer-events-none" />
                   {busy ? "UPDATING..." : "⚡ UPDATE PASSKEY"}
                 </button>
@@ -213,7 +213,7 @@ export default function ResetPasswordPage() {
             )}
           </div>
 
-          <div className="h-[1px]" style={{ background: "linear-gradient(90deg,transparent,rgba(244,255,0,0.1),transparent)" }} />
+          <div className="h-[1px]" style={{ background: "linear-gradient(90deg,transparent,rgba(223,37,49,0.1),transparent)" }} />
         </div>
       </main>
 

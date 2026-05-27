@@ -27,15 +27,15 @@ function Spinner() {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "linear-gradient(105deg,transparent 20%,rgba(244,255,0,0.06) 50%,transparent 80%)",
+            "linear-gradient(105deg,transparent 20%,rgba(223,37,49,0.06) 50%,transparent 80%)",
           animation: "gv-shimmer 1.8s ease-in-out infinite",
         }}
       />
 
       {/* Corner TL */}
       <div className="absolute top-2 left-2 w-5 h-5 pointer-events-none">
-        <div style={{ position: "absolute", top: 0, left: 0, width: "100%", height: 1.5, background: "linear-gradient(90deg,#f4ff00,transparent)" }} />
-        <div style={{ position: "absolute", top: 0, left: 0, width: 1.5, height: "100%", background: "linear-gradient(180deg,#f4ff00,transparent)" }} />
+        <div style={{ position: "absolute", top: 0, left: 0, width: "100%", height: 1.5, background: "linear-gradient(90deg,#df2531,transparent)" }} />
+        <div style={{ position: "absolute", top: 0, left: 0, width: 1.5, height: "100%", background: "linear-gradient(180deg,#df2531,transparent)" }} />
       </div>
       {/* Corner BR */}
       <div className="absolute bottom-2 right-2 w-5 h-5 pointer-events-none">
@@ -49,7 +49,7 @@ function Spinner() {
         <div style={{
           position: "absolute", inset: -4,
           borderRadius: "50%",
-          background: "radial-gradient(circle,rgba(244,255,0,0.12),transparent)",
+          background: "radial-gradient(circle,rgba(223,37,49,0.12),transparent)",
           filter: "blur(4px)",
           animation: "gv-pulse-dot 1.4s ease-in-out infinite",
         }} />
@@ -57,14 +57,14 @@ function Spinner() {
         <div style={{
           position: "absolute", inset: 0,
           borderRadius: "50%",
-          border: "2px solid rgba(244,255,0,0.08)",
+          border: "2px solid rgba(223,37,49,0.08)",
         }} />
         {/* Spinning arc — yellow top, cyan right */}
         <div style={{
           position: "absolute", inset: 0,
           borderRadius: "50%",
           border: "2px solid transparent",
-          borderTopColor: "#f4ff00",
+          borderTopColor: "#df2531",
           borderRightColor: "#00c8ff",
           animation: "gv-spin 0.8s cubic-bezier(0.4,0,0.6,1) infinite",
         }} />
@@ -73,7 +73,7 @@ function Spinner() {
           position: "absolute", inset: 6,
           borderRadius: "50%",
           border: "1.5px solid transparent",
-          borderBottomColor: "rgba(244,255,0,0.5)",
+          borderBottomColor: "rgba(223,37,49,0.5)",
           borderLeftColor: "rgba(0,200,255,0.4)",
           animation: "gv-spin 1.2s cubic-bezier(0.4,0,0.6,1) infinite reverse",
         }} />
@@ -84,8 +84,8 @@ function Spinner() {
         }}>
           <div style={{
             width: 5, height: 5, borderRadius: "50%",
-            background: "#f4ff00",
-            boxShadow: "0 0 6px #f4ff00, 0 0 14px rgba(244,255,0,0.6)",
+            background: "#df2531",
+            boxShadow: "0 0 6px #df2531, 0 0 14px rgba(223,37,49,0.6)",
             animation: "gv-pulse-dot 1.4s ease-in-out infinite",
           }} />
         </div>

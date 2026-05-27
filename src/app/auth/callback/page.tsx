@@ -45,8 +45,8 @@ export default function AuthCallbackPage() {
           textAlign: "center",
         }}>
           <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 2, background: "linear-gradient(90deg,transparent,#ef4444,transparent)" }} />
-          <span style={{ color: "rgba(244,255,0,0.2)", fontFamily: "var(--font-bc)", position: "absolute", top: 12, left: 12, fontSize: 10 }}>◤</span>
-          <span style={{ color: "rgba(244,255,0,0.2)", fontFamily: "var(--font-bc)", position: "absolute", top: 12, right: 12, fontSize: 10 }}>◥</span>
+          <span style={{ color: "rgba(223,37,49,0.2)", fontFamily: "var(--font-bc)", position: "absolute", top: 12, left: 12, fontSize: 10 }}>◤</span>
+          <span style={{ color: "rgba(223,37,49,0.2)", fontFamily: "var(--font-bc)", position: "absolute", top: 12, right: 12, fontSize: 10 }}>◥</span>
           <div style={{ marginBottom: "1rem", fontSize: "2rem" }}>⚠️</div>
           <p style={{ fontFamily: "var(--font-bc)", fontWeight: 900, color: "#ef4444", fontSize: "0.85rem", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: "0.75rem" }}>
             AUTHENTICATION FAILURE
@@ -57,7 +57,7 @@ export default function AuthCallbackPage() {
           <Link href="/"
             style={{
               display: "inline-block",
-              background: "#f4ff00",
+              background: "#df2531",
               color: "#000",
               fontFamily: "var(--font-bc)",
               fontWeight: 900,
@@ -79,7 +79,7 @@ export default function AuthCallbackPage() {
     <div style={{ minHeight: "100vh", backgroundColor: "#070709", display: "flex", alignItems: "center", justifyContent: "center" }}>
       <div style={{
         background: "linear-gradient(160deg,#0d0d10,#080809)",
-        border: "1px solid rgba(244,255,0,0.15)",
+        border: "1px solid rgba(223,37,49,0.15)",
         borderRadius: 20,
         padding: "2.5rem",
         maxWidth: 380,
@@ -88,11 +88,11 @@ export default function AuthCallbackPage() {
         overflow: "hidden",
         textAlign: "center",
       }}>
-        <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 2, background: "linear-gradient(90deg,transparent,#f4ff00 35%,#00c8ff 65%,transparent)" }} />
-        <span style={{ color: "rgba(244,255,0,0.2)", fontFamily: "var(--font-bc)", position: "absolute", top: 12, left: 12, fontSize: 10 }}>◤</span>
-        <span style={{ color: "rgba(244,255,0,0.2)", fontFamily: "var(--font-bc)", position: "absolute", top: 12, right: 12, fontSize: 10 }}>◥</span>
-        <span style={{ color: "rgba(244,255,0,0.2)", fontFamily: "var(--font-bc)", position: "absolute", bottom: 12, left: 12, fontSize: 10 }}>◣</span>
-        <span style={{ color: "rgba(244,255,0,0.2)", fontFamily: "var(--font-bc)", position: "absolute", bottom: 12, right: 12, fontSize: 10 }}>◢</span>
+        <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 2, background: "linear-gradient(90deg,transparent,#df2531 35%,#00c8ff 65%,transparent)" }} />
+        <span style={{ color: "rgba(223,37,49,0.2)", fontFamily: "var(--font-bc)", position: "absolute", top: 12, left: 12, fontSize: 10 }}>◤</span>
+        <span style={{ color: "rgba(223,37,49,0.2)", fontFamily: "var(--font-bc)", position: "absolute", top: 12, right: 12, fontSize: 10 }}>◥</span>
+        <span style={{ color: "rgba(223,37,49,0.2)", fontFamily: "var(--font-bc)", position: "absolute", bottom: 12, left: 12, fontSize: 10 }}>◣</span>
+        <span style={{ color: "rgba(223,37,49,0.2)", fontFamily: "var(--font-bc)", position: "absolute", bottom: 12, right: 12, fontSize: 10 }}>◢</span>
 
         {/* Spinner */}
         <div style={{ position: "relative", width: 56, height: 56, margin: "0 auto 1.5rem" }}>
@@ -103,12 +103,12 @@ export default function AuthCallbackPage() {
           }} />
           <div style={{
             position: "absolute", inset: 6, borderRadius: "50%",
-            border: "1px solid rgba(244,255,0,0.2)",
+            border: "1px solid rgba(223,37,49,0.2)",
           }} />
           <div style={{
             position: "absolute", inset: "50%", transform: "translate(-50%,-50%)",
             width: 8, height: 8, borderRadius: "50%",
-            background: "#f4ff00",
+            background: "#df2531",
             filter: "blur(2px)",
             animation: "pulse 1s ease-in-out infinite",
           }} />
@@ -117,7 +117,7 @@ export default function AuthCallbackPage() {
         <p style={{
           fontFamily: "var(--font-bc)",
           fontWeight: 900,
-          color: "#f4ff00",
+          color: "#df2531",
           fontSize: "1rem",
           letterSpacing: "0.18em",
           textTransform: "uppercase",
@@ -140,7 +140,7 @@ export default function AuthCallbackPage() {
               display: "inline-block",
               width: 4, height: 4,
               borderRadius: "50%",
-              background: "#f4ff00",
+              background: "#df2531",
               animation: `bounce 1s ease-in-out ${i * 0.15}s infinite`,
             }} />
           ))}

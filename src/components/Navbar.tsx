@@ -167,36 +167,15 @@ export default function Navbar() {
       backdropFilter: "blur(16px)",
       borderBottom: "1px solid var(--border)",
     }}>
-      <div className="max-w-7xl mx-auto px-5 py-3.5 flex items-center justify-between gap-5 relative z-20">
+      <div className="max-w-[1320px] mx-auto px-8 flex items-center justify-between gap-5 relative z-20" style={{ height: 68 }}>
 
         {/* ── Logo ─────────────────────────────────────────────────────── */}
-        <Link href="/" className="flex items-center gap-2.5 shrink-0 group cursor-pointer">
-          <div
-            className="relative w-8 h-8 shrink-0 flex items-center justify-center"
-            style={{
-              background: "var(--red)",
-              boxShadow: "0 0 12px var(--red), 0 0 28px rgba(223,37,49,0.25)",
-              border: "2px solid rgba(223,37,49,0.5)",
-              transform: "rotate(45deg)",
-              borderRadius: 4,
-              transition: "transform 0.5s ease",
-            }}
-            onMouseEnter={e => (e.currentTarget as HTMLElement).style.transform = "rotate(135deg)"}
-            onMouseLeave={e => (e.currentTarget as HTMLElement).style.transform = "rotate(45deg)"}
-          >
-            <span className="text-[8px] font-black text-white" style={{ fontFamily: "var(--font-bc)", transform: "rotate(-45deg)", display: "block" }}>GV</span>
-          </div>
-          <div className="leading-none">
-            <span className="text-xl font-black tracking-tight" style={{ fontFamily: "var(--font-bc)", letterSpacing: "0.05em" }}>
-              <span style={{ color: "var(--text)" }}>GAME</span>
-              <span style={{ color: "var(--red)" }}>VAULT</span>
-              <span style={{ color: "var(--muted)", fontSize: "0.6em", marginLeft: 4, verticalAlign: "middle" }}>LK</span>
-            </span>
-          </div>
+        <Link href="/" style={{ fontFamily: "var(--font-bc)", fontSize: 26, fontWeight: 700, letterSpacing: "0.06em", textDecoration: "none", color: "var(--text)", whiteSpace: "nowrap", flexShrink: 0 }}>
+          GAME<em style={{ fontStyle: "normal", color: "var(--red)" }}>VAULT</em><sub style={{ fontSize: 11, fontWeight: 500, color: "var(--muted)", marginLeft: 4, letterSpacing: "0.1em", verticalAlign: "middle" }}>LK</sub>
         </Link>
 
         {/* ── Search ───────────────────────────────────────────────────── */}
-        <div className="relative flex-1 max-w-xl">
+        <div className="relative flex-1 max-w-[320px]">
           <form onSubmit={e => { e.preventDefault(); goToSearch(); }}>
             <div className="flex rounded-xl overflow-hidden" style={{
               background: "var(--surface-2)",
@@ -298,8 +277,8 @@ export default function Navbar() {
         <div className="flex items-center gap-4 shrink-0">
 
           <Link href="/shop"
-            className="hidden md:block text-xs font-black uppercase tracking-widest transition-colors cursor-pointer px-3 py-1.5 rounded-lg"
-            style={{ fontFamily: "var(--font-bc)", color: "var(--muted)" }}
+            className="hidden md:block transition-colors cursor-pointer rounded-md"
+            style={{ fontSize: 13, fontWeight: 500, letterSpacing: "0.02em", color: "var(--muted)", padding: "6px 14px", textDecoration: "none" }}
             onMouseEnter={e => {
               (e.currentTarget as HTMLElement).style.color = "var(--text)";
               (e.currentTarget as HTMLElement).style.background = "var(--surface-3)";
@@ -404,27 +383,32 @@ export default function Navbar() {
                 <span className="text-[10px]" style={{ color: "var(--muted)" }}>▼</span>
               </button>
             ) : (
-              <button
-                onClick={() => setShowLoginModal(true)}
-                className="text-xs font-black uppercase tracking-widest px-4 py-2.5 rounded-xl transition-all duration-200 border cursor-pointer"
-                style={{
-                  borderColor: "var(--border)",
-                  color: "var(--muted)",
-                  minHeight: 44,
-                }}
-                onMouseEnter={e => {
-                  (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.04)";
-                  (e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.18)";
-                  (e.currentTarget as HTMLElement).style.color = "var(--text)";
-                }}
-                onMouseLeave={e => {
-                  (e.currentTarget as HTMLElement).style.background = "transparent";
-                  (e.currentTarget as HTMLElement).style.borderColor = "var(--border)";
-                  (e.currentTarget as HTMLElement).style.color = "var(--muted)";
-                }}
-              >
-                // LOGIN
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => setShowLoginModal(true)}
+                  className="transition-all duration-200 cursor-pointer rounded-[7px] border"
+                  style={{ padding: "8px 18px", borderColor: "var(--border)", color: "var(--muted)", fontSize: 13, fontWeight: 500, background: "transparent" }}
+                  onMouseEnter={e => {
+                    (e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.18)";
+                    (e.currentTarget as HTMLElement).style.color = "var(--text)";
+                  }}
+                  onMouseLeave={e => {
+                    (e.currentTarget as HTMLElement).style.borderColor = "var(--border)";
+                    (e.currentTarget as HTMLElement).style.color = "var(--muted)";
+                  }}
+                >
+                  Sign In
+                </button>
+                <button
+                  onClick={() => setShowLoginModal(true)}
+                  className="transition-all duration-200 cursor-pointer rounded-[7px]"
+                  style={{ padding: "8px 20px", background: "var(--red)", color: "#fff", fontSize: 13, fontWeight: 500, border: "none" }}
+                  onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = "var(--red-dark)"}
+                  onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = "var(--red)"}
+                >
+                  Sign Up
+                </button>
+              </div>
             )}
 
             {user && showUserDrop && (
@@ -471,17 +455,6 @@ export default function Navbar() {
         <AuthModal onClose={() => setShowLoginModal(false)} onSuccess={() => setShowLoginModal(false)} />
       )}
 
-      {/* Red scan line */}
-      <div style={{
-        position: "absolute",
-        bottom: "-1px",
-        left: 0,
-        width: 120,
-        height: 1,
-        background: "var(--red)",
-        animation: "cp-scan 4s linear infinite",
-        boxShadow: "0 0 8px var(--red)",
-      }} />
     </nav>
   );
 }
