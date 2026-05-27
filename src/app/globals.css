@@ -8,9 +8,48 @@
   --color-secondary:   #818CF8;
   --color-cta-urgency: #F97316;
   --color-text-main:   #E2E8F0;
+  --font-bc:           "MotivaSans";
+  --font-barlow:       "MotivaSans";
 }
 
 /* ── Fonts ─────────────────────────────────────────────────────────────── */
+@font-face {
+  font-family: "MotivaSans";
+  src: url("/fonts/MotivaSansLight.woff.ttf") format("truetype");
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: "MotivaSans";
+  src: url("/fonts/MotivaSansRegular.woff.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "MotivaSans";
+  src: url("/fonts/MotivaSansMedium.woff.ttf") format("truetype");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "MotivaSans";
+  src: url("/fonts/MotivaSansBold.woff.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "MotivaSans";
+  src: url("/fonts/MotivaSansExtraBold.ttf") format("truetype");
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "MotivaSans";
+  src: url("/fonts/MotivaSansBlack.woff.ttf") format("truetype");
+  font-weight: 900;
+  font-display: swap;
+}
+
 @theme inline {
   --font-heading: var(--font-bc), system-ui, sans-serif;
   --font-body:    var(--font-barlow), system-ui, sans-serif;
