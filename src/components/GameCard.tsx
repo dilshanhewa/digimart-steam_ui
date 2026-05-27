@@ -26,14 +26,14 @@ export default function GameCard({ id, name, image, price, metascore, rate, sour
       href={`/game/${id}`}
       className={`card-epic group block relative cursor-pointer${discounted ? " card-premium" : ""}`}
     >
-      {/* Corner brackets — orange, CSS-driven hover opacity */}
+      {/* Corner brackets — red, CSS-driven hover opacity */}
       <div className="cp-card-tl" style={{ position: "absolute", top: 6, left: 6, width: 10, height: 10, pointerEvents: "none", zIndex: 20 }}>
-        <div style={{ position: "absolute", top: 0, left: 0, width: "100%", height: 1.5, background: "#F97316" }} />
-        <div style={{ position: "absolute", top: 0, left: 0, width: 1.5, height: "100%", background: "#F97316" }} />
+        <div style={{ position: "absolute", top: 0, left: 0, width: "100%", height: 1.5, background: "var(--red)" }} />
+        <div style={{ position: "absolute", top: 0, left: 0, width: 1.5, height: "100%", background: "var(--red)" }} />
       </div>
       <div className="cp-card-br" style={{ position: "absolute", bottom: 6, right: 6, width: 10, height: 10, pointerEvents: "none", zIndex: 20 }}>
-        <div style={{ position: "absolute", bottom: 0, right: 0, width: "100%", height: 1.5, background: "#F97316" }} />
-        <div style={{ position: "absolute", bottom: 0, right: 0, width: 1.5, height: "100%", background: "#F97316" }} />
+        <div style={{ position: "absolute", bottom: 0, right: 0, width: "100%", height: 1.5, background: "var(--red)" }} />
+        <div style={{ position: "absolute", bottom: 0, right: 0, width: 1.5, height: "100%", background: "var(--red)" }} />
       </div>
 
       {/* Image */}
@@ -48,7 +48,7 @@ export default function GameCard({ id, name, image, price, metascore, rate, sour
         />
         {/* Bottom gradient fades into card surface */}
         <div className="absolute inset-0"
-          style={{ background: "linear-gradient(to top, #0F0F13 0%, rgba(15,15,19,0.3) 50%, transparent 100%)" }} />
+          style={{ background: "linear-gradient(to top, #0e0e0e 0%, rgba(14,14,14,0.3) 50%, transparent 100%)" }} />
 
         {/* Discount badge — rotated pill, battle royale style */}
         {discounted && (
@@ -56,9 +56,8 @@ export default function GameCard({ id, name, image, price, metascore, rate, sour
             <span
               className="block text-white text-xs font-black px-2.5 py-1 rounded-full uppercase tracking-wide"
               style={{
-                background: "#F97316",
-                border: "2px solid #C2410C",
-                boxShadow: "0 3px 0 #9A3412",
+                background: "var(--red)",
+                border: "2px solid rgba(223,37,49,0.5)",
                 fontFamily: "var(--font-bc)",
                 fontSize: 11,
               }}
@@ -92,14 +91,14 @@ export default function GameCard({ id, name, image, price, metascore, rate, sour
       <div className="p-4 relative z-10 space-y-2">
         {/* SYS ID label & DB/API telemetry badge */}
         <div className="flex items-center gap-1.5" style={{ position: "absolute", top: 8, right: 12, fontSize: 10, fontFamily: "var(--font-bc)", letterSpacing: "0.1em" }}>
-          <span style={{ color: "rgba(129,140,248,0.35)" }}>SYS::{sysId}</span>
+          <span style={{ color: "rgba(235,235,235,0.2)" }}>SYS::{sysId}</span>
           <span className="text-[9px] px-1 py-0.5 rounded uppercase font-black tracking-normal transition-all"
             style={{
-              background: source === "API" ? "rgba(249,115,22,0.12)" : "rgba(16,185,129,0.12)",
-              border: source === "API" ? "1px solid rgba(249,115,22,0.35)" : "1px solid rgba(16,185,129,0.35)",
-              color: source === "API" ? "#F97316" : "#10B981",
-              textShadow: source === "API" ? "0 0 4px rgba(249,115,22,0.45)" : "0 0 4px rgba(16,185,129,0.45)",
-              boxShadow: source === "API" ? "0 0 8px rgba(249,115,22,0.15)" : "0 0 8px rgba(16,185,129,0.15)"
+              background: source === "API" ? "rgba(223,37,49,0.1)" : "rgba(16,185,129,0.12)",
+              border: source === "API" ? "1px solid rgba(223,37,49,0.3)" : "1px solid rgba(16,185,129,0.35)",
+              color: source === "API" ? "var(--red)" : "#10B981",
+              textShadow: source === "API" ? "0 0 4px rgba(223,37,49,0.4)" : "0 0 4px rgba(16,185,129,0.45)",
+              boxShadow: source === "API" ? "0 0 8px rgba(223,37,49,0.12)" : "0 0 8px rgba(16,185,129,0.15)"
             }}>
             {source || "DB"}
           </span>
@@ -128,9 +127,9 @@ export default function GameCard({ id, name, image, price, metascore, rate, sour
                     </span>
                   )}
                   <span className="font-black" style={{
-                    color: "#F97316",
+                    color: "var(--red)",
                     fontFamily: "var(--font-bc)",
-                    filter: "drop-shadow(0 0 8px rgba(249,115,22,0.55))",
+                    filter: "drop-shadow(0 0 8px rgba(223,37,49,0.5))",
                     fontSize: "clamp(16px, 1.2vw + 12px, 26px)",
                   }}>
                     {formatKokoInstallment((price.final / 100) * rate)}
@@ -158,9 +157,9 @@ export default function GameCard({ id, name, image, price, metascore, rate, sour
               </div>
             ) : (
               <span className="font-black" style={{
-                color: "#F97316",
+                color: "var(--red)",
                 fontFamily: "var(--font-bc)",
-                filter: "drop-shadow(0 0 8px rgba(249,115,22,0.5))",
+                filter: "drop-shadow(0 0 8px rgba(223,37,49,0.5))",
                 fontSize: "clamp(15px, 1.2vw + 8px, 20px)",
               }}>
                 {fmt(price.final)}
@@ -169,7 +168,7 @@ export default function GameCard({ id, name, image, price, metascore, rate, sour
           </div>
         ) : (
           <span className="font-black uppercase tracking-wider" style={{
-            color: "#818CF8",
+            color: "var(--muted)",
             fontFamily: "var(--font-bc)",
             fontSize: "clamp(12px, 0.8vw + 6px, 15px)",
           }}>

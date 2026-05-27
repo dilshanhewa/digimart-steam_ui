@@ -2,14 +2,27 @@
 
 /* ── Design Tokens ──────────────────────────────────────────────────────── */
 :root {
-  --color-bg-base:     #070709;
-  --color-bg-surface:  #0F0F13;
-  --color-primary:     #4F46E5;
-  --color-secondary:   #818CF8;
-  --color-cta-urgency: #F97316;
-  --color-text-main:   #E2E8F0;
+  /* Legacy tokens — updated to red/black palette */
+  --color-bg-base:     #000000;
+  --color-bg-surface:  #0e0e0e;
+  --color-primary:     #df2531;
+  --color-secondary:   #7a7a8a;
+  --color-cta-urgency: #df2531;
+  --color-text-main:   #EBEBEB;
   --font-bc:           "MotivaSans";
   --font-barlow:       "MotivaSans";
+  /* Red/Black palette */
+  --red:        #df2531;
+  --red-dark:   rgba(223,37,49,0.65);
+  --red-dim:    rgba(223,37,49,0.45);
+  --black:      #000000;
+  --surface-1:  #0e0e0e;
+  --surface-2:  #141414;
+  --surface-3:  #1c1c1c;
+  --border:     rgba(255,255,255,0.07);
+  --border-red: rgba(223,37,49,0.25);
+  --text:       #EBEBEB;
+  --muted:      #7a7a8a;
 }
 
 /* ── Fonts ─────────────────────────────────────────────────────────────── */
@@ -51,27 +64,32 @@
 }
 
 @theme inline {
-  --font-heading: var(--font-bc), system-ui, sans-serif;
-  --font-body:    var(--font-barlow), system-ui, sans-serif;
+  --font-heading:     var(--font-bc), system-ui, sans-serif;
+  --font-body:        var(--font-barlow), system-ui, sans-serif;
+  /* Tailwind color tokens (v4 @theme equiv. of tailwind.config.ts extend.colors) */
+  --color-red-brand:  #df2531;
+  --color-surface-1:  #0e0e0e;
+  --color-surface-2:  #141414;
+  --color-surface-3:  #1c1c1c;
 }
 
 /* ── Base ───────────────────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; }
 
 body {
-  background-color: var(--color-bg-base);
-  color: var(--color-text-main);
+  background-color: var(--black);
+  color: var(--text);
   font-family: var(--font-barlow), system-ui, sans-serif;
   font-size: 16px;
   line-height: 1.6;
   background-image:
-    radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.04) 0%, transparent 100%),
-    radial-gradient(1px 1px at 60% 70%, rgba(255,255,255,0.03) 0%, transparent 100%),
-    radial-gradient(1px 1px at 80% 20%, rgba(255,255,255,0.025) 0%, transparent 100%),
-    radial-gradient(1px 1px at 40% 80%, rgba(255,255,255,0.025) 0%, transparent 100%);
+    radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.025) 0%, transparent 100%),
+    radial-gradient(1px 1px at 60% 70%, rgba(255,255,255,0.02)  0%, transparent 100%),
+    radial-gradient(1px 1px at 80% 20%, rgba(255,255,255,0.018) 0%, transparent 100%),
+    radial-gradient(1px 1px at 40% 80%, rgba(255,255,255,0.018) 0%, transparent 100%);
 }
 
-/* Ambient glow layer — battle royale indigo/orange palette */
+/* Ambient glow — red/black palette */
 body::before {
   content: '';
   position: fixed;
@@ -79,10 +97,10 @@ body::before {
   pointer-events: none;
   z-index: 0;
   background:
-    radial-gradient(ellipse 80% 40% at 15% 0%,   rgba(79,70,229,0.18) 0%, transparent 100%),
-    radial-gradient(ellipse 60% 35% at 85% 5%,   rgba(249,115,22,0.08) 0%, transparent 100%),
-    radial-gradient(ellipse 50% 30% at 50% 100%,  rgba(79,70,229,0.12) 0%, transparent 100%),
-    radial-gradient(ellipse 40% 25% at 90% 90%,   rgba(129,140,248,0.06) 0%, transparent 100%);
+    radial-gradient(ellipse 80% 40% at 15% 0%,   rgba(223,37,49,0.07) 0%, transparent 100%),
+    radial-gradient(ellipse 60% 35% at 85% 5%,   rgba(223,37,49,0.04) 0%, transparent 100%),
+    radial-gradient(ellipse 50% 30% at 50% 100%,  rgba(223,37,49,0.05) 0%, transparent 100%),
+    radial-gradient(ellipse 40% 25% at 90% 90%,   rgba(223,37,49,0.03) 0%, transparent 100%);
 }
 
 /* ── Scrollbar ──────────────────────────────────────────────────────────── */
@@ -90,23 +108,23 @@ body::before {
 .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
 
 ::-webkit-scrollbar { width: 2px; }
-::-webkit-scrollbar-track { background: var(--color-bg-base); }
-::-webkit-scrollbar-thumb { background: var(--color-cta-urgency); border-radius: 2px; }
+::-webkit-scrollbar-track { background: var(--surface-1); }
+::-webkit-scrollbar-thumb { background: var(--surface-3); border-radius: 2px; }
 
 /* ── Keyframes ──────────────────────────────────────────────────────────── */
 @keyframes glow-pulse {
-  0%,100% { box-shadow: 0 0 20px rgba(249,115,22,0.4), 0 0 40px rgba(249,115,22,0.1); }
-  50%      { box-shadow: 0 0 35px rgba(249,115,22,0.7), 0 0 70px rgba(249,115,22,0.2); }
+  0%,100% { box-shadow: 0 0 20px rgba(223,37,49,0.4), 0 0 40px rgba(223,37,49,0.1); }
+  50%      { box-shadow: 0 0 35px rgba(223,37,49,0.7), 0 0 70px rgba(223,37,49,0.2); }
 }
 
 @keyframes glow-indigo {
-  0%,100% { box-shadow: 0 0 15px rgba(79,70,229,0.5); }
-  50%      { box-shadow: 0 0 30px rgba(79,70,229,0.9); }
+  0%,100% { box-shadow: 0 0 15px rgba(223,37,49,0.4); }
+  50%      { box-shadow: 0 0 30px rgba(223,37,49,0.8); }
 }
 
 @keyframes glow-cyan {
-  0%,100% { box-shadow: 0 0 15px rgba(129,140,248,0.5); }
-  50%      { box-shadow: 0 0 30px rgba(129,140,248,0.9); }
+  0%,100% { box-shadow: 0 0 15px rgba(122,122,138,0.4); }
+  50%      { box-shadow: 0 0 30px rgba(122,122,138,0.7); }
 }
 
 @keyframes float {
@@ -167,36 +185,36 @@ body::before {
 
 /* Gradient headings */
 .text-gradient-royale {
-  background: linear-gradient(120deg, #fff 0%, #818CF8 45%, #F97316 100%);
+  background: linear-gradient(120deg, #EBEBEB 0%, #df2531 55%, rgba(223,37,49,0.55) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 .text-gradient-purple {
-  background: linear-gradient(120deg, #fff 0%, #818CF8 50%, #F97316 100%);
+  background: linear-gradient(120deg, #EBEBEB 0%, #df2531 55%, rgba(223,37,49,0.55) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 .text-gradient-gold {
-  background: linear-gradient(120deg, #fbbf24 0%, #f59e0b 50%, #fcd34d 100%);
+  background: linear-gradient(120deg, #EBEBEB 0%, #df2531 55%, rgba(223,37,49,0.65) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 .text-gradient-pink {
-  background: linear-gradient(120deg, #f472b6 0%, #a855f7 100%);
+  background: linear-gradient(120deg, #EBEBEB 0%, #df2531 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-/* ── Game Card — Sleek Modern Style ───────────────────────────── */
+/* ── Game Card ─────────────────────────────────────────────────────────── */
 .card-epic,
 .card-royale {
   position: relative;
-  background: #0F0F13;
-  border: 1px solid rgba(255,255,255,0.08);
+  background: var(--surface-1);
+  border: 1px solid var(--border);
   border-radius: 16px;
   overflow: hidden;
   box-shadow: 0 4px 24px rgba(0,0,0,0.4);
@@ -210,19 +228,19 @@ body::before {
   position: absolute;
   top: 0; left: 0; right: 0;
   height: 45%;
-  background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, transparent 100%);
+  background: linear-gradient(180deg, rgba(255,255,255,0.02) 0%, transparent 100%);
   pointer-events: none;
   z-index: 4;
 }
 
 .card-epic:hover,
 .card-royale:hover {
-  transform: translateY(-4px) scale(1.02);
-  border-color: rgba(255,255,255,0.25);
-  box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+  transform: translateY(-4px);
+  border-color: var(--border-red);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.6);
 }
 
-/* Corner bracket opacity — CSS-controlled via :hover */
+/* Corner bracket opacity */
 .card-epic .cp-card-tl,
 .card-epic .cp-card-br,
 .card-royale .cp-card-tl,
@@ -233,27 +251,27 @@ body::before {
 .card-royale:hover .cp-card-tl,
 .card-royale:hover .cp-card-br { opacity: 1; }
 
-/* Premium/sale rarity — gold/orange variant */
+/* Sale/premium variant */
 .card-epic.card-premium,
 .card-royale.card-premium {
-  border-color: rgba(249,115,22,0.4);
-  box-shadow: 0 4px 24px rgba(249,115,22,0.15);
+  border-color: var(--border-red);
+  box-shadow: 0 4px 24px rgba(223,37,49,0.1);
 }
 .card-epic.card-premium:hover,
 .card-royale.card-premium:hover {
-  border-color: var(--color-cta-urgency);
-  box-shadow: 0 12px 40px rgba(249,115,22,0.25);
+  border-color: var(--red);
+  box-shadow: 0 16px 40px rgba(223,37,49,0.2);
 }
 
-/* ── Battle Pass CTA Button ─────────────────────────────────────────────── */
+/* ── Primary CTA Button ─────────────────────────────────────────────────── */
 .btn-epic,
 .btn-epic-royale {
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: var(--color-cta-urgency);
-  border: 4px solid #C2410C;
+  background: var(--red);
+  border: 2px solid rgba(223,37,49,0.5);
   color: #FFFFFF;
   font-family: var(--font-bc), sans-serif;
   font-size: 1.125rem;
@@ -261,8 +279,8 @@ body::before {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   border-radius: 12px;
-  box-shadow: 0 6px 0 #9A3412, 0 10px 20px rgba(249,115,22,0.4);
-  transition: transform 150ms ease, box-shadow 150ms ease;
+  box-shadow: 0 4px 16px rgba(223,37,49,0.3);
+  transition: transform 150ms ease, box-shadow 150ms ease, background 150ms ease;
   cursor: pointer;
   overflow: hidden;
   min-height: 44px;
@@ -275,34 +293,35 @@ body::before {
   position: absolute;
   top: 0; left: 0; right: 0;
   height: 50%;
-  background: rgba(255,255,255,0.14);
+  background: rgba(255,255,255,0.08);
   pointer-events: none;
 }
 .btn-epic:hover,
 .btn-epic-royale:hover {
-  box-shadow: 0 8px 0 #9A3412, 0 14px 28px rgba(249,115,22,0.5);
-  transform: translateY(-2px);
+  background: var(--red-dark);
+  box-shadow: 0 8px 24px rgba(223,37,49,0.4);
+  transform: translateY(-1px);
 }
 .btn-epic:active,
 .btn-epic-royale:active {
-  transform: translateY(6px) scale(0.95);
-  box-shadow: 0 0 0 #9A3412, 0 4px 10px rgba(249,115,22,0.4);
+  transform: translateY(2px) scale(0.98);
+  box-shadow: 0 2px 8px rgba(223,37,49,0.3);
 }
 .btn-epic:focus-visible,
 .btn-epic-royale:focus-visible {
-  outline: 2px solid var(--color-secondary);
+  outline: 2px solid var(--red);
   outline-offset: 3px;
 }
 
-/* Indigo outlined secondary button */
+/* Ghost secondary button */
 .btn-cp-outline {
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: transparent;
-  border: 2px solid var(--color-primary);
-  color: var(--color-secondary);
+  background: var(--surface-3);
+  border: 1px solid var(--border);
+  color: var(--text);
   font-family: var(--font-bc), sans-serif;
   font-weight: 900;
   font-size: 1rem;
@@ -316,28 +335,27 @@ body::before {
   padding: 10px 24px;
 }
 .btn-cp-outline:hover {
-  background: rgba(79,70,229,0.12);
-  border-color: var(--color-secondary);
-  box-shadow: 0 0 20px rgba(79,70,229,0.25);
+  background: rgba(255,255,255,0.06);
+  border-color: rgba(255,255,255,0.18);
 }
 .btn-cp-outline:active { transform: scale(0.97); }
 .btn-cp-outline:focus-visible {
-  outline: 2px solid var(--color-secondary);
+  outline: 2px solid var(--red);
   outline-offset: 3px;
 }
 
 .btn-epic-red {
-  background: linear-gradient(135deg, #dc2626 0%, #9f1239 50%, #dc2626 100%);
-  border-color: rgba(239,68,68,0.5);
+  background: var(--red);
+  border-color: rgba(223,37,49,0.5);
   color: white;
 }
 .btn-epic-red:hover {
-  box-shadow: 0 0 30px rgba(220,38,38,0.65);
+  box-shadow: 0 0 30px rgba(223,37,49,0.5);
 }
 
 /* ── Label style ────────────────────────────────────────────────────────── */
 .cp-label {
-  color: rgba(129,140,248,0.8);
+  color: var(--muted);
   font-family: var(--font-bc), sans-serif;
   font-size: 10px;
   letter-spacing: 0.18em;
@@ -352,11 +370,11 @@ body::before {
 }
 .cp-corner-tl::before {
   content: ''; position: absolute; top: 0; left: 0;
-  width: 100%; height: 1.5px; background: var(--color-cta-urgency);
+  width: 100%; height: 1.5px; background: var(--red);
 }
 .cp-corner-tl::after {
   content: ''; position: absolute; top: 0; left: 0;
-  width: 1.5px; height: 100%; background: var(--color-cta-urgency);
+  width: 1.5px; height: 100%; background: var(--red);
 }
 .cp-corner-br {
   position: absolute; bottom: 6px; right: 6px;
@@ -365,18 +383,18 @@ body::before {
 }
 .cp-corner-br::before {
   content: ''; position: absolute; bottom: 0; right: 0;
-  width: 100%; height: 1.5px; background: var(--color-cta-urgency);
+  width: 100%; height: 1.5px; background: var(--red);
 }
 .cp-corner-br::after {
   content: ''; position: absolute; bottom: 0; right: 0;
-  width: 1.5px; height: 100%; background: var(--color-cta-urgency);
+  width: 1.5px; height: 100%; background: var(--red);
 }
 
 /* ── Sawtooth divider ─────────────────────────────────────────────────── */
 .cp-teeth {
   width: 100%;
   height: 24px;
-  background: var(--color-bg-base);
+  background: var(--black);
   clip-path: polygon(
     0% 100%, 1.25% 0%, 2.5% 100%, 3.75% 0%, 5% 100%, 6.25% 0%, 7.5% 100%,
     8.75% 0%, 10% 100%, 11.25% 0%, 12.5% 100%, 13.75% 0%, 15% 100%, 16.25% 0%,
@@ -390,19 +408,19 @@ body::before {
 }
 
 /* ── Game detail page hover classes ─────────────────────────────────────── */
-.gd-review:hover  { border-color: rgba(79,70,229,0.35) !important; }
+.gd-review:hover  { border-color: var(--border-red) !important; }
 .gd-news          { transition: transform 0.2s ease, border-color 0.2s ease; }
-.gd-news:hover    { border-color: rgba(79,70,229,0.5) !important; transform: translateX(5px); }
+.gd-news:hover    { border-color: var(--border-red) !important; transform: translateX(5px); }
 .gd-screenshot    { transition: border-color 0.2s ease; }
-.gd-screenshot:hover { border-color: rgba(249,115,22,0.45) !important; }
-.gd-genre:hover   { border-color: rgba(249,115,22,0.55) !important; background: rgba(249,115,22,0.12) !important; color: var(--color-cta-urgency) !important; }
+.gd-screenshot:hover { border-color: rgba(223,37,49,0.45) !important; }
+.gd-genre:hover   { border-color: rgba(223,37,49,0.55) !important; background: rgba(223,37,49,0.1) !important; color: var(--red) !important; }
 .gd-wishlist      { transition: border-color 0.2s, color 0.2s; }
-.gd-wishlist:hover { border-color: rgba(249,115,22,0.35) !important; color: var(--color-cta-urgency) !important; }
+.gd-wishlist:hover { border-color: rgba(223,37,49,0.35) !important; color: var(--red) !important; }
 .gd-header-img:hover > .gd-header-overlay { opacity: 1; }
 
 /* Section header line */
 .section-line {
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, rgba(79,70,229,0.6) 0%, rgba(129,140,248,0.3) 40%, transparent 100%);
+  background: linear-gradient(90deg, rgba(223,37,49,0.5) 0%, rgba(223,37,49,0.2) 40%, transparent 100%);
 }

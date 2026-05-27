@@ -156,17 +156,16 @@ export default function Navbar() {
 
   /* ── Shared dropdown style ──────────────────────────────────────────── */
   const dropStyle = {
-    background: "#120F2E",
-    border: "1px solid rgba(79,70,229,0.25)",
-    boxShadow: "0 20px 60px rgba(0,0,0,0.95), 0 0 0 1px rgba(79,70,229,0.1)",
+    background: "var(--surface-2)",
+    border: "1px solid var(--border)",
+    boxShadow: "0 20px 60px rgba(0,0,0,0.95)",
   };
 
   return (
     <nav className="sticky top-0 z-50" style={{
-      background: "rgba(15,15,35,0.95)",
-      backdropFilter: "blur(20px)",
-      borderBottom: "1px solid rgba(79,70,229,0.3)",
-      boxShadow: "0 1px 0 rgba(79,70,229,0.15), 0 4px 25px rgba(0,0,0,0.95)",
+      background: "rgba(0,0,0,0.95)",
+      backdropFilter: "blur(16px)",
+      borderBottom: "1px solid var(--border)",
     }}>
       <div className="max-w-7xl mx-auto px-5 py-3.5 flex items-center justify-between gap-5 relative z-20">
 
@@ -175,9 +174,9 @@ export default function Navbar() {
           <div
             className="relative w-8 h-8 shrink-0 flex items-center justify-center"
             style={{
-              background: "#F97316",
-              boxShadow: "0 0 12px #F97316, 0 0 28px rgba(249,115,22,0.35)",
-              border: "3px solid #C2410C",
+              background: "var(--red)",
+              boxShadow: "0 0 12px var(--red), 0 0 28px rgba(223,37,49,0.25)",
+              border: "2px solid rgba(223,37,49,0.5)",
               transform: "rotate(45deg)",
               borderRadius: 4,
               transition: "transform 0.5s ease",
@@ -189,8 +188,9 @@ export default function Navbar() {
           </div>
           <div className="leading-none">
             <span className="text-xl font-black tracking-tight" style={{ fontFamily: "var(--font-bc)", letterSpacing: "0.05em" }}>
-              <span className="text-white">GAME</span>
-              <span style={{ color: "#F97316" }}>VAULT</span>
+              <span style={{ color: "var(--text)" }}>GAME</span>
+              <span style={{ color: "var(--red)" }}>VAULT</span>
+              <span style={{ color: "var(--muted)", fontSize: "0.6em", marginLeft: 4, verticalAlign: "middle" }}>LK</span>
             </span>
           </div>
         </Link>
@@ -199,9 +199,9 @@ export default function Navbar() {
         <div className="relative flex-1 max-w-xl">
           <form onSubmit={e => { e.preventDefault(); goToSearch(); }}>
             <div className="flex rounded-xl overflow-hidden" style={{
-              background: "#0a0a18",
-              border: focused ? "1px solid rgba(79,70,229,0.6)" : "1px solid rgba(79,70,229,0.18)",
-              boxShadow: focused ? "0 0 0 3px rgba(79,70,229,0.12), 0 0 20px rgba(79,70,229,0.08)" : "none",
+              background: "var(--surface-2)",
+              border: focused ? "1px solid var(--border-red)" : "1px solid var(--border)",
+              boxShadow: focused ? "0 0 0 2px rgba(223,37,49,0.1)" : "none",
               transition: "all 0.2s ease",
             }}>
               <input
@@ -211,14 +211,14 @@ export default function Navbar() {
                 onChange={e => handleChange(e.target.value)}
                 onFocus={() => setFocused(true)}
                 placeholder="Search premium catalogue..."
-                className="flex-1 px-4 py-2.5 text-sm text-white bg-transparent placeholder-gray-600 focus:outline-none"
-                style={{ fontFamily: "var(--font-barlow)", minHeight: 44 }}
+                className="flex-1 px-4 py-2.5 text-sm bg-transparent placeholder-gray-600 focus:outline-none"
+                style={{ fontFamily: "var(--font-barlow)", color: "var(--text)", minHeight: 44 }}
               />
               <button
                 type="submit"
                 className="px-5 py-2.5 text-xs rounded-none rounded-r-[10px] shrink-0 cursor-pointer"
                 style={{
-                  background: "#F97316",
+                  background: "var(--red)",
                   color: "#FFFFFF",
                   fontFamily: "var(--font-bc)",
                   fontWeight: 900,
@@ -228,8 +228,8 @@ export default function Navbar() {
                   minHeight: 44,
                   transition: "background 150ms ease",
                 }}
-                onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = "#EA6C10"}
-                onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = "#F97316"}
+                onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = "rgba(223,37,49,0.85)"}
+                onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = "var(--red)"}
               >
                 SEARCH
               </button>
@@ -242,24 +242,24 @@ export default function Navbar() {
               {suggestions.length > 0 && (
                 <div>
                   <p className="px-4 pt-3 pb-1 text-xs uppercase tracking-[0.1em] font-black"
-                    style={{ color: "rgba(129,140,248,0.9)", fontFamily: "var(--font-bc)" }}>
+                    style={{ color: "var(--muted)", fontFamily: "var(--font-bc)" }}>
                     // Suggestions
                   </p>
                   {suggestions.map(s => (
                     <button key={s.id} onMouseDown={() => goToGame(s.id)}
                       className="flex items-center gap-3 w-full px-4 py-2.5 text-left transition-colors cursor-pointer"
                       style={{ minHeight: 44 }}
-                      onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = "rgba(79,70,229,0.1)"}
+                      onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = "rgba(223,37,49,0.06)"}
                       onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = "transparent"}>
                       <img src={s.tiny_image} alt="" className="w-14 h-5 object-cover rounded opacity-80 shrink-0" />
-                      <span className="text-sm text-gray-200 truncate font-semibold">{s.name}</span>
+                      <span className="text-sm truncate font-semibold" style={{ color: "var(--text)" }}>{s.name}</span>
                     </button>
                   ))}
                   {query.trim() && (
                     <button onMouseDown={() => goToSearch()}
                       className="flex items-center gap-2 w-full px-4 py-3 text-sm font-bold transition-colors cursor-pointer"
-                      style={{ borderTop: "1px solid rgba(79,70,229,0.1)", color: "#818CF8", fontFamily: "var(--font-bc)", letterSpacing: "0.05em", minHeight: 44 }}
-                      onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = "rgba(79,70,229,0.1)"}
+                      style={{ borderTop: "1px solid var(--border)", color: "var(--red)", fontFamily: "var(--font-bc)", letterSpacing: "0.05em", minHeight: 44 }}
+                      onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = "rgba(223,37,49,0.06)"}
                       onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = "transparent"}>
                       → See all results for &ldquo;{query}&rdquo;
                     </button>
@@ -270,22 +270,22 @@ export default function Navbar() {
               {recent.length > 0 && suggestions.length === 0 && (
                 <div>
                   <div className="flex items-center justify-between px-4 pt-3 pb-1">
-                    <p className="text-xs uppercase tracking-[0.1em] font-black" style={{ color: "rgba(129,140,248,0.9)", fontFamily: "var(--font-bc)" }}>// Recent</p>
+                    <p className="text-xs uppercase tracking-[0.1em] font-black" style={{ color: "var(--muted)", fontFamily: "var(--font-bc)" }}>// Recent</p>
                     <button onMouseDown={() => { localStorage.removeItem(STORAGE_KEY); setRecent([]); }}
-                      className="text-xs text-gray-600 hover:text-gray-400 transition-colors cursor-pointer">
+                      className="text-xs transition-colors cursor-pointer" style={{ color: "var(--muted)" }}>
                       Clear all
                     </button>
                   </div>
                   {recent.map(t => (
                     <button key={t} onMouseDown={() => goToSearch(t)}
-                      className="flex items-center justify-between w-full px-4 py-2.5 text-sm text-gray-400 transition-colors cursor-pointer"
-                      style={{ minHeight: 44 }}
-                      onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = "rgba(79,70,229,0.08)"}
+                      className="flex items-center justify-between w-full px-4 py-2.5 text-sm transition-colors cursor-pointer"
+                      style={{ color: "var(--muted)", minHeight: 44 }}
+                      onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.03)"}
                       onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = "transparent"}>
                       <span className="flex items-center gap-2">
-                        <span className="text-gray-700 text-xs">◷</span>{t}
+                        <span className="text-xs" style={{ color: "var(--muted)" }}>◷</span>{t}
                       </span>
-                      <span onMouseDown={e => delRecent(e, t)} className="text-gray-700 hover:text-gray-400 text-xs px-1 cursor-pointer">✕</span>
+                      <span onMouseDown={e => delRecent(e, t)} className="text-xs px-1 cursor-pointer" style={{ color: "var(--muted)" }}>✕</span>
                     </button>
                   ))}
                 </div>
@@ -298,10 +298,16 @@ export default function Navbar() {
         <div className="flex items-center gap-4 shrink-0">
 
           <Link href="/shop"
-            className="hidden md:block text-xs font-black uppercase tracking-widest text-gray-400 transition-colors cursor-pointer"
-            style={{ fontFamily: "var(--font-bc)" }}
-            onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = "#F97316"}
-            onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = ""}>
+            className="hidden md:block text-xs font-black uppercase tracking-widest transition-colors cursor-pointer px-3 py-1.5 rounded-lg"
+            style={{ fontFamily: "var(--font-bc)", color: "var(--muted)" }}
+            onMouseEnter={e => {
+              (e.currentTarget as HTMLElement).style.color = "var(--text)";
+              (e.currentTarget as HTMLElement).style.background = "var(--surface-3)";
+            }}
+            onMouseLeave={e => {
+              (e.currentTarget as HTMLElement).style.color = "var(--muted)";
+              (e.currentTarget as HTMLElement).style.background = "transparent";
+            }}>
             Browse Store
           </Link>
 
@@ -311,19 +317,18 @@ export default function Navbar() {
               onClick={() => { setShowCartDrop(!showCartDrop); setShowUserDrop(false); }}
               className="flex items-center gap-2 px-3 py-2 rounded-xl border transition-all duration-200 cursor-pointer"
               style={{
-                background: showCartDrop ? "rgba(249,115,22,0.1)" : "transparent",
-                borderColor: showCartDrop ? "#F97316" : "rgba(79,70,229,0.25)",
+                background: showCartDrop ? "rgba(223,37,49,0.08)" : "transparent",
+                borderColor: showCartDrop ? "var(--red)" : "var(--border)",
+                color: showCartDrop ? "var(--red)" : "var(--muted)",
                 minHeight: 44,
               }}
               aria-label="Shopping cart"
             >
-              <span className="text-gray-300" style={{ color: showCartDrop ? "#F97316" : undefined }}>
-                <IconCart />
-              </span>
-              <span className="text-xs font-black text-white" style={{ fontFamily: "var(--font-bc)" }}>CARTRIDGE</span>
+              <IconCart />
+              <span className="text-xs font-black" style={{ fontFamily: "var(--font-bc)", color: "var(--text)" }}>CARTRIDGE</span>
               {cartItems.length > 0 && (
                 <span className="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-black text-white"
-                  style={{ background: "#F97316", boxShadow: "0 0 8px rgba(249,115,22,0.6)" }}>
+                  style={{ background: "var(--red)", boxShadow: "0 0 8px rgba(223,37,49,0.5)" }}>
                   {cartItems.length}
                 </span>
               )}
@@ -331,8 +336,8 @@ export default function Navbar() {
 
             {showCartDrop && (
               <div className="absolute right-0 mt-2.5 w-80 rounded-xl overflow-hidden z-50 text-left" style={dropStyle}>
-                <div className="p-4" style={{ borderBottom: "1px solid rgba(79,70,229,0.12)" }}>
-                  <p className="text-xs font-black uppercase tracking-[0.1em]" style={{ color: "#818CF8", fontFamily: "var(--font-bc)" }}>
+                <div className="p-4" style={{ borderBottom: "1px solid var(--border)" }}>
+                  <p className="text-xs font-black uppercase tracking-[0.1em]" style={{ color: "var(--muted)", fontFamily: "var(--font-bc)" }}>
                     // LOADED MODULES ({cartItems.length})
                   </p>
                 </div>
@@ -344,8 +349,8 @@ export default function Navbar() {
                         <div key={item.id} className="p-3.5 flex items-center gap-3.5 hover:bg-white/[0.02] transition-colors relative group">
                           <img src={item.image} alt="" className="w-16 h-7.5 object-cover rounded-lg shrink-0" />
                           <div className="flex-1 min-w-0">
-                            <p className="text-xs font-bold text-white truncate">{item.name}</p>
-                            <p className="text-[10px] font-black tracking-wide" style={{ color: "#F97316", fontFamily: "var(--font-bc)" }}>
+                            <p className="text-xs font-bold truncate" style={{ color: "var(--text)" }}>{item.name}</p>
+                            <p className="text-[10px] font-black tracking-wide" style={{ color: "var(--red)", fontFamily: "var(--font-bc)" }}>
                               {item.priceFormatted} / MO
                             </p>
                           </div>
@@ -360,17 +365,17 @@ export default function Navbar() {
                       ))}
                     </div>
                   ) : (
-                    <div className="p-8 text-center text-gray-600 space-y-3">
-                      <div className="flex justify-center" style={{ color: "rgba(79,70,229,0.4)" }}>
+                    <div className="p-8 text-center space-y-3">
+                      <div className="flex justify-center" style={{ color: "rgba(223,37,49,0.35)" }}>
                         <IconBolt />
                       </div>
-                      <p className="text-xs font-black" style={{ fontFamily: "var(--font-bc)" }}>DECK EMPTY. READY FOR DIRECTIVE.</p>
+                      <p className="text-xs font-black" style={{ fontFamily: "var(--font-bc)", color: "var(--muted)" }}>DECK EMPTY. READY FOR DIRECTIVE.</p>
                     </div>
                   )}
                 </div>
 
                 {cartItems.length > 0 && (
-                  <div className="p-4 space-y-2.5" style={{ background: "rgba(0,0,0,0.3)", borderTop: "1px solid rgba(79,70,229,0.1)" }}>
+                  <div className="p-4 space-y-2.5" style={{ background: "rgba(0,0,0,0.3)", borderTop: "1px solid var(--border)" }}>
                     <button onClick={handleCheckout} className="btn-epic w-full py-3 text-xs justify-center font-black rounded-lg">
                       ACCESS KOKO BNPL GATEWAY
                     </button>
@@ -387,34 +392,35 @@ export default function Navbar() {
                 onClick={() => { setShowUserDrop(!showUserDrop); setShowCartDrop(false); }}
                 className="flex items-center gap-2 px-3 py-2 rounded-xl border transition-all duration-200 cursor-pointer"
                 style={{
-                  background: showUserDrop ? "rgba(79,70,229,0.12)" : "transparent",
-                  borderColor: showUserDrop ? "#4F46E5" : "rgba(79,70,229,0.25)",
+                  background: showUserDrop ? "rgba(223,37,49,0.08)" : "transparent",
+                  borderColor: showUserDrop ? "var(--red)" : "var(--border)",
                   minHeight: 44,
                 }}
               >
                 <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" style={{ boxShadow: "0 0 6px #4ade80" }} />
-                <span className="text-xs font-black text-gray-200 uppercase tracking-widest" style={{ fontFamily: "var(--font-bc)" }}>
+                <span className="text-xs font-black uppercase tracking-widest" style={{ fontFamily: "var(--font-bc)", color: "var(--text)" }}>
                   {displayName}
                 </span>
-                <span className="text-[10px] text-gray-600">▼</span>
+                <span className="text-[10px]" style={{ color: "var(--muted)" }}>▼</span>
               </button>
             ) : (
               <button
                 onClick={() => setShowLoginModal(true)}
                 className="text-xs font-black uppercase tracking-widest px-4 py-2.5 rounded-xl transition-all duration-200 border cursor-pointer"
                 style={{
-                  borderStyle: "dashed",
-                  borderColor: "rgba(79,70,229,0.5)",
-                  color: "#818CF8",
+                  borderColor: "var(--border)",
+                  color: "var(--muted)",
                   minHeight: 44,
                 }}
                 onMouseEnter={e => {
-                  (e.currentTarget as HTMLElement).style.background = "rgba(79,70,229,0.1)";
-                  (e.currentTarget as HTMLElement).style.borderColor = "#4F46E5";
+                  (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.04)";
+                  (e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.18)";
+                  (e.currentTarget as HTMLElement).style.color = "var(--text)";
                 }}
                 onMouseLeave={e => {
                   (e.currentTarget as HTMLElement).style.background = "transparent";
-                  (e.currentTarget as HTMLElement).style.borderColor = "rgba(79,70,229,0.5)";
+                  (e.currentTarget as HTMLElement).style.borderColor = "var(--border)";
+                  (e.currentTarget as HTMLElement).style.color = "var(--muted)";
                 }}
               >
                 // LOGIN
@@ -423,29 +429,33 @@ export default function Navbar() {
 
             {user && showUserDrop && (
               <div className="absolute right-0 mt-2.5 w-60 rounded-xl overflow-hidden z-50 text-left" style={dropStyle}>
-                <div className="p-4" style={{ borderBottom: "1px solid rgba(79,70,229,0.12)" }}>
-                  <p className="text-xs font-black uppercase tracking-[0.1em]" style={{ color: "#818CF8", fontFamily: "var(--font-bc)" }}>
+                <div className="p-4" style={{ borderBottom: "1px solid var(--border)" }}>
+                  <p className="text-xs font-black uppercase tracking-[0.1em]" style={{ color: "var(--muted)", fontFamily: "var(--font-bc)" }}>
                     // USER TERMINAL SECURE
                   </p>
-                  <p className="text-[10px] text-gray-500 font-extrabold mt-1 uppercase truncate" style={{ fontFamily: "var(--font-bc)" }}>
+                  <p className="text-[10px] font-extrabold mt-1 uppercase truncate" style={{ fontFamily: "var(--font-bc)", color: "var(--muted)" }}>
                     {user.email}
                   </p>
                 </div>
 
                 <div className="p-2 space-y-1 text-xs">
                   <Link href="/account" onClick={() => setShowUserDrop(false)}
-                    className="w-full text-left px-3 py-2.5 text-gray-300 hover:text-[#818CF8] hover:bg-white/[0.02] transition-all rounded-lg font-semibold flex items-center gap-2 cursor-pointer"
-                    style={{ minHeight: 44 }}>
+                    className="w-full text-left px-3 py-2.5 hover:bg-white/[0.03] transition-all rounded-lg font-semibold flex items-center gap-2 cursor-pointer"
+                    style={{ color: "var(--muted)", minHeight: 44 }}
+                    onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = "var(--text)"}
+                    onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = "var(--muted)"}>
                     <IconUser /> <span>USER CONSOLE</span>
                   </Link>
                   <Link href="/orders" onClick={() => setShowUserDrop(false)}
-                    className="w-full text-left px-3 py-2.5 text-gray-300 hover:text-[#818CF8] hover:bg-white/[0.02] transition-all rounded-lg font-semibold flex items-center gap-2 cursor-pointer"
-                    style={{ minHeight: 44 }}>
+                    className="w-full text-left px-3 py-2.5 hover:bg-white/[0.03] transition-all rounded-lg font-semibold flex items-center gap-2 cursor-pointer"
+                    style={{ color: "var(--muted)", minHeight: 44 }}
+                    onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = "var(--text)"}
+                    onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = "var(--muted)"}>
                     <IconOrders /> <span>PAYMENT LOGS</span>
                   </Link>
                   <button onClick={handleLogout}
                     className="w-full text-left px-3 py-2.5 text-red-400 hover:text-red-300 hover:bg-red-500/[0.05] transition-all rounded-lg font-bold flex items-center gap-2 cursor-pointer"
-                    style={{ borderTop: "1px solid rgba(79,70,229,0.1)", marginTop: 4, minHeight: 44 }}>
+                    style={{ borderTop: "1px solid var(--border)", marginTop: 4, minHeight: 44 }}>
                     <IconLogout /> <span>SHUTDOWN LINK</span>
                   </button>
                 </div>
@@ -461,16 +471,16 @@ export default function Navbar() {
         <AuthModal onClose={() => setShowLoginModal(false)} onSuccess={() => setShowLoginModal(false)} />
       )}
 
-      {/* Orange scan line */}
+      {/* Red scan line */}
       <div style={{
         position: "absolute",
         bottom: "-1px",
         left: 0,
         width: 120,
         height: 1,
-        background: "#F97316",
+        background: "var(--red)",
         animation: "cp-scan 4s linear infinite",
-        boxShadow: "0 0 8px #F97316",
+        boxShadow: "0 0 8px var(--red)",
       }} />
     </nav>
   );
