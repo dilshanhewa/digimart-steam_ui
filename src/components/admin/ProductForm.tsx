@@ -23,13 +23,13 @@ const CARD: React.CSSProperties = {
 };
 
 const LABEL: React.CSSProperties = {
-  fontSize: 10, color: "#475569", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 6, display: "block",
+  fontSize: 10, color: "#525252", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 6, display: "block",
 };
 
 const INPUT: React.CSSProperties = {
   width: "100%", padding: "9px 12px", borderRadius: 7,
   border: "1px solid rgba(255,255,255,0.08)", background: "rgba(0,0,0,0.2)",
-  color: "#e2e8f0", fontSize: 13, outline: "none", boxSizing: "border-box",
+  color: "#FFFFFF", fontSize: 13, outline: "none", boxSizing: "border-box",
 };
 
 export const EMPTY_PRODUCT: ProductFormData = {
@@ -115,7 +115,7 @@ export default function ProductForm({ initial, mode, submitting, onSubmit, onDel
                 placeholder="Steam App ID"
                 style={{ ...INPUT, opacity: mode === "edit" ? 0.5 : 1 }}
               />
-              {mode === "new" && <div style={{ fontSize: 10, color: "#475569", marginTop: 4 }}>Use Steam App ID for Steam games, or any unique number for custom.</div>}
+              {mode === "new" && <div style={{ fontSize: 10, color: "#525252", marginTop: 4 }}>Use Steam App ID for Steam games, or any unique number for custom.</div>}
             </div>
             <div>
               <label style={LABEL}>Name</label>
@@ -156,7 +156,7 @@ export default function ProductForm({ initial, mode, submitting, onSubmit, onDel
                 onChange={e => updatePrice("initial_price_usd", parseInt(e.target.value) || 0)}
                 style={INPUT}
               />
-              <div style={{ fontSize: 11, color: "#64748b", marginTop: 4 }}>${(data.initial_price_usd / 100).toFixed(2)}</div>
+              <div style={{ fontSize: 11, color: "#525252", marginTop: 4 }}>${(data.initial_price_usd / 100).toFixed(2)}</div>
             </div>
             <div>
               <label style={LABEL}>Final price</label>
@@ -166,7 +166,7 @@ export default function ProductForm({ initial, mode, submitting, onSubmit, onDel
                 onChange={e => updatePrice("final_price_usd", parseInt(e.target.value) || 0)}
                 style={INPUT}
               />
-              <div style={{ fontSize: 11, color: "#64748b", marginTop: 4 }}>${(data.final_price_usd / 100).toFixed(2)}</div>
+              <div style={{ fontSize: 11, color: "#525252", marginTop: 4 }}>${(data.final_price_usd / 100).toFixed(2)}</div>
             </div>
             <div>
               <label style={LABEL}>Discount %</label>
@@ -176,7 +176,7 @@ export default function ProductForm({ initial, mode, submitting, onSubmit, onDel
                 readOnly
                 style={{ ...INPUT, opacity: 0.6 }}
               />
-              <div style={{ fontSize: 11, color: "#64748b", marginTop: 4 }}>Auto-calculated</div>
+              <div style={{ fontSize: 11, color: "#525252", marginTop: 4 }}>Auto-calculated</div>
             </div>
           </div>
         </div>
@@ -184,12 +184,12 @@ export default function ProductForm({ initial, mode, submitting, onSubmit, onDel
         <div style={CARD}>
           <label style={LABEL}>Genres</label>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 10 }}>
-            {data.genres.length === 0 && <span style={{ fontSize: 11, color: "#334155" }}>No genres</span>}
+            {data.genres.length === 0 && <span style={{ fontSize: 11, color: "#3A3A3A" }}>No genres</span>}
             {data.genres.map(g => (
               <button key={g} type="button" onClick={() => setData(d => ({ ...d, genres: d.genres.filter(x => x !== g) }))} style={{
                 padding: "4px 10px", borderRadius: 5, fontSize: 11, fontWeight: 500,
-                background: "rgba(129,140,248,0.12)", color: "#818CF8",
-                border: "1px solid rgba(129,140,248,0.3)", cursor: "pointer",
+                background: "rgba(168,168,168,0.12)", color: "#A8A8A8",
+                border: "1px solid rgba(168,168,168,0.3)", cursor: "pointer",
               }}>
                 {g} ×
               </button>
@@ -206,7 +206,7 @@ export default function ProductForm({ initial, mode, submitting, onSubmit, onDel
             />
             <button type="button" onClick={addGenre} style={{
               padding: "8px 14px", borderRadius: 6, fontSize: 12, fontWeight: 600,
-              background: "rgba(255,255,255,0.04)", color: "#94a3b8",
+              background: "rgba(255,255,255,0.04)", color: "#A8A8A8",
               border: "1px solid rgba(255,255,255,0.08)", cursor: "pointer",
             }}>Add</button>
           </div>
@@ -215,11 +215,11 @@ export default function ProductForm({ initial, mode, submitting, onSubmit, onDel
         <div style={CARD}>
           <label style={LABEL}>Platforms</label>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 10 }}>
-            {data.platforms.length === 0 && <span style={{ fontSize: 11, color: "#334155" }}>No platforms</span>}
+            {data.platforms.length === 0 && <span style={{ fontSize: 11, color: "#3A3A3A" }}>No platforms</span>}
             {data.platforms.map(p => (
               <button key={p} type="button" onClick={() => setData(d => ({ ...d, platforms: d.platforms.filter(x => x !== p) }))} style={{
                 padding: "4px 10px", borderRadius: 5, fontSize: 11, fontWeight: 500,
-                background: "rgba(34,197,94,0.12)", color: "#4ade80",
+                background: "rgba(34,197,94,0.12)", color: "#A8A8A8",
                 border: "1px solid rgba(34,197,94,0.3)", cursor: "pointer",
               }}>
                 {p} ×
@@ -237,7 +237,7 @@ export default function ProductForm({ initial, mode, submitting, onSubmit, onDel
             />
             <button type="button" onClick={addPlatform} style={{
               padding: "8px 14px", borderRadius: 6, fontSize: 12, fontWeight: 600,
-              background: "rgba(255,255,255,0.04)", color: "#94a3b8",
+              background: "rgba(255,255,255,0.04)", color: "#A8A8A8",
               border: "1px solid rgba(255,255,255,0.08)", cursor: "pointer",
             }}>Add</button>
           </div>
@@ -265,19 +265,19 @@ export default function ProductForm({ initial, mode, submitting, onSubmit, onDel
               type="checkbox"
               checked={data.is_active}
               onChange={e => setData(d => ({ ...d, is_active: e.target.checked }))}
-              style={{ accentColor: "#22c55e" }}
+              style={{ accentColor: "#E8192C" }}
             />
-            <span style={{ fontSize: 13, color: data.is_active ? "#4ade80" : "#94a3b8", fontWeight: data.is_active ? 600 : 400 }}>
+            <span style={{ fontSize: 13, color: data.is_active ? "#A8A8A8" : "#A8A8A8", fontWeight: data.is_active ? 600 : 400 }}>
               {data.is_active ? "Active" : "Hidden"}
             </span>
           </label>
-          <div style={{ marginTop: 6, fontSize: 11, color: "#64748b" }}>
+          <div style={{ marginTop: 6, fontSize: 11, color: "#525252" }}>
             Hidden products don&apos;t appear in the store.
           </div>
         </div>
 
         {error && (
-          <div style={{ padding: "10px 14px", borderRadius: 7, background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.3)", color: "#ef4444", fontSize: 12 }}>
+          <div style={{ padding: "10px 14px", borderRadius: 7, background: "rgba(232,25,44,0.1)", border: "1px solid rgba(232,25,44,0.3)", color: "#E8192C", fontSize: 12 }}>
             {error}
           </div>
         )}
@@ -287,7 +287,7 @@ export default function ProductForm({ initial, mode, submitting, onSubmit, onDel
           disabled={submitting}
           style={{
             width: "100%", padding: "11px 16px", borderRadius: 7,
-            background: "#F97316", color: "#fff", fontWeight: 600, fontSize: 13,
+            background: "#E8192C", color: "#fff", fontWeight: 600, fontSize: 13,
             border: "none", cursor: submitting ? "default" : "pointer",
             opacity: submitting ? 0.6 : 1,
           }}
@@ -301,8 +301,8 @@ export default function ProductForm({ initial, mode, submitting, onSubmit, onDel
             disabled={submitting}
             style={{
               width: "100%", padding: "10px 16px", borderRadius: 7,
-              background: "transparent", color: "#ef4444", fontWeight: 600, fontSize: 12,
-              border: "1px solid rgba(239,68,68,0.3)", cursor: "pointer",
+              background: "transparent", color: "#E8192C", fontWeight: 600, fontSize: 12,
+              border: "1px solid rgba(232,25,44,0.3)", cursor: "pointer",
             }}
           >
             Delete product

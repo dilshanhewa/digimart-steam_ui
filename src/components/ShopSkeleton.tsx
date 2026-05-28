@@ -9,7 +9,7 @@ export function GameCardSkeleton({ index }: { index: number }) {
 
   return (
     <div
-      className="relative rounded-xl overflow-hidden border border-white/[0.04] bg-gradient-to-b from-[#0e0e1a] to-[#07070c]"
+      className="relative rounded-xl overflow-hidden border border-white/[0.04] bg-gradient-to-b from-[#111111] to-[#0A0A0A]"
       style={{
         boxShadow: "0 4px 20px rgba(0,0,0,0.5)",
         ...delayStyle
@@ -17,14 +17,14 @@ export function GameCardSkeleton({ index }: { index: number }) {
     >
       {/* Corner bracket TL */}
       <div className="absolute top-2 left-2 w-3.5 h-3.5 pointer-events-none opacity-20">
-        <div className="absolute top-0 left-0 w-full h-[1px] bg-[#f4ff00]" />
-        <div className="absolute top-0 left-0 w-[1px] h-full bg-[#f4ff00]" />
+        <div className="absolute top-0 left-0 w-full h-[1px] bg-[#E8192C]" />
+        <div className="absolute top-0 left-0 w-[1px] h-full bg-[#E8192C]" />
       </div>
       
       {/* Corner bracket BR */}
       <div className="absolute bottom-2 right-2 w-3.5 h-3.5 pointer-events-none opacity-20">
-        <div className="absolute bottom-0 right-0 w-full h-[1px] bg-[#00c8ff]" />
-        <div className="absolute bottom-0 right-0 w-[1px] h-full bg-[#00c8ff]" />
+        <div className="absolute bottom-0 right-0 w-full h-[1px] bg-[#FF5561]" />
+        <div className="absolute bottom-0 right-0 w-[1px] h-full bg-[#FF5561]" />
       </div>
 
       {/* Main Image Box Skeleton with Diagonal Scanline Sweep */}
@@ -33,14 +33,14 @@ export function GameCardSkeleton({ index }: { index: number }) {
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
-            background: "linear-gradient(90deg, transparent, rgba(244, 255, 0, 0.04) 35%, rgba(0, 200, 255, 0.04) 50%, transparent 65%)",
+            background: "linear-gradient(90deg, transparent, rgba(232, 25, 44, 0.04) 35%, rgba(0, 200, 255, 0.04) 50%, transparent 65%)",
             animation: "gv-shimmer 2s infinite ease-in-out",
             ...delayStyle
           }}
         />
         {/* Scanning Line overlay */}
         <div
-          className="absolute inset-x-0 h-[1.5px] bg-[#f4ff00]/15 opacity-40 blur-[0.5px]"
+          className="absolute inset-x-0 h-[1.5px] bg-[#E8192C]/15 opacity-40 blur-[0.5px]"
           style={{
             animation: "scan 4s infinite linear",
             ...delayStyle
@@ -71,11 +71,11 @@ export function GameCardSkeleton({ index }: { index: number }) {
               style={{ width: "25%", ...delayStyle }}
             />
             <div
-              className="h-7 rounded bg-[#f4ff00]/5 animate-pulse border border-[#f4ff00]/10"
+              className="h-7 rounded bg-[#E8192C]/5 animate-pulse border border-[#E8192C]/10"
               style={{ width: "35%", ...delayStyle }}
             />
             <div
-              className="h-4 rounded bg-[#00c8ff]/5 animate-pulse border border-[#00c8ff]/10"
+              className="h-4 rounded bg-[#FF5561]/5 animate-pulse border border-[#FF5561]/10"
               style={{ width: "20%", ...delayStyle }}
             />
           </div>
@@ -100,14 +100,14 @@ export function GameCardSkeleton({ index }: { index: number }) {
 /* ── Full Page Skeleton Layout ─────────────────────────────────────────── */
 export default function ShopSkeleton() {
   return (
-    <div style={{ minHeight: "calc(100vh - 60px)", backgroundColor: "#030305" }}>
+    <div style={{ minHeight: "calc(100vh - 60px)", backgroundColor: "#0A0A0A" }}>
       
       {/* ── Search header skeleton ── */}
-      <div style={{ background: "linear-gradient(180deg,rgba(0,200,255,0.02),transparent)", borderBottom: "1px solid rgba(0,200,255,0.04)" }}>
+      <div style={{ background: "linear-gradient(180deg,rgba(232,25,44,0.02),transparent)", borderBottom: "1px solid rgba(232,25,44,0.04)" }}>
         <div className="max-w-7xl mx-auto px-5 py-5">
           <div className="flex gap-3">
             {/* Input box */}
-            <div className="flex-1 h-[54px] rounded-xl bg-gradient-to-r from-[#0e0e1c] to-[#08080f] border border-white/[0.04] flex items-center px-4">
+            <div className="flex-1 h-[54px] rounded-xl bg-gradient-to-r from-[#111111] to-[#0A0A0A] border border-white/[0.04] flex items-center px-4">
               <span className="text-gray-700 mr-3 animate-pulse">🔍</span>
               <div className="h-4 rounded bg-white/[0.03] animate-pulse" style={{ width: "20%" }} />
             </div>
@@ -122,7 +122,7 @@ export default function ShopSkeleton() {
         
         {/* ════ SIDEBAR SKELETON (Hidden on mobile, static on desktop) ════ */}
         <aside className="hidden lg:block shrink-0 w-[268px] space-y-6">
-          <div className="rounded-2xl border border-white/[0.04] bg-gradient-to-b from-[#0a0a18] to-[#080810] p-4 space-y-6">
+          <div className="rounded-2xl border border-white/[0.04] bg-gradient-to-b from-[#111111] to-[#0A0A0A] p-4 space-y-6">
             
             {/* Sort Filterbox Skeleton */}
             <div className="space-y-3">

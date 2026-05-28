@@ -9,7 +9,7 @@ import AdminShell from "@/components/AdminShell";
 import { getCustomerDetail, saveCustomerMeta } from "../../actions";
 
 const STATUS_COLORS: Record<string, string> = {
-  pending: "#f59e0b", processing: "#3b82f6", delivered: "#22c55e", cancelled: "#ef4444", refunded: "#a855f7",
+  pending: "#E8192C", processing: "#A8A8A8", delivered: "#A8A8A8", cancelled: "#E8192C", refunded: "#E8192C",
 };
 
 const CARD: React.CSSProperties = {
@@ -122,24 +122,24 @@ function CustomerDetailPageContent() {
 
         {/* Header */}
         <div style={{ display: "flex", alignItems: "flex-start", gap: 14, marginBottom: 24 }}>
-          <Link href="/admin/customers" style={{ color: "#475569", textDecoration: "none", fontSize: 18, marginTop: 2 }}>←</Link>
+          <Link href="/admin/customers" style={{ color: "#525252", textDecoration: "none", fontSize: 18, marginTop: 2 }}>←</Link>
           <div style={{ flex: 1 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 4 }}>
               <div style={{
                 width: 44, height: 44, borderRadius: "50%",
-                background: meta.is_blocked ? "rgba(239,68,68,0.15)" : "rgba(249,115,22,0.15)",
-                border: `1px solid ${meta.is_blocked ? "rgba(239,68,68,0.3)" : "rgba(249,115,22,0.3)"}`,
+                background: meta.is_blocked ? "rgba(232,25,44,0.15)" : "rgba(232,25,44,0.15)",
+                border: `1px solid ${meta.is_blocked ? "rgba(232,25,44,0.3)" : "rgba(232,25,44,0.3)"}`,
                 display: "flex", alignItems: "center", justifyContent: "center",
-                fontSize: 18, fontWeight: 700, color: meta.is_blocked ? "#ef4444" : "#F97316",
+                fontSize: 18, fontWeight: 700, color: meta.is_blocked ? "#E8192C" : "#E8192C",
               }}>
                 {customerName[0]?.toUpperCase() ?? "?"}
               </div>
               <div>
-                <h1 style={{ fontSize: 20, fontWeight: 700, color: "#f1f5f9", margin: 0 }}>{customerName}</h1>
-                <div style={{ display: "flex", gap: 10, marginTop: 3, fontSize: 12, color: "#64748b" }}>
-                  <a href={`https://wa.me/${phoneKey.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer" style={{ color: "#4ade80", textDecoration: "none" }}>{phoneKey}</a>
+                <h1 style={{ fontSize: 20, fontWeight: 700, color: "#FFFFFF", margin: 0 }}>{customerName}</h1>
+                <div style={{ display: "flex", gap: 10, marginTop: 3, fontSize: 12, color: "#525252" }}>
+                  <a href={`https://wa.me/${phoneKey.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer" style={{ color: "#A8A8A8", textDecoration: "none" }}>{phoneKey}</a>
                   {customerEmail && <span>· {customerEmail}</span>}
-                  {meta.is_blocked && <span style={{ color: "#ef4444", fontWeight: 600 }}>· BLOCKED</span>}
+                  {meta.is_blocked && <span style={{ color: "#E8192C", fontWeight: 600 }}>· BLOCKED</span>}
                 </div>
               </div>
             </div>
@@ -147,9 +147,9 @@ function CustomerDetailPageContent() {
         </div>
 
         {loading ? (
-          <div style={{ color: "#475569", fontSize: 13 }}>Loading…</div>
+          <div style={{ color: "#525252", fontSize: 13 }}>Loading…</div>
         ) : orders.length === 0 ? (
-          <div style={{ ...CARD, padding: 32, textAlign: "center", color: "#334155", fontSize: 13 }}>
+          <div style={{ ...CARD, padding: 32, textAlign: "center", color: "#3A3A3A", fontSize: 13 }}>
             No orders found for this phone number.
           </div>
         ) : (<>
@@ -157,13 +157,13 @@ function CustomerDetailPageContent() {
           {/* Stats grid */}
           <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 14, marginBottom: 22 }}>
             {[
-              { label: "Lifetime Spend", value: `Rs. ${stats.totalSpent.toLocaleString()}`, color: "#F97316" },
-              { label: "Orders", value: orders.length, color: "#818CF8" },
-              { label: "Avg Order Value", value: `Rs. ${Math.round(stats.aov).toLocaleString()}`, color: "#22c55e" },
-              { label: "Total Games", value: stats.totalGames, color: "#3b82f6" },
+              { label: "Lifetime Spend", value: `Rs. ${stats.totalSpent.toLocaleString()}`, color: "#E8192C" },
+              { label: "Orders", value: orders.length, color: "#A8A8A8" },
+              { label: "Avg Order Value", value: `Rs. ${Math.round(stats.aov).toLocaleString()}`, color: "#A8A8A8" },
+              { label: "Total Games", value: stats.totalGames, color: "#A8A8A8" },
             ].map(({ label, value, color }) => (
               <div key={label} style={{ ...CARD, padding: "16px 18px" }}>
-                <div style={{ fontSize: 10, color: "#475569", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 8 }}>{label}</div>
+                <div style={{ fontSize: 10, color: "#525252", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 8 }}>{label}</div>
                 <div style={{ fontSize: 20, fontWeight: 700, color }}>{value}</div>
               </div>
             ))}
@@ -176,14 +176,14 @@ function CustomerDetailPageContent() {
             <div>
               {/* Status breakdown */}
               <div style={{ ...CARD, padding: "16px 18px", marginBottom: 16 }}>
-                <div style={{ fontSize: 10, color: "#475569", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10 }}>Status Breakdown</div>
+                <div style={{ fontSize: 10, color: "#525252", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10 }}>Status Breakdown</div>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                   {Object.entries(stats.statusCounts).map(([status, count]) => (
                     <div key={status} style={{
                       padding: "5px 10px", borderRadius: 6, fontSize: 11, fontWeight: 600,
-                      background: `${STATUS_COLORS[status] ?? "#64748b"}22`,
-                      color: STATUS_COLORS[status] ?? "#64748b",
-                      border: `1px solid ${STATUS_COLORS[status] ?? "#64748b"}44`,
+                      background: `${STATUS_COLORS[status] ?? "#525252"}22`,
+                      color: STATUS_COLORS[status] ?? "#525252",
+                      border: `1px solid ${STATUS_COLORS[status] ?? "#525252"}44`,
                       textTransform: "capitalize",
                     }}>
                       {status}: {count}
@@ -195,11 +195,11 @@ function CustomerDetailPageContent() {
               {/* Top games */}
               {stats.topGames.length > 0 && (
                 <div style={{ ...CARD, padding: "16px 18px", marginBottom: 16 }}>
-                  <div style={{ fontSize: 10, color: "#475569", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10 }}>Top Games</div>
+                  <div style={{ fontSize: 10, color: "#525252", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10 }}>Top Games</div>
                   {stats.topGames.map(g => (
-                    <div key={g.id} style={{ display: "flex", justifyContent: "space-between", padding: "6px 0", fontSize: 13, color: "#e2e8f0", borderBottom: "1px solid rgba(255,255,255,0.03)" }}>
-                      <Link href={`/game/${g.id}`} style={{ color: "#e2e8f0", textDecoration: "none" }}>{g.name}</Link>
-                      <span style={{ color: "#F97316", fontWeight: 600 }}>×{g.count}</span>
+                    <div key={g.id} style={{ display: "flex", justifyContent: "space-between", padding: "6px 0", fontSize: 13, color: "#FFFFFF", borderBottom: "1px solid rgba(255,255,255,0.03)" }}>
+                      <Link href={`/game/${g.id}`} style={{ color: "#FFFFFF", textDecoration: "none" }}>{g.name}</Link>
+                      <span style={{ color: "#E8192C", fontWeight: 600 }}>×{g.count}</span>
                     </div>
                   ))}
                 </div>
@@ -208,13 +208,13 @@ function CustomerDetailPageContent() {
               {/* Order history */}
               <div style={{ ...CARD, overflow: "hidden" }}>
                 <div style={{ padding: "12px 18px", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
-                  <div style={{ fontSize: 10, color: "#475569", textTransform: "uppercase", letterSpacing: "0.08em" }}>Order History ({orders.length})</div>
+                  <div style={{ fontSize: 10, color: "#525252", textTransform: "uppercase", letterSpacing: "0.08em" }}>Order History ({orders.length})</div>
                 </div>
                 <table style={{ width: "100%", borderCollapse: "collapse" }}>
                   <thead>
                     <tr style={{ borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
                       {["Order ID", "Date", "Items", "Status", "Total"].map(h => (
-                        <th key={h} style={{ padding: "10px 16px", textAlign: "left", fontSize: 10, color: "#475569", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.06em" }}>{h}</th>
+                        <th key={h} style={{ padding: "10px 16px", textAlign: "left", fontSize: 10, color: "#525252", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.06em" }}>{h}</th>
                       ))}
                     </tr>
                   </thead>
@@ -222,25 +222,25 @@ function CustomerDetailPageContent() {
                     {orders.map(o => (
                       <tr key={o.id} style={{ borderBottom: "1px solid rgba(255,255,255,0.03)" }}>
                         <td style={{ padding: "12px 16px" }}>
-                          <Link href={`/admin/orders/${o.id}`} style={{ fontSize: 12, color: "#F97316", textDecoration: "none", fontFamily: "monospace" }}>
+                          <Link href={`/admin/orders/${o.id}`} style={{ fontSize: 12, color: "#E8192C", textDecoration: "none", fontFamily: "monospace" }}>
                             {String(o.id).slice(0, 8)}…
                           </Link>
                         </td>
-                        <td style={{ padding: "12px 16px", fontSize: 12, color: "#94a3b8", whiteSpace: "nowrap" }}>
+                        <td style={{ padding: "12px 16px", fontSize: 12, color: "#A8A8A8", whiteSpace: "nowrap" }}>
                           {new Date(o.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
                         </td>
-                        <td style={{ padding: "12px 16px", fontSize: 12, color: "#94a3b8" }}>
+                        <td style={{ padding: "12px 16px", fontSize: 12, color: "#A8A8A8" }}>
                           {(o.items?.length ?? 0)} game{(o.items?.length ?? 0) === 1 ? "" : "s"}
                         </td>
                         <td style={{ padding: "12px 16px" }}>
                           <span style={{
                             padding: "3px 8px", borderRadius: 5, fontSize: 10, fontWeight: 600,
-                            background: `${STATUS_COLORS[o.status] ?? "#64748b"}22`,
-                            color: STATUS_COLORS[o.status] ?? "#64748b",
+                            background: `${STATUS_COLORS[o.status] ?? "#525252"}22`,
+                            color: STATUS_COLORS[o.status] ?? "#525252",
                             textTransform: "uppercase",
                           }}>{o.status}</span>
                         </td>
-                        <td style={{ padding: "12px 16px", fontSize: 13, fontWeight: 600, color: "#F97316", whiteSpace: "nowrap" }}>
+                        <td style={{ padding: "12px 16px", fontSize: 13, fontWeight: 600, color: "#E8192C", whiteSpace: "nowrap" }}>
                           Rs. {(o.grand_total ?? 0).toLocaleString()}
                         </td>
                       </tr>
@@ -254,27 +254,27 @@ function CustomerDetailPageContent() {
             <div>
               {/* Quick info */}
               <div style={{ ...CARD, padding: "16px 18px", marginBottom: 16 }}>
-                <div style={{ fontSize: 10, color: "#475569", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10 }}>Timeline</div>
-                <div style={{ fontSize: 12, color: "#94a3b8", marginBottom: 6 }}>
-                  <div style={{ color: "#475569", fontSize: 10, marginBottom: 2 }}>FIRST ORDER</div>
+                <div style={{ fontSize: 10, color: "#525252", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10 }}>Timeline</div>
+                <div style={{ fontSize: 12, color: "#A8A8A8", marginBottom: 6 }}>
+                  <div style={{ color: "#525252", fontSize: 10, marginBottom: 2 }}>FIRST ORDER</div>
                   {stats.firstOrder ? new Date(stats.firstOrder).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "—"}
                 </div>
-                <div style={{ fontSize: 12, color: "#94a3b8" }}>
-                  <div style={{ color: "#475569", fontSize: 10, marginBottom: 2 }}>LAST ORDER</div>
+                <div style={{ fontSize: 12, color: "#A8A8A8" }}>
+                  <div style={{ color: "#525252", fontSize: 10, marginBottom: 2 }}>LAST ORDER</div>
                   {stats.lastOrder ? new Date(stats.lastOrder).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "—"}
                 </div>
               </div>
 
               {/* Tags */}
               <div style={{ ...CARD, padding: "16px 18px", marginBottom: 16 }}>
-                <div style={{ fontSize: 10, color: "#475569", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10 }}>Tags</div>
+                <div style={{ fontSize: 10, color: "#525252", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10 }}>Tags</div>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 10 }}>
-                  {meta.tags.length === 0 && <span style={{ fontSize: 11, color: "#334155" }}>No tags</span>}
+                  {meta.tags.length === 0 && <span style={{ fontSize: 11, color: "#3A3A3A" }}>No tags</span>}
                   {meta.tags.map(t => (
                     <button key={t} onClick={() => removeTag(t)} style={{
                       padding: "3px 8px", borderRadius: 5, fontSize: 11, fontWeight: 500,
-                      background: "rgba(249,115,22,0.12)", color: "#F97316",
-                      border: "1px solid rgba(249,115,22,0.3)", cursor: "pointer",
+                      background: "rgba(232,25,44,0.12)", color: "#E8192C",
+                      border: "1px solid rgba(232,25,44,0.3)", cursor: "pointer",
                     }}>
                       {t} ×
                     </button>
@@ -287,11 +287,11 @@ function CustomerDetailPageContent() {
                     value={tagInput}
                     onChange={e => setTagInput(e.target.value)}
                     onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); addTag(); } }}
-                    style={{ flex: 1, padding: "6px 10px", borderRadius: 6, border: "1px solid rgba(255,255,255,0.08)", background: "rgba(255,255,255,0.04)", color: "#e2e8f0", fontSize: 12, outline: "none" }}
+                    style={{ flex: 1, padding: "6px 10px", borderRadius: 6, border: "1px solid rgba(255,255,255,0.08)", background: "rgba(255,255,255,0.04)", color: "#FFFFFF", fontSize: 12, outline: "none" }}
                   />
                   <button onClick={addTag} style={{
                     padding: "6px 10px", borderRadius: 6, fontSize: 11, fontWeight: 600,
-                    background: "rgba(255,255,255,0.04)", color: "#94a3b8",
+                    background: "rgba(255,255,255,0.04)", color: "#A8A8A8",
                     border: "1px solid rgba(255,255,255,0.08)", cursor: "pointer",
                   }}>Add</button>
                 </div>
@@ -300,15 +300,15 @@ function CustomerDetailPageContent() {
               {/* Notes */}
               <div style={{ ...CARD, padding: "16px 18px", marginBottom: 16 }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
-                  <div style={{ fontSize: 10, color: "#475569", textTransform: "uppercase", letterSpacing: "0.08em" }}>Internal Notes</div>
-                  {metaSaved && <span style={{ fontSize: 10, color: "#22c55e" }}>SAVED</span>}
+                  <div style={{ fontSize: 10, color: "#525252", textTransform: "uppercase", letterSpacing: "0.08em" }}>Internal Notes</div>
+                  {metaSaved && <span style={{ fontSize: 10, color: "#A8A8A8" }}>SAVED</span>}
                 </div>
                 <textarea
                   value={meta.notes}
                   onChange={e => setMeta(m => ({ ...m, notes: e.target.value }))}
                   placeholder="Notes about this customer…"
                   rows={5}
-                  style={{ width: "100%", padding: 10, borderRadius: 6, border: "1px solid rgba(255,255,255,0.08)", background: "rgba(0,0,0,0.2)", color: "#e2e8f0", fontSize: 12, outline: "none", resize: "vertical", fontFamily: "inherit", boxSizing: "border-box" }}
+                  style={{ width: "100%", padding: 10, borderRadius: 6, border: "1px solid rgba(255,255,255,0.08)", background: "rgba(0,0,0,0.2)", color: "#FFFFFF", fontSize: 12, outline: "none", resize: "vertical", fontFamily: "inherit", boxSizing: "border-box" }}
                 />
               </div>
 
@@ -319,14 +319,14 @@ function CustomerDetailPageContent() {
                     type="checkbox"
                     checked={meta.is_blocked}
                     onChange={e => setMeta(m => ({ ...m, is_blocked: e.target.checked }))}
-                    style={{ accentColor: "#ef4444" }}
+                    style={{ accentColor: "#E8192C" }}
                   />
-                  <span style={{ fontSize: 12, color: meta.is_blocked ? "#ef4444" : "#94a3b8", fontWeight: meta.is_blocked ? 600 : 400 }}>
+                  <span style={{ fontSize: 12, color: meta.is_blocked ? "#E8192C" : "#A8A8A8", fontWeight: meta.is_blocked ? 600 : 400 }}>
                     Block this customer
                   </span>
                 </label>
                 {meta.is_blocked && (
-                  <div style={{ marginTop: 8, fontSize: 11, color: "#64748b" }}>
+                  <div style={{ marginTop: 8, fontSize: 11, color: "#525252" }}>
                     New orders from this phone will be flagged.
                   </div>
                 )}
@@ -338,7 +338,7 @@ function CustomerDetailPageContent() {
                 disabled={savingMeta}
                 style={{
                   width: "100%", padding: "10px 16px", borderRadius: 7,
-                  background: "#F97316", color: "#fff", fontWeight: 600, fontSize: 13,
+                  background: "#E8192C", color: "#fff", fontWeight: 600, fontSize: 13,
                   border: "none", cursor: savingMeta ? "default" : "pointer",
                   opacity: savingMeta ? 0.6 : 1,
                 }}
@@ -355,7 +355,7 @@ function CustomerDetailPageContent() {
 
 export default function CustomerDetailPage() {
   return (
-    <Suspense fallback={<div style={{ color: "#475569", fontSize: 13, padding: 32 }}>Loading Customer Console...</div>}>
+    <Suspense fallback={<div style={{ color: "#525252", fontSize: 13, padding: 32 }}>Loading Customer Console...</div>}>
       <CustomerDetailPageContent />
     </Suspense>
   );

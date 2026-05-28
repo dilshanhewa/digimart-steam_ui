@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useState, useRef } from "react";
 import Link from "next/link";
 import GamingImage from "./GamingImage";
-import { formatKokoInstallment, formatKokoTotal } from "@/utils/currency";
+import { formatKokoInstallment } from "@/utils/currency";
 
 export interface FeaturedItem {
   id: number;
@@ -21,151 +21,245 @@ interface Props {
   rate: number;
 }
 
+function ChevronLeft() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M15 18l-6-6 6-6" />
+    </svg>
+  );
+}
+
+function ChevronRight() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M9 18l6-6-6-6" />
+    </svg>
+  );
+}
+
+const VISIBLE = 3; // cards visible at once
+
 export default function SpecialOffersHero({ specials, rate }: Props) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [hovered, setHovered]         = useState(false);
-  const [progress, setProgress]       = useState(0);
-  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
-
-  const activeGame = specials[activeIndex];
-
-  const SLIDE_DURATION = 8000;
-  const TICK_RATE = 50;
-
-  useEffect(() => {
-    if (!specials.length) return;
-    if (hovered) { if (timerRef.current) clearInterval(timerRef.current); return; }
-
-    const totalSteps = SLIDE_DURATION / TICK_RATE;
-    let stepCount = (progress / 100) * totalSteps;
-
-    timerRef.current = setInterval(() => {
-      stepCount += 1;
-      const nextProgress = (stepCount / totalSteps) * 100;
-      setProgress(nextProgress);
-      if (stepCount >= totalSteps) {
-        setProgress(0);
-        setActiveIndex(prev => (prev + 1) % specials.length);
-      }
-    }, TICK_RATE);
-
-    return () => { if (timerRef.current) clearInterval(timerRef.current); };
-  }, [activeIndex, hovered, progress, specials.length]);
+  const [sliderStart, setSliderStart] = useState(0);
+  const trackRef = useRef<HTMLDivElement>(null);
 
   if (!specials || specials.length === 0) return null;
 
-  return (
-    <section 
-      className="max-w-7xl mx-auto px-4 pt-10 pb-6 relative z-10"
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-    >
-      <div className="flex items-center justify-between mb-6">
-        <h2 className="text-2xl md:text-3xl font-black uppercase text-white tracking-widest flex items-center gap-3" style={{ fontFamily: 'var(--font-bc)' }}>
-          <span className="text-orange-500">🔥</span> FEATURED DEALS
-        </h2>
-      </div>
+  const featured = specials[activeIndex];
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        
-        {/* Main Hero Card */}
-        <div className="lg:col-span-8 relative rounded-[24px] overflow-hidden bg-[#0F0F13] min-h-[460px] border border-white/5 shadow-2xl flex flex-col justify-end p-6 md:p-10 group">
-          <div className="absolute inset-0 z-0">
-            <GamingImage src={activeGame.large_capsule_image} alt={activeGame.name} fill sizes="100vw" className="object-cover transition-transform duration-1000 group-hover:scale-105" steamId={activeGame.id} />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#070709] via-[#070709]/80 to-transparent" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#070709] via-[#070709]/40 to-transparent" />
+  // All specials except the active one for the slider
+  const sliderItems = specials.filter((_, i) => i !== activeIndex);
+  const maxStart = Math.max(0, sliderItems.length - VISIBLE);
+
+  function slidePrev() {
+    setSliderStart(s => Math.max(0, s - 1));
+  }
+  function slideNext() {
+    setSliderStart(s => Math.min(maxStart, s + 1));
+  }
+
+  const visibleSlides = sliderItems.slice(sliderStart, sliderStart + VISIBLE);
+
+  return (
+    <section className="max-w-7xl mx-auto px-4 pt-10 pb-8 relative z-10">
+      <div className="grid grid-cols-1 lg:grid-cols-[5fr_7fr] gap-8 lg:gap-10 items-start">
+
+        {/* ── LEFT: Hero Copy ─────────────────────────────────────────── */}
+        <div className="flex flex-col justify-center py-4 lg:py-8">
+
+          {/* Live badge */}
+          <div className="inline-flex items-center gap-2 self-start mb-7">
+            <span
+              className="flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-[0.14em] text-white"
+              style={{ background: "#E8192C" }}
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+              LIVE NOW — STEAM SALE PRICES UPDATED
+            </span>
           </div>
 
-          <div className="relative z-10 w-full">
-            <div className="inline-block px-3 py-1.5 bg-indigo-600 text-white font-black text-[10px] uppercase tracking-widest rounded-md mb-4 shadow-[0_0_15px_rgba(79,70,229,0.5)]">
-              Limited Time Offer
-            </div>
-            
-            <h3 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white uppercase mb-6 tracking-wide drop-shadow-lg leading-none" style={{fontFamily: 'var(--font-bc)'}}>
-              {activeGame.name}
-            </h3>
+          {/* Headline */}
+          <h1
+            className="font-black uppercase leading-[0.92] tracking-tight mb-6"
+            style={{ fontFamily: "var(--font-bc)", fontSize: "clamp(3rem, 6vw, 5.5rem)" }}
+          >
+            <span className="text-white block">BUY PC GAMES</span>
+            <span className="text-white block">IN</span>
+            <span style={{ color: "#E8192C" }} className="block">SRI LANKAN</span>
+            <span className="text-white block">RUPEES</span>
+          </h1>
 
-            <div className="flex flex-col gap-4 mb-8">
-              <div className="flex items-center gap-4">
-                <span className="text-black text-lg font-black px-3 py-1.5 rounded-lg tracking-wide bg-orange-500 shadow-[0_0_15px_rgba(249,115,22,0.4)]" style={{fontFamily: 'var(--font-bc)'}}>
-                  -{activeGame.discount_percent}%
-                </span>
-                
-                <div className="flex flex-col">
-                  {activeGame.discount_percent > 0 && (
-                    <span className="line-through text-gray-400 font-bold text-sm" style={{fontFamily: 'var(--font-bc)'}}>
-                      {formatKokoInstallment((activeGame.original_price / 100) * rate)}
+          {/* Subtitle */}
+          <p className="text-[#A8A8A8] text-sm sm:text-base leading-relaxed mb-8 max-w-md">
+            Steam prices converted to LKR in real-time. Pay in 3 interest-free
+            installments with Koko —{" "}
+            <strong className="text-white font-bold">no credit card required.</strong>
+          </p>
+
+          {/* CTAs */}
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href="/shop"
+              className="inline-flex items-center gap-2 px-7 py-3.5 font-black uppercase tracking-widest text-sm text-white rounded-xl transition-all hover:scale-105 active:scale-95"
+              style={{ background: "#E8192C", boxShadow: "0 4px 20px rgba(232,25,44,0.35)" }}
+            >
+              Browse Store
+            </Link>
+            <Link
+              href="#how-it-works"
+              className="inline-flex items-center gap-2 px-7 py-3.5 font-black uppercase tracking-widest text-sm rounded-xl border transition-all hover:scale-105 active:scale-95"
+              style={{ background: "rgba(255,255,255,0.06)", borderColor: "rgba(255,255,255,0.15)", color: "#FFFFFF" }}
+            >
+              How It Works
+            </Link>
+          </div>
+        </div>
+
+        {/* ── RIGHT: Featured Games ────────────────────────────────────── */}
+        <div className="flex flex-col gap-3">
+
+          {/* Large featured card */}
+          <Link
+            href={`/game/${featured.id}`}
+            className="relative rounded-2xl overflow-hidden block group"
+            style={{ aspectRatio: "16/9" }}
+          >
+            <GamingImage
+              src={featured.large_capsule_image}
+              alt={featured.name}
+              fill
+              sizes="(max-width: 1024px) 100vw, 58vw"
+              className="object-cover transition-transform duration-700 group-hover:scale-105"
+              steamId={featured.id}
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+
+            <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-5">
+              <div className="flex items-end justify-between gap-3">
+                <div className="min-w-0">
+                  {featured.discount_percent > 0 && (
+                    <span
+                      className="inline-block px-2 py-0.5 text-[10px] font-black uppercase tracking-widest rounded mb-1.5 text-white"
+                      style={{ background: "#E8192C" }}
+                    >
+                      -{featured.discount_percent}%
                     </span>
                   )}
-                  <span className="font-black text-3xl text-orange-400 drop-shadow-[0_0_8px_rgba(249,115,22,0.5)] leading-none" style={{fontFamily: 'var(--font-bc)'}}>
-                    {formatKokoInstallment((activeGame.final_price / 100) * rate)}
-                  </span>
+                  <p className="font-black text-white text-base sm:text-lg leading-tight truncate" style={{ fontFamily: "var(--font-bc)" }}>
+                    {featured.name}
+                  </p>
+                </div>
+                <div className="shrink-0 text-right">
+                  <p className="font-black text-lg sm:text-xl leading-none" style={{ color: "#FF5561", fontFamily: "var(--font-bc)" }}>
+                    {formatKokoInstallment((featured.final_price / 100) * rate)}
+                  </p>
                 </div>
               </div>
-
-              {activeGame.final_price > 0 && (
-                <div className="flex items-center gap-3 px-4 py-3 rounded-xl border border-white/10 bg-white/5 backdrop-blur-md w-fit">
-                  <img src="/koko.png" alt="Koko Pay" className="h-6 object-contain" />
-                  <div className="flex flex-col">
-                    <span className="text-[10px] font-bold text-gray-300 uppercase tracking-widest">3 Interest-Free Payments</span>
-                    <span className="text-xs font-black text-white uppercase tracking-wider" style={{fontFamily: 'var(--font-bc)'}}>
-                      Total: <span className="text-orange-400">{formatKokoTotal((activeGame.final_price / 100) * rate)}</span>
-                    </span>
-                  </div>
-                </div>
-              )}
             </div>
 
-            <div className="flex flex-wrap gap-4">
-              <Link href={`/game/${activeGame.id}`} className="bg-orange-500 hover:bg-orange-400 text-black font-black uppercase tracking-widest px-8 py-3.5 rounded-xl transition-all hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(249,115,22,0.3)] text-sm">
-                Get it Now
-              </Link>
-              <Link href={`/game/${activeGame.id}`} className="bg-white/10 hover:bg-white/20 text-white font-black uppercase tracking-widest px-8 py-3.5 rounded-xl border border-white/10 transition-all hover:scale-105 active:scale-95 text-sm backdrop-blur-sm">
-                View Details
-              </Link>
-            </div>
-          </div>
-        </div>
+            <div
+              className="absolute inset-0 rounded-2xl border-2 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity"
+              style={{ borderColor: "#E8192C" }}
+            />
+          </Link>
 
-        {/* Rotator Sidebar */}
-        <div className="lg:col-span-4 flex flex-col gap-3 relative">
-          {specials.map((g, idx) => {
-            const active = idx === activeIndex;
-            return (
-              <button
-                key={g.id}
-                onClick={() => { setActiveIndex(idx); setProgress(0); }}
-                className={`flex-1 flex flex-col justify-center w-full text-left rounded-2xl transition-all duration-300 relative overflow-hidden group/item cursor-pointer border ${active ? 'border-orange-500/50 bg-[#16161c]' : 'border-white/5 bg-[#0F0F13] hover:bg-[#16161c]'}`}
-                style={{ padding: "12px 16px" }}
-              >
-                <div className="flex items-center gap-4 relative z-10">
-                  <div className="relative w-24 h-14 rounded-lg overflow-hidden shrink-0 bg-black">
-                    <GamingImage src={g.large_capsule_image} alt={g.name} fill sizes="96px" className="object-cover transition-transform group-hover/item:scale-105" steamId={g.id} />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className={`font-black truncate mb-1 text-sm ${active ? 'text-white' : 'text-gray-400'}`} style={{fontFamily: 'var(--font-bc)'}}>
-                      {g.name}
-                    </p>
-                    <div className="flex items-center gap-2">
-                      <span className="text-black font-black px-1.5 py-0.5 rounded bg-orange-500 text-[10px]" style={{ fontFamily: "var(--font-bc)" }}>
-                        -{g.discount_percent}%
-                      </span>
-                      <span className="font-black text-orange-400 text-sm" style={{ fontFamily: "var(--font-bc)" }}>
+          {/* ── Slider row ──────────────────────────────────────────────── */}
+          <div className="relative">
+
+            {/* Prev button */}
+            <button
+              onClick={slidePrev}
+              disabled={sliderStart === 0}
+              aria-label="Previous games"
+              className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-3 z-20 w-7 h-7 rounded-full flex items-center justify-center transition-all cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
+              style={{
+                background: sliderStart === 0 ? "#1A1A1A" : "#E8192C",
+                border: "1px solid rgba(232,25,44,0.4)",
+                color: "#FFFFFF",
+                boxShadow: sliderStart === 0 ? "none" : "0 0 12px rgba(232,25,44,0.4)",
+              }}
+            >
+              <ChevronLeft />
+            </button>
+
+            {/* Track */}
+            <div ref={trackRef} className="grid grid-cols-3 gap-3 overflow-hidden">
+              {visibleSlides.map((g) => {
+                const realIndex = specials.indexOf(g);
+                return (
+                  <button
+                    key={g.id}
+                    onClick={() => setActiveIndex(realIndex)}
+                    className="relative rounded-xl overflow-hidden group text-left cursor-pointer"
+                    style={{ aspectRatio: "16/10" }}
+                  >
+                    <GamingImage
+                      src={g.large_capsule_image}
+                      alt={g.name}
+                      fill
+                      sizes="(max-width: 1024px) 33vw, 18vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-110"
+                      steamId={g.id}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+
+                    <div className="absolute bottom-0 left-0 right-0 p-2">
+                      <p className="text-white font-black text-[11px] leading-tight line-clamp-2" style={{ fontFamily: "var(--font-bc)" }}>
+                        {g.name}
+                      </p>
+                      <p className="font-black text-[11px] mt-0.5" style={{ color: "#FF5561", fontFamily: "var(--font-bc)" }}>
                         {formatKokoInstallment((g.final_price / 100) * rate)}
-                      </span>
+                      </p>
                     </div>
-                  </div>
-                </div>
-                
-                {/* Progress bar overlay */}
-                {active && (
-                  <div className="absolute bottom-0 left-0 h-1 bg-orange-500 transition-all duration-75 shadow-[0_0_10px_rgba(249,115,22,0.8)]" style={{ width: `${progress}%` }} />
-                )}
-              </button>
-            );
-          })}
-        </div>
 
+                    {/* Hover border */}
+                    <div
+                      className="absolute inset-0 rounded-xl border pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity"
+                      style={{ borderColor: "rgba(232,25,44,0.6)" }}
+                    />
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Next button */}
+            <button
+              onClick={slideNext}
+              disabled={sliderStart >= maxStart}
+              aria-label="Next games"
+              className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-3 z-20 w-7 h-7 rounded-full flex items-center justify-center transition-all cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
+              style={{
+                background: sliderStart >= maxStart ? "#1A1A1A" : "#E8192C",
+                border: "1px solid rgba(232,25,44,0.4)",
+                color: "#FFFFFF",
+                boxShadow: sliderStart >= maxStart ? "none" : "0 0 12px rgba(232,25,44,0.4)",
+              }}
+            >
+              <ChevronRight />
+            </button>
+
+            {/* Dot indicators */}
+            {sliderItems.length > VISIBLE && (
+              <div className="flex items-center justify-center gap-1.5 mt-2.5">
+                {Array.from({ length: maxStart + 1 }).map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setSliderStart(i)}
+                    className="rounded-full transition-all cursor-pointer"
+                    style={{
+                      width: sliderStart === i ? 16 : 6,
+                      height: 6,
+                      background: sliderStart === i ? "#E8192C" : "#3A3A3A",
+                    }}
+                    aria-label={`Go to slide ${i + 1}`}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+
+        </div>
       </div>
     </section>
   );

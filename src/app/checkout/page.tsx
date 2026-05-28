@@ -337,27 +337,27 @@ export default function CheckoutPage() {
   };
 
   const CARD = {
-    background: "linear-gradient(160deg,#0d0d10,#080809)",
+    background: "linear-gradient(160deg,#0A0A0A,#0A0A0A)",
     border: "1px solid rgba(255,255,255,0.05)",
     borderRadius: 16,
   } as const;
 
   if (validating) {
     return (
-      <div style={{ minHeight: "100vh", backgroundColor: "#070709" }}>
+      <div style={{ minHeight: "100vh", backgroundColor: "#0A0A0A" }}>
         <Navbar />
         <main className="max-w-5xl mx-auto px-4 py-24 flex flex-col items-center justify-center gap-6">
           <div className="relative w-80 p-6 rounded-2xl overflow-hidden"
             style={{
-              background: "linear-gradient(160deg,#0d0d10,#080809)",
-              border: "1px solid rgba(244,255,0,0.15)",
-              boxShadow: "0 0 35px rgba(244,255,0,0.03)",
+              background: "linear-gradient(160deg,#0A0A0A,#0A0A0A)",
+              border: "1px solid rgba(232,25,44,0.15)",
+              boxShadow: "0 0 35px rgba(232,25,44,0.03)",
             }}
           >
             {/* Top scanning accent */}
             <div className="absolute top-0 left-0 right-0 h-[2px]" 
               style={{
-                background: "linear-gradient(90deg,transparent,#f4ff00,transparent)",
+                background: "linear-gradient(90deg,transparent,#E8192C,transparent)",
               }} 
             />
 
@@ -371,12 +371,12 @@ export default function CheckoutPage() {
               {/* Glowing core */}
               <div className="relative mx-auto w-12 h-12 flex items-center justify-center">
                 <div className="absolute inset-0 rounded-full border border-dashed border-cyan-500/30 animate-spin" />
-                <div className="absolute inset-2 rounded-full border border-yellow-400/20" />
-                <div className="w-2 h-2 rounded-full bg-[#f4ff00] blur-[2px] animate-pulse" />
+                <div className="absolute inset-2 rounded-full border border-[#E8192C]/20" />
+                <div className="w-2 h-2 rounded-full bg-[#E8192C] blur-[2px] animate-pulse" />
               </div>
 
               <div className="space-y-1.5 mt-2">
-                <p className="text-[11px] font-black uppercase tracking-[0.18em]" style={{ color: "#f4ff00", fontFamily: "var(--font-bc)" }}>
+                <p className="text-[11px] font-black uppercase tracking-[0.18em]" style={{ color: "#E8192C", fontFamily: "var(--font-bc)" }}>
                   VERIFYING LATEST PRICES
                 </p>
                 <p className="text-[9px] uppercase tracking-widest text-gray-400 font-bold" style={{ fontFamily: "var(--font-barlow)" }}>
@@ -393,23 +393,23 @@ export default function CheckoutPage() {
 
   if (validationError) {
     return (
-      <div style={{ minHeight: "100vh", backgroundColor: "#070709" }}>
+      <div style={{ minHeight: "100vh", backgroundColor: "#0A0A0A" }}>
         <Navbar />
         <main className="max-w-5xl mx-auto px-4 py-24 flex flex-col items-center justify-center gap-6">
           <div className="max-w-md w-full p-6 rounded-2xl overflow-hidden text-center space-y-5 relative"
             style={{
-              background: "linear-gradient(160deg,#0d0d10,#080809)",
-              border: "1px solid rgba(239,68,68,0.25)",
-              boxShadow: "0 0 35px rgba(239,68,68,0.04)",
+              background: "linear-gradient(160deg,#0A0A0A,#0A0A0A)",
+              border: "1px solid rgba(232,25,44,0.25)",
+              boxShadow: "0 0 35px rgba(232,25,44,0.04)",
             }}
           >
             {/* Top red accent */}
-            <div className="absolute top-0 left-0 right-0 h-[2px] bg-red-500" />
+            <div className="absolute top-0 left-0 right-0 h-[2px] bg-[#E8192C]" />
 
             <div className="text-4xl">⚠️</div>
             
             <div className="space-y-1.5">
-              <h2 className="text-sm font-black uppercase tracking-[0.15em] text-red-400" style={{ fontFamily: "var(--font-bc)" }}>
+              <h2 className="text-sm font-black uppercase tracking-[0.15em] text-[#FF5561]" style={{ fontFamily: "var(--font-bc)" }}>
                 VERIFICATION FAILURE
               </h2>
               <p className="text-xs text-gray-400 leading-relaxed font-semibold">
@@ -420,7 +420,7 @@ export default function CheckoutPage() {
             <div className="flex gap-4 justify-center pt-2">
               <button
                 onClick={() => validateCart(cart)}
-                className="px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest bg-red-500/10 text-red-400 hover:bg-red-500/20 transition-all border border-red-500/30 cursor-pointer"
+                className="px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest bg-[#E8192C]/10 text-[#FF5561] hover:bg-[#E8192C]/20 transition-all border border-[#E8192C]/30 cursor-pointer"
                 style={{ fontFamily: "var(--font-bc)" }}
               >
                 RETRY SCAN
@@ -441,22 +441,18 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div style={{ minHeight: "100vh", backgroundColor: "#070709" }}>
+    <div style={{ minHeight: "100vh", backgroundColor: "#0A0A0A" }}>
       <Navbar />
 
       <main className="max-w-5xl mx-auto px-4 py-12">
         {/* Header */}
         <div className="flex items-center gap-3 mb-10">
-          <div className="relative w-0.5 h-6 rounded-full shrink-0">
-            <div className="absolute inset-0 rounded-full" style={{ background: "linear-gradient(180deg,#f4ff00,rgba(244,255,0,0.15))" }} />
-            <div className="absolute inset-0 rounded-full blur-sm" style={{ background: "#f4ff00", opacity: 0.5 }} />
-          </div>
-          <span className="font-black" style={{ fontFamily: "var(--font-bc)", color: "rgba(244,255,0,0.45)", fontSize: "0.8rem", letterSpacing: "0.1em" }}>//</span>
+          <span className="font-black" style={{ fontFamily: "var(--font-bc)", color: "rgba(232,25,44,0.45)", fontSize: "0.8rem", letterSpacing: "0.1em" }}>//</span>
           <h1 className="font-black uppercase tracking-[0.08em] text-white" style={{ fontFamily: "var(--font-bc)", fontSize: "1.5rem" }}>
             CHECKOUT
           </h1>
-          <div style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(244,255,0,0.4),rgba(0,200,255,0.15),transparent)" }} />
-          <Link href="/" className="text-xs font-black uppercase tracking-widest" style={{ fontFamily: "var(--font-bc)", color: "rgba(244,255,0,0.3)" }}>
+          <div style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(232,25,44,0.4),rgba(232,25,44,0.08),transparent)" }} />
+          <Link href="/" className="text-xs font-black uppercase tracking-widest" style={{ fontFamily: "var(--font-bc)", color: "rgba(232,25,44,0.3)" }}>
             ← STORE
           </Link>
         </div>
@@ -467,7 +463,7 @@ export default function CheckoutPage() {
             style={{
               background: "rgba(0, 200, 255, 0.04)",
               border: "1px solid rgba(0, 200, 255, 0.25)",
-              color: "#00c8ff",
+              color: "#FF5561",
               fontFamily: "var(--font-bc)",
             }}
           >
@@ -488,7 +484,7 @@ export default function CheckoutPage() {
         {cart.length === 0 && !submitted ? (
           <div className="flex flex-col items-center justify-center py-24 gap-5">
             <div className="text-5xl" style={{ filter: "grayscale(1) opacity(0.3)" }}>🎮</div>
-            <p className="font-black uppercase tracking-widest text-gray-600" style={{ fontFamily: "var(--font-bc)" }}>
+            <p className="font-black uppercase tracking-widest text-[#525252]" style={{ fontFamily: "var(--font-bc)" }}>
               YOUR DECK IS EMPTY
             </p>
             <Link href="/" className="btn-epic px-8 py-3 rounded-xl text-sm font-black uppercase tracking-widest" style={{ fontFamily: "var(--font-bc)" }}>
@@ -503,7 +499,7 @@ export default function CheckoutPage() {
             <p className="font-black uppercase tracking-widest text-green-400 text-lg" style={{ fontFamily: "var(--font-bc)" }}>
               ORDER TRANSMITTED
             </p>
-            <p className="text-gray-600 text-sm text-center max-w-sm">
+            <p className="text-[#525252] text-sm text-center max-w-sm">
               Your order has been sent via WhatsApp. Our team will confirm and process your payment shortly.
             </p>
             <Link href="/" className="btn-epic px-8 py-3 rounded-xl text-sm font-black uppercase tracking-widest mt-2" style={{ fontFamily: "var(--font-bc)" }}>
@@ -518,9 +514,9 @@ export default function CheckoutPage() {
 
               {/* Cart items */}
               <div style={CARD} className="overflow-hidden">
-                <div className="h-[2px]" style={{ background: "linear-gradient(90deg,transparent,#f4ff00 30%,#00c8ff 70%,transparent)" }} />
+                <div className="h-[2px]" style={{ background: "linear-gradient(90deg,transparent,#E8192C 30%,#FF5561 70%,transparent)" }} />
                 <div className="p-5 space-y-1">
-                  <p className="text-xs font-black uppercase tracking-[0.1em] mb-4" style={{ color: "rgba(244,255,0,0.6)", fontFamily: "var(--font-bc)" }}>
+                  <p className="text-xs font-black uppercase tracking-[0.1em] mb-4" style={{ color: "rgba(232,25,44,0.6)", fontFamily: "var(--font-bc)" }}>
                     ORDER ITEMS — {cart.length}
                   </p>
                   {cart.map((item) => (
@@ -530,11 +526,11 @@ export default function CheckoutPage() {
                       </div>
                       <div className="flex-1 min-w-0">
                         <p className="text-white text-sm font-bold truncate">{item.name}</p>
-                        <p className="text-xs mt-0.5" style={{ color: "#f4ff00" }}>{item.priceFormatted}<span className="text-gray-700">/installment</span></p>
+                        <p className="text-xs mt-0.5" style={{ color: "#E8192C" }}>{item.priceFormatted}<span className="text-gray-700">/installment</span></p>
                       </div>
                       <button
                         onClick={() => removeItem(item.id)}
-                        className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition-colors hover:bg-red-500/10 cursor-pointer"
+                        className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition-colors hover:bg-[#E8192C]/10 cursor-pointer"
                         style={{ border: "1px solid rgba(255,255,255,0.07)", color: "rgba(255,255,255,0.25)" }}
                         title="Remove"
                       >
@@ -547,9 +543,9 @@ export default function CheckoutPage() {
 
               {/* Contact form */}
               <form onSubmit={(e) => e.preventDefault()} style={CARD} className="overflow-hidden">
-                <div className="h-[2px]" style={{ background: "linear-gradient(90deg,transparent,#00c8ff 40%,#f4ff00 70%,transparent)" }} />
+                <div className="h-[2px]" style={{ background: "linear-gradient(90deg,transparent,#FF5561 40%,#E8192C 70%,transparent)" }} />
                 <div className="p-5 space-y-4">
-                  <p className="text-xs font-black uppercase tracking-[0.1em] mb-1" style={{ color: "rgba(0,200,255,0.8)", fontFamily: "var(--font-bc)" }}>
+                  <p className="text-xs font-black uppercase tracking-[0.1em] mb-1" style={{ color: "rgba(232,25,44,0.8)", fontFamily: "var(--font-bc)" }}>
                     CONTACT DETAILS
                   </p>
 
@@ -559,8 +555,8 @@ export default function CheckoutPage() {
                     { label: "EMAIL ADDRESS", key: "email", val: email, set: setEmail, type: "email", required: false, placeholder: "you@example.com" },
                   ].map(({ label, key, val, set, type, required, placeholder }) => (
                     <div key={key} className="space-y-1.5">
-                      <label className="text-xs font-black uppercase tracking-[0.08em]" style={{ color: "rgba(244,255,0,0.5)", fontFamily: "var(--font-bc)" }}>
-                        {label}{required && <span style={{ color: "#f4ff00" }}> *</span>}
+                      <label className="text-xs font-black uppercase tracking-[0.08em]" style={{ color: "rgba(232,25,44,0.5)", fontFamily: "var(--font-bc)" }}>
+                        {label}{required && <span style={{ color: "#E8192C" }}> *</span>}
                       </label>
                       <input
                         type={type}
@@ -574,14 +570,14 @@ export default function CheckoutPage() {
                           border: "1px solid rgba(255,255,255,0.08)",
                           fontFamily: "var(--font-barlow)",
                         }}
-                        onFocus={(e) => { e.currentTarget.style.border = "1px solid rgba(244,255,0,0.35)"; e.currentTarget.style.boxShadow = "0 0 0 1px rgba(244,255,0,0.1)"; }}
+                        onFocus={(e) => { e.currentTarget.style.border = "1px solid rgba(232,25,44,0.35)"; e.currentTarget.style.boxShadow = "0 0 0 1px rgba(232,25,44,0.1)"; }}
                         onBlur={(e) => { e.currentTarget.style.border = "1px solid rgba(255,255,255,0.08)"; e.currentTarget.style.boxShadow = "none"; }}
                       />
                     </div>
                   ))}
 
                   {kokoError && (
-                    <div className="p-3 rounded-xl border border-red-500/25 bg-red-500/5 text-red-400 text-xs font-semibold leading-relaxed">
+                    <div className="p-3 rounded-xl border border-red-500/25 bg-[#E8192C]/5 text-[#FF5561] text-xs font-semibold leading-relaxed">
                       ⚠️ {kokoError}
                     </div>
                   )}
@@ -591,7 +587,7 @@ export default function CheckoutPage() {
                       type="button"
                       disabled={initiatingKoko || cart.length === 0}
                       onClick={handleKokoCheckout}
-                      className="w-full py-4 rounded-xl font-black uppercase tracking-widest text-sm flex items-center justify-center gap-2.5 transition-all cursor-pointer bg-yellow-400 text-black hover:bg-yellow-300 shadow-[0_0_25px_rgba(244,255,0,0.18)] disabled:opacity-50 disabled:pointer-events-none"
+                      className="w-full py-4 rounded-xl font-black uppercase tracking-widest text-sm flex items-center justify-center gap-2.5 transition-all cursor-pointer bg-[#E8192C] text-black hover:bg-[#C4112A] shadow-[0_0_25px_rgba(232,25,44,0.18)] disabled:opacity-50 disabled:pointer-events-none"
                       style={{
                         fontFamily: "var(--font-bc)",
                       }}
@@ -620,15 +616,15 @@ export default function CheckoutPage() {
                     </button>
 
                     {isDevMode && (
-                      <div className="pt-4 border-t border-yellow-400/10 mt-4 space-y-2">
-                        <p className="text-[10px] text-yellow-400/50 font-black uppercase tracking-widest text-center" style={{ fontFamily: "var(--font-bc)" }}>
+                      <div className="pt-4 border-t border-[#E8192C]/10 mt-4 space-y-2">
+                        <p className="text-[10px] text-[#E8192C]/50 font-black uppercase tracking-widest text-center" style={{ fontFamily: "var(--font-bc)" }}>
                           🛠️ Sandbox Developer Tool
                         </p>
                         <button
                           type="button"
                           disabled={initiatingKoko || cart.length === 0}
                           onClick={handleMockKokoSuccess}
-                          className="w-full py-3 rounded-xl font-black uppercase tracking-widest text-xs flex items-center justify-center gap-2 transition-all cursor-pointer bg-yellow-400/5 border border-yellow-400/20 text-yellow-400 hover:bg-yellow-400/15 disabled:opacity-50"
+                          className="w-full py-3 rounded-xl font-black uppercase tracking-widest text-xs flex items-center justify-center gap-2 transition-all cursor-pointer bg-[#E8192C]/5 border border-[#E8192C]/20 text-[#E8192C] hover:bg-[#E8192C]/15 disabled:opacity-50"
                           style={{
                             fontFamily: "var(--font-bc)",
                           }}
@@ -644,10 +640,10 @@ export default function CheckoutPage() {
 
             {/* ── RIGHT: Order summary ── */}
             <div className="lg:sticky lg:top-20 space-y-4">
-              <div style={{ ...CARD, border: "1px solid rgba(244,255,0,0.15)", boxShadow: "0 0 30px rgba(244,255,0,0.04)" }} className="overflow-hidden">
-                <div className="h-[2px]" style={{ background: "linear-gradient(90deg,transparent,#f4ff00 30%,#00c8ff 70%,transparent)" }} />
+              <div style={{ ...CARD, border: "1px solid rgba(232,25,44,0.15)", boxShadow: "0 0 30px rgba(232,25,44,0.04)" }} className="overflow-hidden">
+                <div className="h-[2px]" style={{ background: "linear-gradient(90deg,transparent,#E8192C 30%,#FF5561 70%,transparent)" }} />
                 <div className="p-5 space-y-5">
-                  <p className="text-xs font-black uppercase tracking-[0.1em]" style={{ color: "rgba(244,255,0,0.6)", fontFamily: "var(--font-bc)" }}>
+                  <p className="text-xs font-black uppercase tracking-[0.1em]" style={{ color: "rgba(232,25,44,0.6)", fontFamily: "var(--font-bc)" }}>
                     ORDER SUMMARY
                   </p>
 
@@ -659,30 +655,30 @@ export default function CheckoutPage() {
                       { label: "KOKO GATEWAY (14%)", val: fmt(gatewayFeeTotal), dim: true },
                     ].map(({ label, val, dim }) => (
                       <div key={label} className="flex items-center justify-between">
-                        <span className="text-xs font-black uppercase tracking-[0.06em]" style={{ color: dim ? "rgba(255,255,255,0.25)" : "rgba(244,255,0,0.8)", fontFamily: "var(--font-bc)" }}>{label}</span>
-                        <span className="text-xs font-bold" style={{ color: dim ? "rgba(255,255,255,0.4)" : "#f4ff00" }}>{val}</span>
+                        <span className="text-xs font-black uppercase tracking-[0.06em]" style={{ color: dim ? "rgba(255,255,255,0.25)" : "rgba(232,25,44,0.8)", fontFamily: "var(--font-bc)" }}>{label}</span>
+                        <span className="text-xs font-bold" style={{ color: dim ? "rgba(255,255,255,0.4)" : "#E8192C" }}>{val}</span>
                       </div>
                     ))}
                   </div>
 
-                  <div className="h-px" style={{ background: "linear-gradient(90deg,rgba(244,255,0,0.3),rgba(0,200,255,0.15),transparent)" }} />
+                  <div className="h-px" style={{ background: "linear-gradient(90deg,rgba(232,25,44,0.3),rgba(232,25,44,0.08),transparent)" }} />
 
                   {/* Grand total */}
                   <div>
                     <div className="flex items-end justify-between mb-1">
-                      <span className="text-xs font-black uppercase tracking-[0.06em]" style={{ color: "rgba(244,255,0,0.6)", fontFamily: "var(--font-bc)" }}>GRAND TOTAL</span>
-                      <span className="font-black text-2xl" style={{ fontFamily: "var(--font-bc)", color: "#f4ff00", filter: "drop-shadow(0 0 8px rgba(244,255,0,0.4))" }}>{fmt(grandTotal)}</span>
+                      <span className="text-xs font-black uppercase tracking-[0.06em]" style={{ color: "rgba(232,25,44,0.6)", fontFamily: "var(--font-bc)" }}>GRAND TOTAL</span>
+                      <span className="font-black text-2xl" style={{ fontFamily: "var(--font-bc)", color: "#E8192C", filter: "drop-shadow(0 0 8px rgba(232,25,44,0.4))" }}>{fmt(grandTotal)}</span>
                     </div>
 
                     {/* Koko installment card */}
                     <div className="mt-4 p-4 rounded-xl relative overflow-hidden"
-                      style={{ background: "linear-gradient(135deg,rgba(167,139,250,0.15),rgba(6,182,212,0.05))", border: "1px solid rgba(167,139,250,0.35)" }}>
-                      <div className="absolute -right-4 -bottom-4 w-16 h-16 rounded-full blur-xl opacity-20 pointer-events-none" style={{ background: "#7c3aed" }} />
+                      style={{ background: "linear-gradient(135deg,rgba(232,25,44,0.15),rgba(6,182,212,0.05))", border: "1px solid rgba(232,25,44,0.35)" }}>
+                      <div className="absolute -right-4 -bottom-4 w-16 h-16 rounded-full blur-xl opacity-20 pointer-events-none" style={{ background: "#E8192C" }} />
                       <div className="flex items-center gap-2.5 mb-2">
                         <img src="/koko.png" alt="Koko" className="h-5 object-contain" />
-                        <span className="font-black text-purple-200 text-xs uppercase tracking-wide" style={{ fontFamily: "var(--font-bc)" }}>3 Interest-Free Installments</span>
+                        <span className="font-black text-[#FFA3A9] text-xs uppercase tracking-wide" style={{ fontFamily: "var(--font-bc)" }}>3 Interest-Free Installments</span>
                       </div>
-                      <p className="font-black text-xl" style={{ fontFamily: "var(--font-bc)", color: "#f4ff00" }}>{fmt(installment)}</p>
+                      <p className="font-black text-xl" style={{ fontFamily: "var(--font-bc)", color: "#E8192C" }}>{fmt(installment)}</p>
                       <p className="text-gray-500 text-xs mt-0.5">per month × 3</p>
                     </div>
                   </div>

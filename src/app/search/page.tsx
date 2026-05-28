@@ -8,7 +8,7 @@ export default async function SearchPage() {
   const rate = await getExchangeRate();
 
   return (
-    <div className="min-h-screen bg-[#0f1117] flex flex-col justify-between">
+    <div className="min-h-screen bg-[#111111] flex flex-col justify-between">
       <div>
         <Navbar />
         <Suspense fallback={

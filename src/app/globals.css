@@ -1,13 +1,45 @@
 @import "tailwindcss";
 
-/* ── Design Tokens ──────────────────────────────────────────────────────── */
+/* ── GameVault.lk Design Tokens ──────────────────────────────────────────── */
 :root {
-  --color-bg-base:     #070709;
-  --color-bg-surface:  #0F0F13;
-  --color-primary:     #4F46E5;
-  --color-secondary:   #818CF8;
-  --color-cta-urgency: #F97316;
-  --color-text-main:   #E2E8F0;
+  /* ── Backgrounds ────────────────────── */
+  --gv-bg-base:        #0A0A0A;
+  --gv-bg-surface:     #111111;
+  --gv-bg-elevated:    #1A1A1A;
+  --gv-bg-overlay:     #2A2A2A;
+
+  /* ── Brand Red ──────────────────────── */
+  --gv-accent:         #E8192C;
+  --gv-accent-hover:   #C4112A;
+  --gv-price:          #FF5561;
+  --gv-badge-bg:       rgba(232,25,44,0.10);
+  --gv-badge-border:   rgba(232,25,44,0.33);
+
+  /* ── Typography ─────────────────────── */
+  --gv-text-primary:   #FFFFFF;
+  --gv-text-secondary: #A8A8A8;
+  --gv-text-disabled:  #525252;
+  --gv-text-accent:    #E8192C;
+  --gv-text-strike:    #525252;
+
+  /* ── Borders ────────────────────────── */
+  --gv-border:         #3A3A3A;
+  --gv-border-hover:   #525252;
+  --gv-border-accent:  #E8192C;
+
+  /* ── Rank Badges ────────────────────── */
+  --gv-rank-1:         #E8192C;
+  --gv-rank-2:         #9E0D22;
+  --gv-rank-3:         #580511;
+  --gv-rank-rest:      #2A2A2A;
+
+  /* ── Legacy aliases (for backwards compat in inline styles) ── */
+  --color-bg-base:     #0A0A0A;
+  --color-bg-surface:  #111111;
+  --color-primary:     #E8192C;
+  --color-secondary:   #A8A8A8;
+  --color-cta-urgency: #E8192C;
+  --color-text-main:   #FFFFFF;
 }
 
 /* ── Fonts ─────────────────────────────────────────────────────────────── */
@@ -20,8 +52,8 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 body {
-  background-color: var(--color-bg-base);
-  color: var(--color-text-main);
+  background-color: var(--gv-bg-base);
+  color: var(--gv-text-primary);
   font-family: var(--font-barlow), system-ui, sans-serif;
   font-size: 16px;
   line-height: 1.6;
@@ -32,7 +64,7 @@ body {
     radial-gradient(1px 1px at 40% 80%, rgba(255,255,255,0.025) 0%, transparent 100%);
 }
 
-/* Ambient glow layer — battle royale indigo/orange palette */
+/* Ambient glow layer — GameVault red palette */
 body::before {
   content: '';
   position: fixed;
@@ -40,10 +72,10 @@ body::before {
   pointer-events: none;
   z-index: 0;
   background:
-    radial-gradient(ellipse 80% 40% at 15% 0%,   rgba(79,70,229,0.18) 0%, transparent 100%),
-    radial-gradient(ellipse 60% 35% at 85% 5%,   rgba(249,115,22,0.08) 0%, transparent 100%),
-    radial-gradient(ellipse 50% 30% at 50% 100%,  rgba(79,70,229,0.12) 0%, transparent 100%),
-    radial-gradient(ellipse 40% 25% at 90% 90%,   rgba(129,140,248,0.06) 0%, transparent 100%);
+    radial-gradient(ellipse 80% 40% at 15% 0%,   rgba(232,25,44,0.12) 0%, transparent 100%),
+    radial-gradient(ellipse 60% 35% at 85% 5%,   rgba(196,17,42,0.06) 0%, transparent 100%),
+    radial-gradient(ellipse 50% 30% at 50% 100%,  rgba(232,25,44,0.08) 0%, transparent 100%),
+    radial-gradient(ellipse 40% 25% at 90% 90%,   rgba(255,85,97,0.04) 0%, transparent 100%);
 }
 
 /* ── Scrollbar ──────────────────────────────────────────────────────────── */
@@ -51,23 +83,23 @@ body::before {
 .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
 
 ::-webkit-scrollbar { width: 2px; }
-::-webkit-scrollbar-track { background: var(--color-bg-base); }
-::-webkit-scrollbar-thumb { background: var(--color-cta-urgency); border-radius: 2px; }
+::-webkit-scrollbar-track { background: var(--gv-bg-base); }
+::-webkit-scrollbar-thumb { background: var(--gv-accent); border-radius: 2px; }
 
 /* ── Keyframes ──────────────────────────────────────────────────────────── */
 @keyframes glow-pulse {
-  0%,100% { box-shadow: 0 0 20px rgba(249,115,22,0.4), 0 0 40px rgba(249,115,22,0.1); }
-  50%      { box-shadow: 0 0 35px rgba(249,115,22,0.7), 0 0 70px rgba(249,115,22,0.2); }
+  0%,100% { box-shadow: 0 0 20px rgba(232,25,44,0.4), 0 0 40px rgba(232,25,44,0.1); }
+  50%      { box-shadow: 0 0 35px rgba(232,25,44,0.7), 0 0 70px rgba(232,25,44,0.2); }
 }
 
 @keyframes glow-indigo {
-  0%,100% { box-shadow: 0 0 15px rgba(79,70,229,0.5); }
-  50%      { box-shadow: 0 0 30px rgba(79,70,229,0.9); }
+  0%,100% { box-shadow: 0 0 15px rgba(232,25,44,0.5); }
+  50%      { box-shadow: 0 0 30px rgba(232,25,44,0.9); }
 }
 
 @keyframes glow-cyan {
-  0%,100% { box-shadow: 0 0 15px rgba(129,140,248,0.5); }
-  50%      { box-shadow: 0 0 30px rgba(129,140,248,0.9); }
+  0%,100% { box-shadow: 0 0 15px rgba(255,85,97,0.5); }
+  50%      { box-shadow: 0 0 30px rgba(255,85,97,0.9); }
 }
 
 @keyframes float {
@@ -128,25 +160,25 @@ body::before {
 
 /* Gradient headings */
 .text-gradient-royale {
-  background: linear-gradient(120deg, #fff 0%, #818CF8 45%, #F97316 100%);
+  background: linear-gradient(120deg, #fff 0%, #FF5561 45%, #E8192C 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 .text-gradient-purple {
-  background: linear-gradient(120deg, #fff 0%, #818CF8 50%, #F97316 100%);
+  background: linear-gradient(120deg, #fff 0%, #FF5561 50%, #E8192C 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 .text-gradient-gold {
-  background: linear-gradient(120deg, #fbbf24 0%, #f59e0b 50%, #fcd34d 100%);
+  background: linear-gradient(120deg, #FF5561 0%, #E8192C 50%, #FF5561 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 .text-gradient-pink {
-  background: linear-gradient(120deg, #f472b6 0%, #a855f7 100%);
+  background: linear-gradient(120deg, #FF5561 0%, #E8192C 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -156,7 +188,7 @@ body::before {
 .card-epic,
 .card-royale {
   position: relative;
-  background: #0F0F13;
+  background: #111111;
   border: 1px solid rgba(255,255,255,0.08);
   border-radius: 16px;
   overflow: hidden;
@@ -194,16 +226,16 @@ body::before {
 .card-royale:hover .cp-card-tl,
 .card-royale:hover .cp-card-br { opacity: 1; }
 
-/* Premium/sale rarity — gold/orange variant */
+/* Premium/sale rarity — red variant */
 .card-epic.card-premium,
 .card-royale.card-premium {
-  border-color: rgba(249,115,22,0.4);
-  box-shadow: 0 4px 24px rgba(249,115,22,0.15);
+  border-color: rgba(232,25,44,0.4);
+  box-shadow: 0 4px 24px rgba(232,25,44,0.15);
 }
 .card-epic.card-premium:hover,
 .card-royale.card-premium:hover {
-  border-color: var(--color-cta-urgency);
-  box-shadow: 0 12px 40px rgba(249,115,22,0.25);
+  border-color: var(--gv-accent);
+  box-shadow: 0 12px 40px rgba(232,25,44,0.25);
 }
 
 /* ── Battle Pass CTA Button ─────────────────────────────────────────────── */
@@ -213,8 +245,8 @@ body::before {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: var(--color-cta-urgency);
-  border: 4px solid #C2410C;
+  background: var(--gv-accent);
+  border: 4px solid #C4112A;
   color: #FFFFFF;
   font-family: var(--font-bc), sans-serif;
   font-size: 1.125rem;
@@ -222,7 +254,7 @@ body::before {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   border-radius: 12px;
-  box-shadow: 0 6px 0 #9A3412, 0 10px 20px rgba(249,115,22,0.4);
+  box-shadow: 0 6px 0 #9E0D22, 0 10px 20px rgba(232,25,44,0.4);
   transition: transform 150ms ease, box-shadow 150ms ease;
   cursor: pointer;
   overflow: hidden;
@@ -241,29 +273,29 @@ body::before {
 }
 .btn-epic:hover,
 .btn-epic-royale:hover {
-  box-shadow: 0 8px 0 #9A3412, 0 14px 28px rgba(249,115,22,0.5);
+  box-shadow: 0 8px 0 #9E0D22, 0 14px 28px rgba(232,25,44,0.5);
   transform: translateY(-2px);
 }
 .btn-epic:active,
 .btn-epic-royale:active {
   transform: translateY(6px) scale(0.95);
-  box-shadow: 0 0 0 #9A3412, 0 4px 10px rgba(249,115,22,0.4);
+  box-shadow: 0 0 0 #9E0D22, 0 4px 10px rgba(232,25,44,0.4);
 }
 .btn-epic:focus-visible,
 .btn-epic-royale:focus-visible {
-  outline: 2px solid var(--color-secondary);
+  outline: 2px solid var(--gv-price);
   outline-offset: 3px;
 }
 
-/* Indigo outlined secondary button */
+/* Outlined secondary button */
 .btn-cp-outline {
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: 8px;
   background: transparent;
-  border: 2px solid var(--color-primary);
-  color: var(--color-secondary);
+  border: 2px solid var(--gv-accent);
+  color: var(--gv-price);
   font-family: var(--font-bc), sans-serif;
   font-weight: 900;
   font-size: 1rem;
@@ -277,28 +309,28 @@ body::before {
   padding: 10px 24px;
 }
 .btn-cp-outline:hover {
-  background: rgba(79,70,229,0.12);
-  border-color: var(--color-secondary);
-  box-shadow: 0 0 20px rgba(79,70,229,0.25);
+  background: rgba(232,25,44,0.12);
+  border-color: var(--gv-price);
+  box-shadow: 0 0 20px rgba(232,25,44,0.25);
 }
 .btn-cp-outline:active { transform: scale(0.97); }
 .btn-cp-outline:focus-visible {
-  outline: 2px solid var(--color-secondary);
+  outline: 2px solid var(--gv-price);
   outline-offset: 3px;
 }
 
 .btn-epic-red {
-  background: linear-gradient(135deg, #dc2626 0%, #9f1239 50%, #dc2626 100%);
-  border-color: rgba(239,68,68,0.5);
+  background: linear-gradient(135deg, #E8192C 0%, #9E0D22 50%, #E8192C 100%);
+  border-color: rgba(232,25,44,0.5);
   color: white;
 }
 .btn-epic-red:hover {
-  box-shadow: 0 0 30px rgba(220,38,38,0.65);
+  box-shadow: 0 0 30px rgba(232,25,44,0.65);
 }
 
 /* ── Label style ────────────────────────────────────────────────────────── */
 .cp-label {
-  color: rgba(129,140,248,0.8);
+  color: rgba(168,168,168,0.8);
   font-family: var(--font-bc), sans-serif;
   font-size: 10px;
   letter-spacing: 0.18em;
@@ -313,11 +345,11 @@ body::before {
 }
 .cp-corner-tl::before {
   content: ''; position: absolute; top: 0; left: 0;
-  width: 100%; height: 1.5px; background: var(--color-cta-urgency);
+  width: 100%; height: 1.5px; background: var(--gv-accent);
 }
 .cp-corner-tl::after {
   content: ''; position: absolute; top: 0; left: 0;
-  width: 1.5px; height: 100%; background: var(--color-cta-urgency);
+  width: 1.5px; height: 100%; background: var(--gv-accent);
 }
 .cp-corner-br {
   position: absolute; bottom: 6px; right: 6px;
@@ -326,18 +358,18 @@ body::before {
 }
 .cp-corner-br::before {
   content: ''; position: absolute; bottom: 0; right: 0;
-  width: 100%; height: 1.5px; background: var(--color-cta-urgency);
+  width: 100%; height: 1.5px; background: var(--gv-accent);
 }
 .cp-corner-br::after {
   content: ''; position: absolute; bottom: 0; right: 0;
-  width: 1.5px; height: 100%; background: var(--color-cta-urgency);
+  width: 1.5px; height: 100%; background: var(--gv-accent);
 }
 
 /* ── Sawtooth divider ─────────────────────────────────────────────────── */
 .cp-teeth {
   width: 100%;
   height: 24px;
-  background: var(--color-bg-base);
+  background: var(--gv-bg-base);
   clip-path: polygon(
     0% 100%, 1.25% 0%, 2.5% 100%, 3.75% 0%, 5% 100%, 6.25% 0%, 7.5% 100%,
     8.75% 0%, 10% 100%, 11.25% 0%, 12.5% 100%, 13.75% 0%, 15% 100%, 16.25% 0%,
@@ -351,19 +383,19 @@ body::before {
 }
 
 /* ── Game detail page hover classes ─────────────────────────────────────── */
-.gd-review:hover  { border-color: rgba(79,70,229,0.35) !important; }
+.gd-review:hover  { border-color: rgba(232,25,44,0.35) !important; }
 .gd-news          { transition: transform 0.2s ease, border-color 0.2s ease; }
-.gd-news:hover    { border-color: rgba(79,70,229,0.5) !important; transform: translateX(5px); }
+.gd-news:hover    { border-color: rgba(232,25,44,0.5) !important; transform: translateX(5px); }
 .gd-screenshot    { transition: border-color 0.2s ease; }
-.gd-screenshot:hover { border-color: rgba(249,115,22,0.45) !important; }
-.gd-genre:hover   { border-color: rgba(249,115,22,0.55) !important; background: rgba(249,115,22,0.12) !important; color: var(--color-cta-urgency) !important; }
+.gd-screenshot:hover { border-color: rgba(232,25,44,0.45) !important; }
+.gd-genre:hover   { border-color: rgba(232,25,44,0.55) !important; background: rgba(232,25,44,0.12) !important; color: var(--gv-accent) !important; }
 .gd-wishlist      { transition: border-color 0.2s, color 0.2s; }
-.gd-wishlist:hover { border-color: rgba(249,115,22,0.35) !important; color: var(--color-cta-urgency) !important; }
+.gd-wishlist:hover { border-color: rgba(232,25,44,0.35) !important; color: var(--gv-accent) !important; }
 .gd-header-img:hover > .gd-header-overlay { opacity: 1; }
 
 /* Section header line */
 .section-line {
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, rgba(79,70,229,0.6) 0%, rgba(129,140,248,0.3) 40%, transparent 100%);
+  background: linear-gradient(90deg, rgba(232,25,44,0.6) 0%, rgba(255,85,97,0.3) 40%, transparent 100%);
 }

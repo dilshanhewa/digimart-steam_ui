@@ -15,9 +15,9 @@ function SuccessContent() {
   const isFailed = status === "FAILURE" || status === "FAILED" || status === "CANCELLED" || status === "CANCELED";
 
   const CARD = {
-    background: "linear-gradient(160deg,#0d0d10,#080809)",
-    border: isFailed ? "1px solid rgba(239,68,68,0.25)" : "1px solid rgba(244,255,0,0.18)",
-    boxShadow: isFailed ? "0 0 35px rgba(239,68,68,0.03)" : "0 0 35px rgba(244,255,0,0.03)",
+    background: "linear-gradient(160deg,#0A0A0A,#0A0A0A)",
+    border: isFailed ? "1px solid rgba(232,25,44,0.25)" : "1px solid rgba(232,25,44,0.18)",
+    boxShadow: isFailed ? "0 0 35px rgba(232,25,44,0.03)" : "0 0 35px rgba(232,25,44,0.03)",
     borderRadius: 24,
   } as const;
 
@@ -29,23 +29,23 @@ function SuccessContent() {
           className="absolute top-0 left-0 right-0 h-[2px]" 
           style={{
             background: isFailed 
-              ? "linear-gradient(90deg,transparent,#ef4444,transparent)" 
-              : "linear-gradient(90deg,transparent,#f4ff00,transparent)",
+              ? "linear-gradient(90deg,transparent,#E8192C,transparent)" 
+              : "linear-gradient(90deg,transparent,#E8192C,transparent)",
           }} 
         />
 
         {/* Status Indicator Icon */}
         <div className="relative mx-auto w-20 h-20 flex items-center justify-center rounded-full"
           style={{
-            background: isFailed ? "rgba(239,68,68,0.08)" : "rgba(244,255,0,0.06)",
-            border: isFailed ? "1px solid rgba(239,68,68,0.3)" : "1px solid rgba(244,255,0,0.25)",
-            boxShadow: isFailed ? "0 0 20px rgba(239,68,68,0.1)" : "0 0 20px rgba(244,255,0,0.1)",
+            background: isFailed ? "rgba(232,25,44,0.08)" : "rgba(232,25,44,0.06)",
+            border: isFailed ? "1px solid rgba(232,25,44,0.3)" : "1px solid rgba(232,25,44,0.25)",
+            boxShadow: isFailed ? "0 0 20px rgba(232,25,44,0.1)" : "0 0 20px rgba(232,25,44,0.1)",
           }}
         >
           {isFailed ? (
-            <span className="text-3xl text-red-500 font-black">!</span>
+            <span className="text-3xl text-[#E8192C] font-black">!</span>
           ) : (
-            <span className="text-3xl text-[#f4ff00] font-black">✓</span>
+            <span className="text-3xl text-[#E8192C] font-black">✓</span>
           )}
         </div>
 
@@ -57,8 +57,8 @@ function SuccessContent() {
           <h1 className="text-2xl font-black uppercase tracking-wider" 
             style={{ 
               fontFamily: "var(--font-bc)", 
-              color: isFailed ? "#f87171" : "#f4ff00",
-              textShadow: isFailed ? "0 0 8px rgba(239,68,68,0.2)" : "0 0 8px rgba(244,255,0,0.2)"
+              color: isFailed ? "#FF5561" : "#E8192C",
+              textShadow: isFailed ? "0 0 8px rgba(232,25,44,0.2)" : "0 0 8px rgba(232,25,44,0.2)"
             }}
           >
             {isFailed ? "PAYMENT FAILED" : "ORDER SECURED"}
@@ -79,9 +79,9 @@ function SuccessContent() {
             <span className="text-gray-400">Status:</span>
             <span className="font-bold px-2 py-0.5 rounded text-[10px] uppercase font-black tracking-wider" 
               style={{
-                background: isFailed ? "rgba(239,68,68,0.12)" : "rgba(244,255,0,0.12)",
-                border: isFailed ? "1px solid rgba(239,68,68,0.35)" : "1px solid rgba(244,255,0,0.35)",
-                color: isFailed ? "#f87171" : "#f4ff00",
+                background: isFailed ? "rgba(232,25,44,0.12)" : "rgba(232,25,44,0.12)",
+                border: isFailed ? "1px solid rgba(232,25,44,0.35)" : "1px solid rgba(232,25,44,0.35)",
+                color: isFailed ? "#FF5561" : "#E8192C",
               }}
             >
               {status}
@@ -105,11 +105,11 @@ function SuccessContent() {
             style={{
               fontFamily: "var(--font-bc)",
               background: isFailed 
-                ? "linear-gradient(135deg,rgba(239,68,68,0.15),rgba(239,68,68,0.05))" 
-                : "linear-gradient(135deg,#f4ff00,#d97706)",
-              color: isFailed ? "#f87171" : "#000",
-              border: isFailed ? "1px solid rgba(239,68,68,0.35)" : "none",
-              boxShadow: isFailed ? "none" : "0 0 25px rgba(244,255,0,0.15)",
+                ? "linear-gradient(135deg,rgba(232,25,44,0.15),rgba(232,25,44,0.05))" 
+                : "linear-gradient(135deg,#E8192C,#E8192C)",
+              color: isFailed ? "#FF5561" : "#000",
+              border: isFailed ? "1px solid rgba(232,25,44,0.35)" : "none",
+              boxShadow: isFailed ? "none" : "0 0 25px rgba(232,25,44,0.15)",
             }}
           >
             {isFailed ? "TRY CHANNELS AGAIN" : "PREPARE FOR BATTLE // RETURN HOME"}
@@ -132,13 +132,13 @@ function SuccessContent() {
 
 export default function SuccessPage() {
   return (
-    <div style={{ minHeight: "100vh", backgroundColor: "#070709" }}>
+    <div style={{ minHeight: "100vh", backgroundColor: "#0A0A0A" }}>
       <Navbar />
       
       {/* Suspense boundary required for useSearchParams inside Next.js App Router */}
       <Suspense fallback={
         <div className="flex-1 flex flex-col items-center justify-center min-h-[60vh] text-white/40" style={{ fontFamily: "var(--font-bc)" }}>
-          <div className="w-8 h-8 rounded-full border-2 border-orange-500/30 border-t-orange-500 animate-spin mb-4" />
+          <div className="w-8 h-8 rounded-full border-2 border-[#E8192C]/30 border-t-[#E8192C] animate-spin mb-4" />
           ESTABLISHING CONNECTION...
         </div>
       }>

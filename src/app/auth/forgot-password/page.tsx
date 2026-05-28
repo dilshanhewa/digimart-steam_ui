@@ -55,45 +55,42 @@ export default function ForgotPasswordPage() {
   }
 
   const CARD = {
-    background: "linear-gradient(160deg,#0d0d10,#080809)",
+    background: "linear-gradient(160deg,#0A0A0A,#0A0A0A)",
     border: "1px solid rgba(255,255,255,0.05)",
     borderRadius: 16,
   } as const;
 
   return (
-    <div style={{ minHeight: "100vh", backgroundColor: "#070709" }}>
+    <div style={{ minHeight: "100vh", backgroundColor: "#0A0A0A" }}>
       <Navbar />
 
       <main className="max-w-xl mx-auto px-4 py-20">
 
         {/* Header */}
         <div className="flex items-center gap-3 mb-10">
-          <div className="relative w-0.5 h-6 rounded-full shrink-0">
-            <div className="absolute inset-0 rounded-full" style={{ background: "linear-gradient(180deg,#f4ff00,rgba(244,255,0,0.15))" }} />
-          </div>
-          <span className="font-black" style={{ fontFamily: "var(--font-bc)", color: "rgba(244,255,0,0.45)", fontSize: "0.8rem", letterSpacing: "0.1em" }}>//</span>
+          <span className="font-black" style={{ fontFamily: "var(--font-bc)", color: "rgba(232,25,44,0.45)", fontSize: "0.8rem", letterSpacing: "0.1em" }}>//</span>
           <h1 className="font-black uppercase tracking-[0.08em] text-white" style={{ fontFamily: "var(--font-bc)", fontSize: "1.5rem" }}>
             PASSKEY RECOVERY
           </h1>
-          <div style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(244,255,0,0.4),rgba(0,200,255,0.15),transparent)" }} />
+          <div style={{ flex: 1, height: 1, background: "linear-gradient(90deg,rgba(232,25,44,0.4),rgba(232,25,44,0.08),transparent)" }} />
         </div>
 
-        <div style={{ ...CARD, border: "1px solid rgba(244,255,0,0.15)" }} className="overflow-hidden relative">
-          <div className="h-[2px]" style={{ background: "linear-gradient(90deg,transparent,#f4ff00 35%,#00c8ff 65%,transparent)" }} />
+        <div style={{ ...CARD, border: "1px solid rgba(232,25,44,0.15)" }} className="overflow-hidden relative">
+          <div className="h-[2px]" style={{ background: "linear-gradient(90deg,transparent,#E8192C 35%,#FF5561 65%,transparent)" }} />
 
           {/* Corner brackets */}
           <span className="absolute top-4 left-4 text-[10px] pointer-events-none select-none"
-            style={{ color: "rgba(244,255,0,0.2)", fontFamily: "var(--font-bc)", fontWeight: 900 }}>◤</span>
+            style={{ color: "rgba(232,25,44,0.2)", fontFamily: "var(--font-bc)", fontWeight: 900 }}>◤</span>
           <span className="absolute top-4 right-4 text-[10px] pointer-events-none select-none"
-            style={{ color: "rgba(244,255,0,0.2)", fontFamily: "var(--font-bc)", fontWeight: 900 }}>◥</span>
+            style={{ color: "rgba(232,25,44,0.2)", fontFamily: "var(--font-bc)", fontWeight: 900 }}>◥</span>
           <span className="absolute bottom-4 left-4 text-[10px] pointer-events-none select-none"
-            style={{ color: "rgba(244,255,0,0.2)", fontFamily: "var(--font-bc)", fontWeight: 900 }}>◣</span>
+            style={{ color: "rgba(232,25,44,0.2)", fontFamily: "var(--font-bc)", fontWeight: 900 }}>◣</span>
           <span className="absolute bottom-4 right-4 text-[10px] pointer-events-none select-none"
-            style={{ color: "rgba(244,255,0,0.2)", fontFamily: "var(--font-bc)", fontWeight: 900 }}>◢</span>
+            style={{ color: "rgba(232,25,44,0.2)", fontFamily: "var(--font-bc)", fontWeight: 900 }}>◢</span>
 
           {/* Grid bg */}
           <div className="absolute inset-0 pointer-events-none opacity-[0.02]"
-            style={{ backgroundImage: "linear-gradient(rgba(244,255,0,1) 1px,transparent 1px),linear-gradient(90deg,rgba(244,255,0,1) 1px,transparent 1px)", backgroundSize: "40px 40px" }} />
+            style={{ backgroundImage: "linear-gradient(rgba(232,25,44,1) 1px,transparent 1px),linear-gradient(90deg,rgba(232,25,44,1) 1px,transparent 1px)", backgroundSize: "40px 40px" }} />
 
           <div className="relative p-7">
             {!done ? (
@@ -105,19 +102,19 @@ export default function ForgotPasswordPage() {
                 {/* Terminal logs */}
                 {logs.length > 0 && (
                   <div className="mb-5 p-4 rounded-xl space-y-1.5"
-                    style={{ background: "rgba(0,0,0,0.5)", border: "1px solid rgba(244,255,0,0.1)" }}>
+                    style={{ background: "rgba(0,0,0,0.5)", border: "1px solid rgba(232,25,44,0.1)" }}>
                     {logs.map((line, i) => (
                       <div key={i} className="flex items-start gap-2 text-[10px]" style={{ fontFamily: "var(--font-bc)", letterSpacing: "0.04em" }}>
-                        <span style={{ color: "rgba(0,200,255,0.6)" }}>❯</span>
-                        <span style={{ color: i === logs.length - 1 ? "rgba(244,255,0,0.9)" : "rgba(244,255,0,0.45)" }}>{line}</span>
+                        <span style={{ color: "rgba(232,25,44,0.6)" }}>❯</span>
+                        <span style={{ color: i === logs.length - 1 ? "rgba(232,25,44,0.9)" : "rgba(232,25,44,0.45)" }}>{line}</span>
                       </div>
                     ))}
                     {busy && (
                       <div className="flex items-center gap-1.5 pt-1">
-                        <span className="text-[10px]" style={{ color: "rgba(244,255,0,0.5)", fontFamily: "var(--font-bc)" }}>❯</span>
+                        <span className="text-[10px]" style={{ color: "rgba(232,25,44,0.5)", fontFamily: "var(--font-bc)" }}>❯</span>
                         <span className="inline-flex gap-1">
                           {[0, 1, 2].map(i => (
-                            <span key={i} className="w-1 h-1 rounded-full bg-yellow-400 animate-bounce" style={{ animationDelay: `${i * 0.15}s` }} />
+                            <span key={i} className="w-1 h-1 rounded-full bg-[#E8192C] animate-bounce" style={{ animationDelay: `${i * 0.15}s` }} />
                           ))}
                         </span>
                       </div>
@@ -127,7 +124,7 @@ export default function ForgotPasswordPage() {
 
                 {error && (
                   <div className="mb-4 px-3 py-2.5 rounded-xl text-xs font-bold"
-                    style={{ color: "#f87171", background: "rgba(248,113,113,0.08)", border: "1px solid rgba(248,113,113,0.2)", fontFamily: "var(--font-bc)" }}>
+                    style={{ color: "#FF5561", background: "rgba(255,85,97,0.08)", border: "1px solid rgba(255,85,97,0.2)", fontFamily: "var(--font-bc)" }}>
                     ⚠ {error}
                   </div>
                 )}
@@ -136,8 +133,8 @@ export default function ForgotPasswordPage() {
                   <form onSubmit={handleSubmit} className="space-y-5">
                     <div className="space-y-1.5">
                       <label className="block text-[10px] font-black uppercase tracking-[0.12em]"
-                        style={{ color: "rgba(244,255,0,0.55)", fontFamily: "var(--font-bc)" }}>
-                        EMAIL ADDRESS <span style={{ color: "#f4ff00" }}>*</span>
+                        style={{ color: "rgba(232,25,44,0.55)", fontFamily: "var(--font-bc)" }}>
+                        EMAIL ADDRESS <span style={{ color: "#E8192C" }}>*</span>
                       </label>
                       <input
                         type="email"
@@ -152,8 +149,8 @@ export default function ForgotPasswordPage() {
                           fontFamily: "var(--font-barlow)",
                         }}
                         onFocus={e => {
-                          e.currentTarget.style.border = "1px solid rgba(244,255,0,0.4)";
-                          e.currentTarget.style.boxShadow = "0 0 0 2px rgba(244,255,0,0.08)";
+                          e.currentTarget.style.border = "1px solid rgba(232,25,44,0.4)";
+                          e.currentTarget.style.boxShadow = "0 0 0 2px rgba(232,25,44,0.08)";
                         }}
                         onBlur={e => {
                           e.currentTarget.style.border = "1px solid rgba(255,255,255,0.07)";
@@ -164,7 +161,7 @@ export default function ForgotPasswordPage() {
 
                     <button type="submit"
                       className="w-full py-3.5 rounded-xl font-black uppercase tracking-widest text-sm transition-all duration-200 relative overflow-hidden group"
-                      style={{ fontFamily: "var(--font-bc)", background: "#f4ff00", color: "#000", boxShadow: "0 0 22px rgba(244,255,0,0.3)" }}>
+                      style={{ fontFamily: "var(--font-bc)", background: "#E8192C", color: "#000", boxShadow: "0 0 22px rgba(232,25,44,0.3)" }}>
                       <span className="absolute inset-0 bg-white/10 -translate-x-full group-hover:translate-x-full transition-transform duration-500 pointer-events-none" />
                       📡 SEND RESET LINK
                     </button>
@@ -173,9 +170,9 @@ export default function ForgotPasswordPage() {
                       Remembered it?{" "}
                       <Link href="/"
                         className="font-black transition-colors"
-                        style={{ color: "rgba(244,255,0,0.6)" }}
-                        onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = "#f4ff00"}
-                        onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = "rgba(244,255,0,0.6)"}>
+                        style={{ color: "rgba(232,25,44,0.6)" }}
+                        onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = "#E8192C"}
+                        onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = "rgba(232,25,44,0.6)"}>
                         BACK TO HOME →
                       </Link>
                     </p>
@@ -190,8 +187,8 @@ export default function ForgotPasswordPage() {
                   style={{ background: "rgba(0,0,0,0.5)", border: "1px solid rgba(74,222,128,0.15)" }}>
                   {LOGS_SEQUENCE.map((line, i) => (
                     <div key={i} className="flex items-start gap-2 text-[10px]" style={{ fontFamily: "var(--font-bc)", letterSpacing: "0.04em" }}>
-                      <span style={{ color: "rgba(0,200,255,0.6)" }}>❯</span>
-                      <span style={{ color: "rgba(244,255,0,0.45)" }}>{line}</span>
+                      <span style={{ color: "rgba(232,25,44,0.6)" }}>❯</span>
+                      <span style={{ color: "rgba(232,25,44,0.45)" }}>{line}</span>
                     </div>
                   ))}
                   <div className="flex items-center gap-2 pt-1">
@@ -212,20 +209,20 @@ export default function ForgotPasswordPage() {
                   </p>
                   <p className="text-xs text-gray-400 leading-relaxed">
                     A password reset link has been sent to{" "}
-                    <span style={{ color: "#f4ff00" }}>{email}</span>.
+                    <span style={{ color: "#E8192C" }}>{email}</span>.
                     Check your inbox and follow the link.
                   </p>
                 </div>
                 <Link href="/"
                   className="inline-block py-3 px-8 rounded-xl font-black uppercase tracking-widest text-sm transition-all"
-                  style={{ fontFamily: "var(--font-bc)", background: "#f4ff00", color: "#000", boxShadow: "0 0 18px rgba(244,255,0,0.25)" }}>
+                  style={{ fontFamily: "var(--font-bc)", background: "#E8192C", color: "#000", boxShadow: "0 0 18px rgba(232,25,44,0.25)" }}>
                   BACK TO STORE
                 </Link>
               </div>
             )}
           </div>
 
-          <div className="h-[1px]" style={{ background: "linear-gradient(90deg,transparent,rgba(244,255,0,0.1),transparent)" }} />
+          <div className="h-[1px]" style={{ background: "linear-gradient(90deg,transparent,rgba(232,25,44,0.1),transparent)" }} />
         </div>
       </main>
 

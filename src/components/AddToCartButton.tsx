@@ -81,7 +81,7 @@ export default function AddToCartButton({ id, name, image, priceFormatted }: Add
       disabled={isAdding}
       className={`w-full py-3.5 text-sm rounded-xl font-black uppercase tracking-widest transition-all duration-300 flex items-center justify-center gap-2 group relative overflow-hidden ${
         isInCart
-          ? "border border-green-500/40 text-green-400 shadow-[0_0_15px_rgba(74,222,128,0.1)] hover:bg-red-500/10 hover:text-red-400 hover:border-red-500/40"
+          ? "border border-green-500/40 text-green-400 shadow-[0_0_15px_rgba(74,222,128,0.1)] hover:bg-[#E8192C]/10 hover:text-[#FF5561] hover:border-red-500/40"
           : "btn-epic"
       }`}
       style={{ fontFamily: "var(--font-bc)" }}
@@ -96,7 +96,7 @@ export default function AddToCartButton({ id, name, image, priceFormatted }: Add
         </>
       ) : isInCart ? (
         <>
-          <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse group-hover:bg-red-400" />
+          <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse group-hover:bg-[#E8192C]" />
           <span className="group-hover:hidden">INDEXED IN DECK</span>
           <span className="hidden group-hover:inline">PURGE FROM DECK</span>
         </>

@@ -7,9 +7,9 @@ import { formatLKR, formatKokoInstallment, formatKokoTotal } from "@/utils/curre
 import { getSteamHeaderUrl } from "@/utils/images";
 
 const RANK_CFG: Record<number, { bg: string; glow: string; text: string }> = {
-  1: { bg:'linear-gradient(135deg,#f59e0b,#d97706)', glow:'0 0 12px rgba(245,158,11,0.7)', text:'#000' },
-  2: { bg:'linear-gradient(135deg,#94a3b8,#64748b)', glow:'0 0 10px rgba(148,163,184,0.5)', text:'#000' },
-  3: { bg:'linear-gradient(135deg,#c2410c,#9a3412)', glow:'0 0 10px rgba(194,65,12,0.6)',  text:'#fff' },
+  1: { bg:'linear-gradient(135deg,#E8192C,#E8192C)', glow:'0 0 12px rgba(245,158,11,0.7)', text:'#000' },
+  2: { bg:'linear-gradient(135deg,#A8A8A8,#525252)', glow:'0 0 10px rgba(148,163,184,0.5)', text:'#000' },
+  3: { bg:'linear-gradient(135deg,#C4112A,#9a3412)', glow:'0 0 10px rgba(194,65,12,0.6)',  text:'#fff' },
 };
 
 function RankedItem({ item, rank, rate }: { item: GameItem; rank: number; rate: number }) {
@@ -24,8 +24,8 @@ function RankedItem({ item, rank, rate }: { item: GameItem; rank: number; rate: 
       style={{border:'1px solid transparent'}}
       onMouseEnter={e => {
         const el = e.currentTarget as HTMLElement;
-        el.style.background = 'rgba(244,255,0,0.04)';
-        el.style.borderColor = 'rgba(244,255,0,0.12)';
+        el.style.background = 'rgba(232,25,44,0.04)';
+        el.style.borderColor = 'rgba(232,25,44,0.12)';
       }}
       onMouseLeave={e => {
         const el = e.currentTarget as HTMLElement;
@@ -37,12 +37,12 @@ function RankedItem({ item, rank, rate }: { item: GameItem; rank: number; rate: 
       <div className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 text-xs font-black"
         style={rc
           ? { background: rc.bg, boxShadow: rc.glow, color: rc.text, fontFamily:'var(--font-bc)' }
-          : { background:'rgba(244,255,0,0.06)', color:'rgba(244,255,0,0.4)', border:'1px solid rgba(244,255,0,0.12)', fontFamily:'var(--font-bc)' }}>
+          : { background:'rgba(232,25,44,0.06)', color:'rgba(232,25,44,0.4)', border:'1px solid rgba(232,25,44,0.12)', fontFamily:'var(--font-bc)' }}>
         {String(rank).padStart(2,'0')}
       </div>
 
       {/* Thumbnail */}
-      <div className="relative w-16 h-7 rounded-lg overflow-hidden shrink-0 bg-[#111]">
+      <div className="relative w-16 h-7 rounded-lg overflow-hidden shrink-0 bg-\[#111111\]">
         <GamingImage
           src={item.image || getSteamHeaderUrl(item.id)}
           alt={item.name} fill sizes="64px"
@@ -58,7 +58,7 @@ function RankedItem({ item, rank, rate }: { item: GameItem; rank: number; rate: 
             fontFamily:'var(--font-barlow)',
             fontSize: 'clamp(14px, 1vw + 5px, 18px)',
           }}
-          onMouseEnter={e=>(e.currentTarget as HTMLElement).style.color='#f4ff00'}
+          onMouseEnter={e=>(e.currentTarget as HTMLElement).style.color='#E8192C'}
           onMouseLeave={e=>(e.currentTarget as HTMLElement).style.color=''}>
           {item.name}
         </p>
@@ -66,11 +66,11 @@ function RankedItem({ item, rank, rate }: { item: GameItem; rank: number; rate: 
           style={{
             fontFamily: "var(--font-bc)",
             letterSpacing: "0.05em",
-            background: item.source === "API" ? "rgba(249,115,22,0.12)" : "rgba(16,185,129,0.12)",
-            border: item.source === "API" ? "1px solid rgba(249,115,22,0.35)" : "1px solid rgba(16,185,129,0.35)",
-            color: item.source === "API" ? "#F97316" : "#10B981",
-            textShadow: item.source === "API" ? "0 0 4px rgba(249,115,22,0.45)" : "0 0 4px rgba(16,185,129,0.45)",
-            boxShadow: item.source === "API" ? "0 0 8px rgba(249,115,22,0.15)" : "0 0 8px rgba(16,185,129,0.15)"
+            background: item.source === "API" ? "rgba(232,25,44,0.12)" : "rgba(168,168,168,0.12)",
+            border: item.source === "API" ? "1px solid rgba(232,25,44,0.35)" : "1px solid rgba(168,168,168,0.35)",
+            color: item.source === "API" ? "#E8192C" : "#A8A8A8",
+            textShadow: item.source === "API" ? "0 0 4px rgba(232,25,44,0.45)" : "0 0 4px rgba(168,168,168,0.45)",
+            boxShadow: item.source === "API" ? "0 0 8px rgba(232,25,44,0.15)" : "0 0 8px rgba(168,168,168,0.15)"
           }}>
           {item.source || "DB"}
         </span>
@@ -80,11 +80,13 @@ function RankedItem({ item, rank, rate }: { item: GameItem; rank: number; rate: 
       <div className="flex flex-col items-end gap-1 shrink-0 text-right">
         <div className="flex items-center gap-1 animate-fade-in">
           {discounted && (
-            <span className="font-black text-black px-1.5 py-0.5 rounded animate-pulse"
+            <span className="font-black text-white px-1.5 py-0.5 shrink-0"
               style={{
-                background:'#f4ff00',
+                background:'#E8192C',
                 fontFamily:'var(--font-bc)',
-                fontSize: 'clamp(9px, 0.6vw + 5px, 12px)',
+                fontSize: 'clamp(9px, 0.6vw + 5px, 11px)',
+                letterSpacing: '0.04em',
+                clipPath: 'polygon(10% 0%, 100% 0%, 100% 100%, 0% 100%)',
               }}>
               -{pct}%
             </span>
@@ -93,20 +95,20 @@ function RankedItem({ item, rank, rate }: { item: GameItem; rank: number; rate: 
             item.price.final > 0 ? (
               <span className="font-black" style={{
                 fontFamily:'var(--font-bc)',
-                color:'#f4ff00',
-                filter:'drop-shadow(0 0 5px rgba(244,255,0,0.45))',
+                color:'#E8192C',
+                filter:'drop-shadow(0 0 5px rgba(232,25,44,0.45))',
                 fontSize: 'clamp(16px, 1vw + 8px, 22px)',
               }}>
                 {formatKokoInstallment((item.price.final / 100) * rate)}
               </span>
             ) : (
-              <span className="font-black text-[#f4ff00]" style={{
+              <span className="font-black text-[#E8192C]" style={{
                 fontFamily:'var(--font-bc)',
                 fontSize: 'clamp(15px, 1vw + 6px, 20px)',
               }}>FREE</span>
             )
           ) : (
-            <span className="font-black text-[#00c8ff]" style={{
+            <span className="font-black text-[#FF5561]" style={{
               fontFamily:'var(--font-bc)',
               fontSize: 'clamp(15px, 1vw + 6px, 20px)',
             }}>FREE</span>
@@ -120,14 +122,14 @@ function RankedItem({ item, rank, rate }: { item: GameItem; rank: number; rate: 
             }}>
             <span className="text-gray-400">PAY ONLY</span>
             <span className="text-white">{formatKokoInstallment((item.price.final / 100) * rate)}</span>
-            <span className="text-orange-400">TODAY</span>
+            <span className="text-[#FF5561]">TODAY</span>
           </div>
         )}
       </div>
  
-      <span className="text-sm transition-colors" style={{color:'rgba(244,255,0,0.4)'}}
-        onMouseEnter={e=>(e.currentTarget as HTMLElement).style.color='#f4ff00'}
-        onMouseLeave={e=>(e.currentTarget as HTMLElement).style.color='rgba(244,255,0,0.4)'}>→</span>
+      <span className="text-sm transition-colors" style={{color:'rgba(232,25,44,0.4)'}}
+        onMouseEnter={e=>(e.currentTarget as HTMLElement).style.color='#E8192C'}
+        onMouseLeave={e=>(e.currentTarget as HTMLElement).style.color='rgba(232,25,44,0.4)'}>→</span>
     </Link>
   );
 }
@@ -143,19 +145,15 @@ export default function SectionRanked({ title, items, genre, rate }: Props) {
   return (
     <section>
       <div className="flex items-center gap-4 mb-5">
-        <div className="relative w-0.5 h-6 rounded-full shrink-0">
-          <div className="absolute inset-0 rounded-full" style={{background:'linear-gradient(180deg,#f4ff00,rgba(244,255,0,0.2))'}} />
-          <div className="absolute inset-0 rounded-full blur-sm" style={{background:'#f4ff00',opacity:0.5}} />
-        </div>
         <h2 className="text-xl md:text-2xl font-black uppercase tracking-[0.06em]" style={{fontFamily:'var(--font-bc)'}}>
-          <span style={{color:'rgba(244,255,0,0.5)'}}>// </span>
+          <span style={{color:'rgba(232,25,44,0.5)'}}>// </span>
           <span className="text-white">{title}</span>
         </h2>
-        <div style={{flex:1,height:1,background:'linear-gradient(90deg,rgba(244,255,0,0.4),rgba(0,200,255,0.15),transparent)'}} />
+        <div style={{flex:1,height:1,background:'linear-gradient(90deg,rgba(232,25,44,0.4),rgba(232,25,44,0.08),transparent)'}} />
         {genre && (
           <Link href={`/search?sort=topsellers`}
             className="text-xs font-black uppercase tracking-widest shrink-0 transition-colors"
-            style={{color:'#f4ff00', fontFamily:'var(--font-bc)'}}
+            style={{color:'#E8192C', fontFamily:'var(--font-bc)'}}
             onMouseEnter={e=>(e.currentTarget as HTMLElement).style.opacity='0.7'}
             onMouseLeave={e=>(e.currentTarget as HTMLElement).style.opacity='1'}>
             VIEW ALL →
@@ -164,9 +162,9 @@ export default function SectionRanked({ title, items, genre, rate }: Props) {
       </div>
  
       <div className="rounded-2xl p-4" style={{
-        background:'linear-gradient(160deg,#0c0c0e 0%,#080809 100%)',
-        border:'1px solid rgba(244,255,0,0.08)',
-        borderLeft:'2px solid rgba(244,255,0,0.35)',
+        background:'linear-gradient(160deg,#0A0A0A 0%,#0A0A0A 100%)',
+        border:'1px solid rgba(232,25,44,0.08)',
+        borderLeft:'2px solid rgba(232,25,44,0.35)',
         boxShadow:'inset 0 1px 0 rgba(255,255,255,0.02)',
       }}>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-4 md:gap-x-6 gap-y-1">

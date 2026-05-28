@@ -96,22 +96,22 @@ async function HomeContent() {
       <main className="max-w-7xl mx-auto px-4 py-10 space-y-16 relative z-10">
 
         {specials.length > 0 && (
-          <SectionSlider title="SPECIAL OFFERS" emoji="🔥" accentClass="text-yellow-400" items={specials} rate={rate} />
+          <SectionSlider title="SPECIAL OFFERS" emoji="🔥" accentClass="text-[#E8192C]" items={specials} rate={rate} />
         )}
 
         {topSellersAll.length > 0 && (
-          <SectionRanked title="TOP SELLERS" emoji="⭐" accentClass="text-yellow-400" items={topSellersAll} rate={rate} genre="topsellers" />
+          <SectionRanked title="TOP SELLERS" emoji="⭐" accentClass="text-[#E8192C]" items={topSellersAll} rate={rate} genre="topsellers" />
         )}
 
         {newReleases.length > 0 && (
-          <SectionSlider title="NEW RELEASES" emoji="✨" accentClass="text-yellow-400" items={newReleases} rate={rate} />
+          <SectionSlider title="NEW RELEASES" emoji="✨" accentClass="text-[#E8192C]" items={newReleases} rate={rate} />
         )}
 
-        <LazyGenreSection genre="action"     title="ACTION GAMES"        emoji="🎮" type="slider"    accentClass="text-yellow-400"  limit={14} rate={rate} />
-        <LazyGenreSection genre="rpg"        title="ROLE PLAYING GAMES"  emoji="🧙" type="spotlight" accentClass="text-yellow-400"  limit={5}  rate={rate} />
-        <LazyGenreSection genre="horror"     title="HORROR"              emoji="👻" type="slider"    accentClass="text-yellow-400"  limit={14} rate={rate} />
-        <LazyGenreSection genre="indie"      title="INDIE GEMS"          emoji="💎" type="slider"    accentClass="text-yellow-400"  limit={14} rate={rate} />
-        <LazyGenreSection genre="strategy"   title="STRATEGY"            emoji="♟️" type="spotlight" accentClass="text-yellow-400"  limit={5}  rate={rate} />
+        <LazyGenreSection genre="action"     title="ACTION GAMES"        emoji="🎮" type="slider"    accentClass="text-[#E8192C]"  limit={14} rate={rate} />
+        <LazyGenreSection genre="rpg"        title="ROLE PLAYING GAMES"  emoji="🧙" type="spotlight" accentClass="text-[#E8192C]"  limit={5}  rate={rate} />
+        <LazyGenreSection genre="horror"     title="HORROR"              emoji="👻" type="slider"    accentClass="text-[#E8192C]"  limit={14} rate={rate} />
+        <LazyGenreSection genre="indie"      title="INDIE GEMS"          emoji="💎" type="slider"    accentClass="text-[#E8192C]"  limit={14} rate={rate} />
+        <LazyGenreSection genre="strategy"   title="STRATEGY"            emoji="♟️" type="spotlight" accentClass="text-[#E8192C]"  limit={5}  rate={rate} />
 
       </main>
     </>
@@ -120,12 +120,12 @@ async function HomeContent() {
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen" style={{backgroundColor:'#070709'}}>
+    <div className="min-h-screen" style={{backgroundColor:'#0A0A0A'}}>
       <Navbar />
       
       <Suspense fallback={
         <div className="flex-1 flex flex-col items-center justify-center min-h-[60vh] text-white/40" style={{fontFamily:"var(--font-bc)"}}>
-          <div className="w-8 h-8 rounded-full border-2 border-orange-500/30 border-t-orange-500 animate-spin mb-4" />
+          <div className="w-8 h-8 rounded-full border-2 border-[#E8192C]/30 border-t-[#E8192C] animate-spin mb-4" />
           ESTABLISHING CONNECTION...
         </div>
       }>

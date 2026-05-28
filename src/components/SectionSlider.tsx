@@ -15,12 +15,12 @@ function SliderCard({ id, name, image, price, rate, source }: GameItem & { rate:
   return (
     <Link
       href={`/game/${id}`}
-      className="card-epic group flex-none w-[75vw] sm:w-[260px] md:w-[calc((100%-2*12px)/3)] lg:w-[calc((100%-3*12px)/4)] block relative"
+      className="card-epic group block relative"
       onMouseEnter={e => {
         const el = e.currentTarget as HTMLElement;
-        el.style.borderColor = 'rgba(244,255,0,0.6)';
-        el.style.transform = 'translateY(-5px) scale(1.02)';
-        el.style.boxShadow = '0 0 0 1px rgba(244,255,0,0.2), 0 0 20px rgba(244,255,0,0.12), 0 16px 30px rgba(0,0,0,0.8)';
+        el.style.borderColor = 'rgba(232,25,44,0.6)';
+        el.style.transform = 'translateY(-3px) scale(1.01)';
+        el.style.boxShadow = '0 0 0 1px rgba(232,25,44,0.2), 0 0 20px rgba(232,25,44,0.12), 0 12px 24px rgba(0,0,0,0.8)';
         const tl = el.querySelector<HTMLElement>('.cp-card-tl');
         const br = el.querySelector<HTMLElement>('.cp-card-br');
         if (tl) tl.style.opacity = '1';
@@ -39,12 +39,12 @@ function SliderCard({ id, name, image, price, rate, source }: GameItem & { rate:
     >
       {/* Corner brackets */}
       <div className="cp-card-tl" style={{position:'absolute',top:6,left:6,width:10,height:10,pointerEvents:'none',zIndex:20,opacity:0.4,transition:'opacity 0.25s'}}>
-        <div style={{position:'absolute',top:0,left:0,width:'100%',height:1.5,background:'#f4ff00'}} />
-        <div style={{position:'absolute',top:0,left:0,width:1.5,height:'100%',background:'#f4ff00'}} />
+        <div style={{position:'absolute',top:0,left:0,width:'100%',height:1.5,background:'#E8192C'}} />
+        <div style={{position:'absolute',top:0,left:0,width:1.5,height:'100%',background:'#E8192C'}} />
       </div>
       <div className="cp-card-br" style={{position:'absolute',bottom:6,right:6,width:10,height:10,pointerEvents:'none',zIndex:20,opacity:0.4,transition:'opacity 0.25s'}}>
-        <div style={{position:'absolute',bottom:0,right:0,width:'100%',height:1.5,background:'#f4ff00'}} />
-        <div style={{position:'absolute',bottom:0,right:0,width:1.5,height:'100%',background:'#f4ff00'}} />
+        <div style={{position:'absolute',bottom:0,right:0,width:'100%',height:1.5,background:'#E8192C'}} />
+        <div style={{position:'absolute',bottom:0,right:0,width:1.5,height:'100%',background:'#E8192C'}} />
       </div>
 
       <div className="relative w-full aspect-[460/215] overflow-hidden">
@@ -52,113 +52,105 @@ function SliderCard({ id, name, image, price, rate, source }: GameItem & { rate:
           src={image || getSteamHeaderUrl(id)}
           alt={name}
           fill
-          sizes="(max-width: 640px) 75vw, (max-width: 1024px) 33vw, 25vw"
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
           className="object-cover group-hover:scale-110 transition-transform duration-500"
           steamId={id}
         />
         <div className="absolute inset-0"
-          style={{background:'linear-gradient(to top, #0e0e10 0%, rgba(14,14,16,0.1) 60%, transparent 100%)'}} />
+          style={{background:'linear-gradient(to top, #111111 0%, rgba(17,17,17,0.1) 60%, transparent 100%)'}} />
         {discounted && (
-          <div className="absolute top-2 right-2 z-10">
-            <span className="text-black text-xs font-black px-1.5 py-0.5 rounded uppercase block"
-              style={{background:'#f4ff00', fontFamily:'var(--font-bc)'}}>
+          <div className="absolute top-2 right-0 z-10">
+            <div className="text-white font-black uppercase pl-2.5 pr-2 py-0.5"
+              style={{
+                background: '#E8192C',
+                fontFamily: 'var(--font-bc)',
+                fontSize: 11,
+                letterSpacing: '0.06em',
+                clipPath: 'polygon(12% 0%, 100% 0%, 100% 100%, 0% 100%)',
+                boxShadow: '0 2px 10px rgba(232,25,44,0.5)',
+              }}>
               -{pct}%
-            </span>
+            </div>
           </div>
         )}
       </div>
 
       {/* Body */}
       <div className="p-4 relative z-10 space-y-2">
-        {/* Telemetry Source Tag */}
         <div style={{ position: "absolute", top: 8, right: 12 }}>
           <span className="text-[8px] px-1 py-0.5 rounded uppercase font-black transition-all"
             style={{
               fontFamily: "var(--font-bc)",
               letterSpacing: "0.05em",
-              background: source === "API" ? "rgba(249,115,22,0.12)" : "rgba(16,185,129,0.12)",
-              border: source === "API" ? "1px solid rgba(249,115,22,0.35)" : "1px solid rgba(16,185,129,0.35)",
-              color: source === "API" ? "#F97316" : "#10B981",
-              textShadow: source === "API" ? "0 0 4px rgba(249,115,22,0.45)" : "0 0 4px rgba(16,185,129,0.45)",
-              boxShadow: source === "API" ? "0 0 8px rgba(249,115,22,0.15)" : "0 0 8px rgba(16,185,129,0.15)"
+              background: source === "API" ? "rgba(232,25,44,0.12)" : "rgba(168,168,168,0.12)",
+              border: source === "API" ? "1px solid rgba(232,25,44,0.35)" : "1px solid rgba(168,168,168,0.35)",
+              color: source === "API" ? "#E8192C" : "#A8A8A8",
+              textShadow: source === "API" ? "0 0 4px rgba(232,25,44,0.45)" : "0 0 4px rgba(168,168,168,0.45)",
+              boxShadow: source === "API" ? "0 0 8px rgba(232,25,44,0.15)" : "0 0 8px rgba(168,168,168,0.15)"
             }}>
             {source || "DB"}
           </span>
         </div>
 
         <p className="text-white font-extrabold line-clamp-1 mb-1.5 tracking-wide pr-10"
-          style={{
-            fontFamily: 'var(--font-barlow)',
-            fontSize: 'clamp(13px, 0.8vw + 10px, 18px)',
-          }}>{name}</p>
+          style={{ fontFamily: 'var(--font-barlow)', fontSize: 'clamp(13px, 0.8vw + 10px, 18px)' }}>
+          {name}
+        </p>
+
         {price ? (
-          <div className="w-full" style={{ width: '100%' }}>
+          <div className="w-full">
             {price.final > 0 ? (
-              <div className="space-y-2 w-full" style={{ width: '100%' }}>
-                {/* Main installment price today */}
-                <div className="flex items-baseline gap-2 flex-wrap w-full" style={{ width: '100%' }}>
+              <div className="space-y-2 w-full">
+                <div className="flex items-baseline gap-2 flex-wrap w-full">
                   {discounted && (
-                    <span className="line-through font-bold animate-fade-in" style={{
-                      color: 'rgba(255,255,255,0.45)',
-                      fontFamily: 'var(--font-bc)',
-                      fontSize: 'clamp(11px, 0.6vw + 8px, 15px)',
-                    }}>
+                    <span className="line-through font-bold" style={{ color: 'rgba(255,255,255,0.45)', fontFamily: 'var(--font-bc)', fontSize: 'clamp(11px, 0.6vw + 8px, 15px)' }}>
                       {formatKokoInstallment((price.initial / 100) * rate)}
                     </span>
                   )}
-                  <span className="font-black text-[#f4ff00]" style={{
-                    fontFamily: 'var(--font-bc)',
-                    filter: 'drop-shadow(0 0 8px rgba(244,255,0,0.55))',
-                    fontSize: 'clamp(16px, 1.2vw + 12px, 26px)',
-                  }}>
+                  <span className="font-black text-[#E8192C]" style={{ fontFamily: 'var(--font-bc)', filter: 'drop-shadow(0 0 8px rgba(232,25,44,0.55))', fontSize: 'clamp(16px, 1.2vw + 12px, 26px)' }}>
                     {formatKokoInstallment((price.final / 100) * rate)}
                   </span>
-                  <span className="font-black uppercase tracking-wider text-[#c084fc] px-1.5 py-0.5 rounded bg-purple-500/15 border border-purple-500/30 shadow-[0_0_8px_rgba(168,85,247,0.2)]"
-                    style={{
-                      fontFamily: 'var(--font-bc)',
-                      fontSize: 'clamp(9px, 0.4vw + 6px, 12px)',
-                    }}>
+                  <span className="font-black uppercase tracking-wider text-[#FF5561] px-1.5 py-0.5 rounded bg-[#E8192C]/10 border border-[#E8192C]/30 shadow-[0_0_8px_rgba(232,25,44,0.2)]"
+                    style={{ fontFamily: 'var(--font-bc)', fontSize: 'clamp(9px, 0.4vw + 6px, 12px)' }}>
                     TODAY
                   </span>
                 </div>
-                {/* Secondary breakdown & branding */}
-                <div className="flex flex-wrap items-center gap-1 text-gray-100 w-full font-extrabold animate-fade-in"
-                  style={{
-                    width: '100%',
-                    fontSize: 'clamp(10px, 0.5vw + 7px, 13px)',
-                  }}>
+                <div className="flex flex-wrap items-center gap-1 text-gray-100 w-full font-extrabold" style={{ fontSize: 'clamp(10px, 0.5vw + 7px, 13px)' }}>
                   <span>3 installments with</span>
-                  <img src="/koko.png" alt="Koko" className="object-contain shrink-0 opacity-100" style={{ height: 'clamp(12px, 0.5vw + 8px, 16px)' }} />
+                  <img src="/koko.png" alt="Koko" className="object-contain shrink-0" style={{ height: 'clamp(12px, 0.5vw + 8px, 16px)' }} />
                 </div>
-                {/* Full contract total */}
-                <div className="text-gray-400 font-bold uppercase tracking-wider"
-                  style={{
-                    fontFamily: 'var(--font-barlow)',
-                    fontSize: 'clamp(10px, 0.5vw + 7px, 13px)',
-                  }}>
+                <div className="text-gray-400 font-bold uppercase tracking-wider" style={{ fontFamily: 'var(--font-barlow)', fontSize: 'clamp(10px, 0.5vw + 7px, 13px)' }}>
                   Total: {formatKokoTotal((price.final / 100) * rate)}
                 </div>
               </div>
             ) : (
-              <span className="font-black text-[#f4ff00]" style={{
-                fontFamily: 'var(--font-bc)',
-                filter: 'drop-shadow(0 0 8px rgba(244,255,0,0.5))',
-                fontSize: 'clamp(15px, 1.2vw + 8px, 20px)',
-              }}>
+              <span className="font-black text-[#E8192C]" style={{ fontFamily: 'var(--font-bc)', filter: 'drop-shadow(0 0 8px rgba(232,25,44,0.5))', fontSize: 'clamp(15px, 1.2vw + 8px, 20px)' }}>
                 {fmt(price.final)}
               </span>
             )}
           </div>
         ) : (
-          <span className="font-black uppercase tracking-wider text-[#00c8ff]" style={{
-            fontFamily: 'var(--font-bc)',
-            fontSize: 'clamp(12px, 0.8vw + 6px, 15px)',
-          }}>
+          <span className="font-black uppercase tracking-wider text-[#FF5561]" style={{ fontFamily: 'var(--font-bc)', fontSize: 'clamp(12px, 0.8vw + 6px, 15px)' }}>
             FREE
           </span>
         )}
       </div>
     </Link>
+  );
+}
+
+function ChevronUp() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M18 15l-6-6-6 6" />
+    </svg>
+  );
+}
+function ChevronDown() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M6 9l6 6 6-6" />
+    </svg>
   );
 }
 
@@ -174,32 +166,29 @@ interface Props {
 
 export default function SectionSlider({ title, items, genre, rate }: Props) {
   const ref = useRef<HTMLDivElement>(null);
-  const scroll = (d: "left" | "right") => {
-    if (ref.current) {
-      const scrollAmount = ref.current.clientWidth;
-      ref.current.scrollBy({ left: d === "right" ? scrollAmount : -scrollAmount, behavior: "smooth" });
-    }
+
+  const scroll = (dir: "up" | "down") => {
+    if (!ref.current) return;
+    const amount = ref.current.clientHeight * 0.75;
+    ref.current.scrollBy({ top: dir === "down" ? amount : -amount, behavior: "smooth" });
   };
 
-  if (!items.length) return null;
+  const deduped = items.filter((g, i, arr) => arr.findIndex(x => x.id === g.id) === i);
+  if (!deduped.length) return null;
 
   return (
     <section>
       {/* Header */}
       <div className="flex items-center gap-4 mb-5">
-        <div className="relative w-0.5 h-6 rounded-full shrink-0">
-          <div className="absolute inset-0 rounded-full" style={{background:'linear-gradient(180deg,#f4ff00,rgba(244,255,0,0.2))'}} />
-          <div className="absolute inset-0 rounded-full blur-sm" style={{background:'#f4ff00',opacity:0.5}} />
-        </div>
         <h2 className="text-xl md:text-2xl font-black uppercase tracking-[0.06em]" style={{fontFamily:'var(--font-bc)'}}>
-          <span style={{color:'rgba(244,255,0,0.5)'}}>// </span>
+          <span style={{color:'rgba(232,25,44,0.5)'}}>// </span>
           <span className="text-white">{title}</span>
         </h2>
-        <div style={{flex:1,height:1,background:'linear-gradient(90deg,rgba(244,255,0,0.4),rgba(0,200,255,0.15),transparent)'}} />
+        <div style={{flex:1,height:1,background:'linear-gradient(90deg,rgba(232,25,44,0.4),rgba(232,25,44,0.08),transparent)'}} />
         {genre && (
           <Link href={`/search?genre=${genre}`}
             className="text-xs font-black uppercase tracking-widest shrink-0 transition-colors"
-            style={{color:'#f4ff00', fontFamily:'var(--font-bc)'}}
+            style={{color:'#E8192C', fontFamily:'var(--font-bc)'}}
             onMouseEnter={e=>(e.currentTarget as HTMLElement).style.opacity='0.7'}
             onMouseLeave={e=>(e.currentTarget as HTMLElement).style.opacity='1'}>
             VIEW ALL →
@@ -207,45 +196,57 @@ export default function SectionSlider({ title, items, genre, rate }: Props) {
         )}
       </div>
 
-      {/* Track */}
-      <div className="relative rounded-2xl p-4 group/slider" style={{
-        background: 'linear-gradient(160deg, #0c0c0e, #080809)',
-        border: '1px solid rgba(244,255,0,0.08)',
-        borderLeft: '2px solid rgba(244,255,0,0.4)',
+      {/* Vertical scroll container */}
+      <div className="relative group/slider" style={{
+        background: '#111111',
+        border: '1px solid rgba(232,25,44,0.08)',
+        borderLeft: '2px solid rgba(232,25,44,0.4)',
+        borderRadius: 16,
         boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.02)',
       }}>
-        {/* Arrows */}
-        {(['left','right'] as const).map(dir => (
-          <button key={dir} onClick={() => scroll(dir)}
-            className={`absolute ${dir==='left'?'left-2':'right-2'} top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-xl flex items-center justify-center text-lg font-black transition-all duration-300 opacity-0 group-hover/slider:opacity-100 hover:scale-110`}
-            style={{
-              background: 'rgba(7,7,9,0.9)',
-              border: '1px solid rgba(244,255,0,0.25)',
-              color: '#f4ff00',
-              backdropFilter: 'blur(10px)',
-            }}
-            aria-label={`Scroll ${dir}`}
-            onMouseEnter={e => {
-              const el = e.currentTarget;
-              el.style.borderColor = 'rgba(244,255,0,0.7)';
-              el.style.boxShadow = '0 0 15px rgba(244,255,0,0.4), 0 0 30px rgba(244,255,0,0.15)';
-              el.style.background = '#f4ff00';
-              el.style.color = '#000';
-            }}
-            onMouseLeave={e => {
-              const el = e.currentTarget;
-              el.style.borderColor = 'rgba(244,255,0,0.25)';
-              el.style.boxShadow = 'none';
-              el.style.background = 'rgba(7,7,9,0.9)';
-              el.style.color = '#f4ff00';
-            }}>
-            {dir==='left' ? '‹' : '›'}
-          </button>
-        ))}
-        {/* Cards row */}
-        <div ref={ref} className="flex gap-3 overflow-x-auto scrollbar-hide scroll-smooth pb-1">
-          {items.filter((g, i, arr) => arr.findIndex(x => x.id === g.id) === i).map(g => <SliderCard key={g.id} {...g} rate={rate} />)}
+
+        {/* Scroll Up */}
+        <button
+          onClick={() => scroll("up")}
+          aria-label="Scroll up"
+          className="absolute top-2 left-1/2 -translate-x-1/2 z-20 w-8 h-8 rounded-xl flex items-center justify-center transition-all duration-200 opacity-0 group-hover/slider:opacity-100 cursor-pointer"
+          style={{ background: 'rgba(10,10,10,0.9)', border: '1px solid rgba(232,25,44,0.25)', color: '#E8192C', backdropFilter: 'blur(10px)' }}
+          onMouseEnter={e => { const el = e.currentTarget; el.style.background = '#E8192C'; el.style.color = '#fff'; el.style.boxShadow = '0 0 12px rgba(232,25,44,0.4)'; }}
+          onMouseLeave={e => { const el = e.currentTarget; el.style.background = 'rgba(10,10,10,0.9)'; el.style.color = '#E8192C'; el.style.boxShadow = 'none'; }}
+        >
+          <ChevronUp />
+        </button>
+
+        {/* Fade top */}
+        <div className="absolute top-0 left-0 right-0 h-8 z-10 pointer-events-none rounded-t-2xl"
+          style={{ background: 'linear-gradient(to bottom, #111111, transparent)' }} />
+
+        {/* Grid track — vertical scroll */}
+        <div
+          ref={ref}
+          className="overflow-y-auto scrollbar-hide scroll-smooth"
+          style={{ maxHeight: 640, padding: '12px 12px' }}
+        >
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
+            {deduped.map(g => <SliderCard key={g.id} {...g} rate={rate} />)}
+          </div>
         </div>
+
+        {/* Fade bottom */}
+        <div className="absolute bottom-0 left-0 right-0 h-12 z-10 pointer-events-none rounded-b-2xl"
+          style={{ background: 'linear-gradient(to top, #111111, transparent)' }} />
+
+        {/* Scroll Down */}
+        <button
+          onClick={() => scroll("down")}
+          aria-label="Scroll down"
+          className="absolute bottom-2 left-1/2 -translate-x-1/2 z-20 w-8 h-8 rounded-xl flex items-center justify-center transition-all duration-200 opacity-0 group-hover/slider:opacity-100 cursor-pointer"
+          style={{ background: 'rgba(10,10,10,0.9)', border: '1px solid rgba(232,25,44,0.25)', color: '#E8192C', backdropFilter: 'blur(10px)' }}
+          onMouseEnter={e => { const el = e.currentTarget; el.style.background = '#E8192C'; el.style.color = '#fff'; el.style.boxShadow = '0 0 12px rgba(232,25,44,0.4)'; }}
+          onMouseLeave={e => { const el = e.currentTarget; el.style.background = 'rgba(10,10,10,0.9)'; el.style.color = '#E8192C'; el.style.boxShadow = 'none'; }}
+        >
+          <ChevronDown />
+        </button>
       </div>
     </section>
   );

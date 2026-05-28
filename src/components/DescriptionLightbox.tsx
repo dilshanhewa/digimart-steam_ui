@@ -19,14 +19,14 @@ function SH({ title }: { title: string }) {
   return (
     <div className="flex items-center gap-3 mb-5">
       <div className="relative w-0.5 h-5 rounded-full shrink-0">
-        <div className="absolute inset-0 rounded-full" style={{ background: "linear-gradient(180deg, #f4ff00, rgba(244, 255, 0, 0.2))" }} />
-        <div className="absolute inset-0 rounded-full blur-sm" style={{ background: "#f4ff00", opacity: 0.5 }} />
+        <div className="absolute inset-0 rounded-full" style={{ background: "linear-gradient(180deg, #E8192C, rgba(232, 25, 44, 0.2))" }} />
+        <div className="absolute inset-0 rounded-full blur-sm" style={{ background: "#E8192C", opacity: 0.5 }} />
       </div>
       <div className="flex items-center gap-1.5">
-        <span className="font-black text-[10px]" style={{ fontFamily: "var(--font-bc)", color: "rgba(244,255,0,0.5)", letterSpacing: "0.1em" }}>//</span>
+        <span className="font-black text-[10px]" style={{ fontFamily: "var(--font-bc)", color: "rgba(232,25,44,0.5)", letterSpacing: "0.1em" }}>//</span>
         <h2 className="font-black uppercase tracking-[0.08em] text-white text-[14px]" style={{ fontFamily: "var(--font-bc)" }}>{title}</h2>
       </div>
-      <div style={{ flex: 1, height: 1, background: "linear-gradient(90deg, rgba(244,255,0,0.4), rgba(0,200,255,0.15), transparent)" }} />
+      <div style={{ flex: 1, height: 1, background: "linear-gradient(90deg, rgba(232,25,44,0.4), rgba(232,25,44,0.08), transparent)" }} />
     </div>
   );
 }
@@ -118,11 +118,11 @@ export default function DescriptionLightbox({ html, screenshots = [], shortDescr
                 />
                 <div
                   className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity"
-                  style={{ background: "linear-gradient(135deg, rgba(244,255,0,0.08), transparent)" }}
+                  style={{ background: "linear-gradient(135deg, rgba(232,25,44,0.08), transparent)" }}
                 />
                 <div
                   className="absolute top-2 right-2 w-6 h-6 rounded-lg flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
-                  style={{ background: "rgba(244,255,0,0.75)", backdropFilter: "blur(4px)" }}
+                  style={{ background: "rgba(232,25,44,0.75)", backdropFilter: "blur(4px)" }}
                 >
                   <span className="text-black text-xs font-black">⤢</span>
                 </div>
@@ -138,7 +138,7 @@ export default function DescriptionLightbox({ html, screenshots = [], shortDescr
         {shortDescription && (
           <p
             className="text-gray-400 leading-relaxed mb-5 text-sm px-4 py-3 rounded-xl"
-            style={{ background: "rgba(244,255,0,0.03)", border: "1px solid rgba(244,255,0,0.08)" }}
+            style={{ background: "rgba(232,25,44,0.03)", border: "1px solid rgba(232,25,44,0.08)" }}
           >
             {shortDescription}
           </p>
@@ -147,7 +147,7 @@ export default function DescriptionLightbox({ html, screenshots = [], shortDescr
           className="text-gray-400 text-sm leading-relaxed max-w-full overflow-x-hidden
             [&_img]:max-w-full [&_img]:h-auto [&_img]:rounded-xl [&_img]:my-3 [&_img]:border [&_img]:border-white/5
             [&_img]:cursor-zoom-in [&_img]:transition-all [&_img]:duration-300
-            [&_img]:hover:scale-[1.01] [&_img]:hover:border-[#a78bfa]/40 [&_img]:hover:shadow-[0_0_20px_rgba(167,139,250,0.15)]
+            [&_img]:hover:scale-[1.01] [&_img]:hover:border-[#FF5561]/40 [&_img]:hover:shadow-[0_0_20px_rgba(232,25,44,0.15)]
             [&_h2]:text-white [&_h2]:font-black [&_h2]:mt-6 [&_h2]:mb-2 [&_h2]:text-base
             [&_h3]:text-white [&_h3]:font-bold [&_h3]:mt-4
             [&_strong]:text-white [&_ul]:list-disc [&_ul]:pl-5 [&_li]:mb-1
@@ -184,7 +184,7 @@ export default function DescriptionLightbox({ html, screenshots = [], shortDescr
                     prev !== null ? (prev - 1 + screenshots.length) % screenshots.length : 0
                   );
                 }}
-                className="absolute left-6 top-1/2 -translate-y-1/2 z-20 w-14 h-14 rounded-2xl flex flex-col items-center justify-center border border-white/10 hover:border-[#f4ff00]/60 text-white/60 hover:text-[#f4ff00] bg-black/55 backdrop-blur-md shadow-[0_0_30px_rgba(244,255,0,0.06)] hover:shadow-[0_0_40px_rgba(244,255,0,0.18)] transition-all font-mono group"
+                className="absolute left-6 top-1/2 -translate-y-1/2 z-20 w-14 h-14 rounded-2xl flex flex-col items-center justify-center border border-white/10 hover:border-[#E8192C]/60 text-white/60 hover:text-[#E8192C] bg-black/55 backdrop-blur-md shadow-[0_0_30px_rgba(232,25,44,0.06)] hover:shadow-[0_0_40px_rgba(232,25,44,0.18)] transition-all font-mono group"
               >
                 <span className="text-xl font-bold group-hover:-translate-x-0.5 transition-transform">◀</span>
                 <span className="text-[7px] font-black tracking-widest mt-1 opacity-65 group-hover:opacity-100 uppercase">PREV</span>
@@ -198,7 +198,7 @@ export default function DescriptionLightbox({ html, screenshots = [], shortDescr
                     prev !== null ? (prev + 1) % screenshots.length : 0
                   );
                 }}
-                className="absolute right-6 top-1/2 -translate-y-1/2 z-20 w-14 h-14 rounded-2xl flex flex-col items-center justify-center border border-white/10 hover:border-[#00c8ff]/60 text-white/60 hover:text-[#00c8ff] bg-black/55 backdrop-blur-md shadow-[0_0_30px_rgba(0,200,255,0.06)] hover:shadow-[0_0_40px_rgba(0,200,255,0.18)] transition-all font-mono group"
+                className="absolute right-6 top-1/2 -translate-y-1/2 z-20 w-14 h-14 rounded-2xl flex flex-col items-center justify-center border border-white/10 hover:border-[#FF5561]/60 text-white/60 hover:text-[#FF5561] bg-black/55 backdrop-blur-md shadow-[0_0_30px_rgba(232,25,44,0.06)] hover:shadow-[0_0_40px_rgba(232,25,44,0.18)] transition-all font-mono group"
               >
                 <span className="text-xl font-bold group-hover:translate-x-0.5 transition-transform">▶</span>
                 <span className="text-[7px] font-black tracking-widest mt-1 opacity-65 group-hover:opacity-100 uppercase">NEXT</span>
@@ -208,19 +208,19 @@ export default function DescriptionLightbox({ html, screenshots = [], shortDescr
 
           {/* Technical glow brackets (decorative corners) */}
           <div className="absolute top-6 left-6 w-8 h-8 pointer-events-none opacity-30 hidden sm:block">
-            <div className="absolute top-0 left-0 w-full h-[1.5px] bg-[#f4ff00]" />
-            <div className="absolute top-0 left-0 w-[1.5px] h-full bg-[#f4ff00]" />
+            <div className="absolute top-0 left-0 w-full h-[1.5px] bg-[#E8192C]" />
+            <div className="absolute top-0 left-0 w-[1.5px] h-full bg-[#E8192C]" />
           </div>
           <div className="absolute bottom-6 right-6 w-8 h-8 pointer-events-none opacity-30 hidden sm:block">
-            <div className="absolute bottom-0 right-0 w-full h-[1.5px] bg-[#00c8ff]" />
-            <div className="absolute bottom-0 right-0 w-[1.5px] h-full bg-[#00c8ff]" />
+            <div className="absolute bottom-0 right-0 w-full h-[1.5px] bg-[#FF5561]" />
+            <div className="absolute bottom-0 right-0 w-[1.5px] h-full bg-[#FF5561]" />
           </div>
 
           {/* Main Lightbox Frame */}
           <div
             className="relative max-w-[92vw] max-h-[88vh] rounded-2xl overflow-hidden border border-white/[0.08] shadow-[0_24px_60px_rgba(0,0,0,0.85)] z-10 animate-scale-in"
             style={{
-              background: "linear-gradient(180deg, #0e0e1a 0%, #07070c 100%)",
+              background: "linear-gradient(180deg, #111111 0%, #0A0A0A 100%)",
             }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -230,7 +230,7 @@ export default function DescriptionLightbox({ html, screenshots = [], shortDescr
                 // SYSTEM RETRIEVED ASSET //
               </span>
               {activeScreenshotIndex !== null && (
-                <span className="text-[10px] font-black text-[#f4ff00] font-mono tracking-widest uppercase">
+                <span className="text-[10px] font-black text-[#E8192C] font-mono tracking-widest uppercase">
                   SLIDE: {String(activeScreenshotIndex + 1).padStart(2, "0")} / {String(screenshots.length).padStart(2, "0")}
                 </span>
               )}
@@ -239,7 +239,7 @@ export default function DescriptionLightbox({ html, screenshots = [], shortDescr
                   setActiveImage(null);
                   setActiveScreenshotIndex(null);
                 }}
-                className="text-[10px] font-black uppercase tracking-widest text-[#ef4444]/75 hover:text-[#ef4444] transition-colors flex items-center gap-1.5 font-mono shrink-0"
+                className="text-[10px] font-black uppercase tracking-widest text-[#E8192C]/75 hover:text-[#E8192C] transition-colors flex items-center gap-1.5 font-mono shrink-0"
               >
                 [ CLOSE_MODULE ] ✕
               </button>

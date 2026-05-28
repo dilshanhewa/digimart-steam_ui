@@ -113,29 +113,29 @@ function OrderDetailPageContent() {
     <AdminShell>
       <div style={{ padding: "28px 32px", maxWidth: 960 }}>
 
-        {loading && <div style={{ color: "#475569", fontSize: 13 }}>Loading…</div>}
+        {loading && <div style={{ color: "#525252", fontSize: 13 }}>Loading…</div>}
 
         {!loading && !order && (
-          <div style={{ color: "#ef4444", fontSize: 13 }}>
-            Order not found. <Link href="/admin/orders" style={{ color: "#F97316" }}>← Back</Link>
+          <div style={{ color: "#E8192C", fontSize: 13 }}>
+            Order not found. <Link href="/admin/orders" style={{ color: "#E8192C" }}>← Back</Link>
           </div>
         )}
 
         {!loading && order && (<>
           {/* Header */}
           <div style={{ display: "flex", alignItems: "flex-start", gap: 14, marginBottom: 28 }}>
-            <Link href="/admin/orders" style={{ color: "#475569", textDecoration: "none", fontSize: 18, marginTop: 2 }}>←</Link>
+            <Link href="/admin/orders" style={{ color: "#525252", textDecoration: "none", fontSize: 18, marginTop: 2 }}>←</Link>
             <div style={{ flex: 1 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 3 }}>
-                <h1 style={{ fontSize: 18, fontWeight: 700, color: "#f1f5f9", margin: 0 }}>Order</h1>
+                <h1 style={{ fontSize: 18, fontWeight: 700, color: "#FFFFFF", margin: 0 }}>Order</h1>
                 <StatusBadge status={order.status} />
               </div>
-              <div style={{ fontSize: 11, fontFamily: "monospace", color: "#334155" }}>{order.id}</div>
+              <div style={{ fontSize: 11, fontFamily: "monospace", color: "#3A3A3A" }}>{order.id}</div>
             </div>
             <button onClick={copyAll} style={{
               padding: "8px 16px", borderRadius: 7, border: "1px solid rgba(255,255,255,0.1)",
               background: copied === "all" ? "rgba(34,197,94,0.1)" : "rgba(255,255,255,0.04)",
-              color: copied === "all" ? "#4ade80" : "#94a3b8", cursor: "pointer", fontSize: 12, fontWeight: 600,
+              color: copied === "all" ? "#A8A8A8" : "#A8A8A8", cursor: "pointer", fontSize: 12, fontWeight: 600,
             }}>
               {copied === "all" ? "✓ Copied!" : "⎘ Copy All"}
             </button>
@@ -156,11 +156,11 @@ function OrderDetailPageContent() {
                     { label: "Email", value: order.customer_email ?? "—",  key: "email" },
                   ].map(({ label, value, key }) => (
                     <div key={key}>
-                      <div style={{ fontSize: 10, color: "#475569", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 4 }}>{label}</div>
+                      <div style={{ fontSize: 10, color: "#525252", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 4 }}>{label}</div>
                       <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                        <span style={{ fontSize: 13, color: "#e2e8f0", fontWeight: 500 }}>{value}</span>
+                        <span style={{ fontSize: 13, color: "#FFFFFF", fontWeight: 500 }}>{value}</span>
                         {value !== "—" && (
-                          <button onClick={() => copy(value, key)} style={{ background: "none", border: "none", cursor: "pointer", color: copied === key ? "#4ade80" : "#475569", fontSize: 12, padding: 2 }}>
+                          <button onClick={() => copy(value, key)} style={{ background: "none", border: "none", cursor: "pointer", color: copied === key ? "#A8A8A8" : "#525252", fontSize: 12, padding: 2 }}>
                             {copied === key ? "✓" : "⎘"}
                           </button>
                         )}
@@ -173,7 +173,7 @@ function OrderDetailPageContent() {
                   <a
                     href={`https://wa.me/${(order.customer_phone ?? "").replace(/\D/g, "")}?text=${encodeURIComponent(`Hi ${order.customer_name}, your GameVault LK order is ready!`)}`}
                     target="_blank" rel="noopener noreferrer"
-                    style={{ display: "inline-flex", alignItems: "center", gap: 7, padding: "6px 14px", borderRadius: 7, background: "rgba(37,211,102,0.1)", border: "1px solid rgba(37,211,102,0.25)", color: "#4ade80", fontSize: 12, fontWeight: 600, textDecoration: "none" }}
+                    style={{ display: "inline-flex", alignItems: "center", gap: 7, padding: "6px 14px", borderRadius: 7, background: "rgba(37,211,102,0.1)", border: "1px solid rgba(37,211,102,0.25)", color: "#A8A8A8", fontSize: 12, fontWeight: 600, textDecoration: "none" }}
                   >
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
                       <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
@@ -182,7 +182,7 @@ function OrderDetailPageContent() {
                   </a>
                   <a
                     href={`tel:${order.customer_phone}`}
-                    style={{ display: "inline-flex", alignItems: "center", gap: 7, padding: "6px 14px", borderRadius: 7, background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", color: "#94a3b8", fontSize: 12, fontWeight: 600, textDecoration: "none" }}
+                    style={{ display: "inline-flex", alignItems: "center", gap: 7, padding: "6px 14px", borderRadius: 7, background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", color: "#A8A8A8", fontSize: 12, fontWeight: 600, textDecoration: "none" }}
                   >
                     Call
                   </a>
@@ -197,11 +197,11 @@ function OrderDetailPageContent() {
                     <div key={item.id} style={{ padding: "14px 16px", borderRadius: 8, background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.05)" }}>
                       <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 10 }}>
                         <div>
-                          <div style={{ fontSize: 14, color: "#e2e8f0", fontWeight: 600 }}>{item.name}</div>
-                          <div style={{ fontSize: 11, color: "#475569", marginTop: 2 }}>App #{item.id} · {item.priceFormatted}</div>
+                          <div style={{ fontSize: 14, color: "#FFFFFF", fontWeight: 600 }}>{item.name}</div>
+                          <div style={{ fontSize: 11, color: "#525252", marginTop: 2 }}>App #{item.id} · {item.priceFormatted}</div>
                         </div>
                         <button onClick={() => copy(`${item.name}\nhttps://store.steampowered.com/app/${item.id}/`, `c-${item.id}`)}
-                          style={{ background: "none", border: "none", cursor: "pointer", color: copied === `c-${item.id}` ? "#4ade80" : "#475569", fontSize: 12, padding: 4, flexShrink: 0 }}>
+                          style={{ background: "none", border: "none", cursor: "pointer", color: copied === `c-${item.id}` ? "#A8A8A8" : "#525252", fontSize: 12, padding: 4, flexShrink: 0 }}>
                           {copied === `c-${item.id}` ? "✓" : "⎘"}
                         </button>
                       </div>
@@ -220,7 +220,7 @@ function OrderDetailPageContent() {
               {/* Admin Notes */}
               <div style={CARD}>
                 <SectionLabel>Admin Notes</SectionLabel>
-                <p style={{ fontSize: 11, color: "#334155", marginTop: 6, marginBottom: 12 }}>
+                <p style={{ fontSize: 11, color: "#3A3A3A", marginTop: 6, marginBottom: 12 }}>
                   Internal notes — only visible to admin. Saved to the order.
                 </p>
                 <textarea
@@ -228,15 +228,15 @@ function OrderDetailPageContent() {
                   onChange={e => setNotes(e.target.value)}
                   placeholder="Add delivery details, Steam account used, payment notes…"
                   rows={4}
-                  style={{ width: "100%", padding: "10px 12px", borderRadius: 7, border: "1px solid rgba(255,255,255,0.08)", background: "rgba(255,255,255,0.03)", color: "#e2e8f0", fontSize: 13, outline: "none", resize: "vertical", fontFamily: "system-ui, sans-serif", boxSizing: "border-box" }}
-                  onFocus={e => { e.currentTarget.style.borderColor = "rgba(249,115,22,0.4)"; }}
+                  style={{ width: "100%", padding: "10px 12px", borderRadius: 7, border: "1px solid rgba(255,255,255,0.08)", background: "rgba(255,255,255,0.03)", color: "#FFFFFF", fontSize: 13, outline: "none", resize: "vertical", fontFamily: "system-ui, sans-serif", boxSizing: "border-box" }}
+                  onFocus={e => { e.currentTarget.style.borderColor = "rgba(232,25,44,0.4)"; }}
                   onBlur={e => { e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)"; }}
                 />
                 <div style={{ marginTop: 10, display: "flex", justifyContent: "flex-end" }}>
                   <button onClick={saveNotes} disabled={notesSaving} style={{
                     padding: "7px 16px", borderRadius: 7, border: "none", cursor: notesSaving ? "default" : "pointer", fontSize: 12, fontWeight: 600,
-                    background: notesSaved ? "rgba(34,197,94,0.15)" : "rgba(249,115,22,0.15)",
-                    color: notesSaved ? "#4ade80" : "#F97316",
+                    background: notesSaved ? "rgba(34,197,94,0.15)" : "rgba(232,25,44,0.15)",
+                    color: notesSaved ? "#A8A8A8" : "#E8192C",
                     transition: "all 0.2s", opacity: notesSaving ? 0.6 : 1,
                   }}>
                     {notesSaving ? "Saving…" : notesSaved ? "✓ Saved" : "Save Notes"}
@@ -270,7 +270,7 @@ function OrderDetailPageContent() {
                         textAlign: "left", fontSize: 13, fontWeight: 500, textTransform: "capitalize",
                         background: order.status === s ? `${STATUS_COLORS[s]}18` : "transparent",
                         borderColor: order.status === s ? `${STATUS_COLORS[s]}50` : "rgba(255,255,255,0.06)",
-                        color: order.status === s ? STATUS_COLORS[s] : "#475569",
+                        color: order.status === s ? STATUS_COLORS[s] : "#525252",
                         opacity: updating ? 0.6 : 1,
                         display: "flex", alignItems: "center", gap: 8,
                       }}>
@@ -280,14 +280,14 @@ function OrderDetailPageContent() {
                     </button>
                   ))}
                 </div>
-                {updating && <div style={{ fontSize: 11, color: "#475569", marginTop: 8, textAlign: "center" }}>Updating…</div>}
+                {updating && <div style={{ fontSize: 11, color: "#525252", marginTop: 8, textAlign: "center" }}>Updating…</div>}
               </div>
 
               {/* Refund reason (read-only display) */}
               {order.status === "refunded" && order.refund_reason && (
                 <div style={CARD}>
                   <SectionLabel>Refund Reason</SectionLabel>
-                  <div style={{ marginTop: 10, fontSize: 13, color: "#e2e8f0", lineHeight: 1.5 }}>
+                  <div style={{ marginTop: 10, fontSize: 13, color: "#FFFFFF", lineHeight: 1.5 }}>
                     {order.refund_reason}
                   </div>
                 </div>
@@ -302,19 +302,19 @@ function OrderDetailPageContent() {
                       <div key={i} style={{ display: "flex", gap: 10, fontSize: 12 }}>
                         <span style={{
                           width: 8, height: 8, borderRadius: "50%", marginTop: 5, flexShrink: 0,
-                          background: STATUS_COLORS[entry.status] ?? "#64748b",
+                          background: STATUS_COLORS[entry.status] ?? "#525252",
                         }} />
                         <div style={{ flex: 1, minWidth: 0 }}>
                           <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}>
-                            <span style={{ color: STATUS_COLORS[entry.status] ?? "#94a3b8", fontWeight: 600, textTransform: "capitalize" }}>
+                            <span style={{ color: STATUS_COLORS[entry.status] ?? "#A8A8A8", fontWeight: 600, textTransform: "capitalize" }}>
                               {entry.status}
                             </span>
-                            <span style={{ color: "#475569", fontSize: 10, whiteSpace: "nowrap" }}>
+                            <span style={{ color: "#525252", fontSize: 10, whiteSpace: "nowrap" }}>
                               {new Date(entry.at).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
                             </span>
                           </div>
                           {entry.reason && (
-                            <div style={{ marginTop: 2, fontSize: 11, color: "#64748b", lineHeight: 1.4 }}>
+                            <div style={{ marginTop: 2, fontSize: 11, color: "#525252", lineHeight: 1.4 }}>
                               {entry.reason}
                             </div>
                           )}
@@ -342,14 +342,14 @@ function OrderDetailPageContent() {
           <div
             onClick={e => e.stopPropagation()}
             style={{
-              background: "#0f172a", border: `1px solid ${STATUS_COLORS[confirmStatus]}40`,
+              background: "#111111", border: `1px solid ${STATUS_COLORS[confirmStatus]}40`,
               borderRadius: 12, padding: 24, maxWidth: 420, width: "100%",
             }}
           >
-            <div style={{ fontSize: 14, fontWeight: 700, color: "#f1f5f9", marginBottom: 6, textTransform: "capitalize" }}>
+            <div style={{ fontSize: 14, fontWeight: 700, color: "#FFFFFF", marginBottom: 6, textTransform: "capitalize" }}>
               Mark order as {confirmStatus}?
             </div>
-            <div style={{ fontSize: 12, color: "#64748b", marginBottom: 16 }}>
+            <div style={{ fontSize: 12, color: "#525252", marginBottom: 16 }}>
               {confirmStatus === "refunded"
                 ? "This records a refund. Please add a reason — it will be saved with the order."
                 : "This will cancel the order. You can optionally add a reason."}
@@ -359,13 +359,13 @@ function OrderDetailPageContent() {
               onChange={e => setReasonText(e.target.value)}
               placeholder={confirmStatus === "refunded" ? "Refund reason (required)…" : "Reason (optional)…"}
               rows={3}
-              style={{ width: "100%", padding: "10px 12px", borderRadius: 7, border: "1px solid rgba(255,255,255,0.08)", background: "rgba(0,0,0,0.3)", color: "#e2e8f0", fontSize: 13, outline: "none", resize: "vertical", fontFamily: "inherit", boxSizing: "border-box", marginBottom: 14 }}
+              style={{ width: "100%", padding: "10px 12px", borderRadius: 7, border: "1px solid rgba(255,255,255,0.08)", background: "rgba(0,0,0,0.3)", color: "#FFFFFF", fontSize: 13, outline: "none", resize: "vertical", fontFamily: "inherit", boxSizing: "border-box", marginBottom: 14 }}
             />
             <div style={{ display: "flex", gap: 8, justifyContent: "flex-end" }}>
               <button
                 onClick={() => setConfirmStatus(null)}
                 disabled={updating}
-                style={{ padding: "8px 16px", borderRadius: 7, border: "1px solid rgba(255,255,255,0.08)", background: "transparent", color: "#94a3b8", fontSize: 12, fontWeight: 600, cursor: updating ? "default" : "pointer" }}
+                style={{ padding: "8px 16px", borderRadius: 7, border: "1px solid rgba(255,255,255,0.08)", background: "transparent", color: "#A8A8A8", fontSize: 12, fontWeight: 600, cursor: updating ? "default" : "pointer" }}
               >
                 Cancel
               </button>
@@ -392,31 +392,31 @@ function OrderDetailPageContent() {
 
 export default function OrderDetailPage() {
   return (
-    <Suspense fallback={<div style={{ color: "#475569", fontSize: 13, padding: 32 }}>Loading Order Terminal...</div>}>
+    <Suspense fallback={<div style={{ color: "#525252", fontSize: 13, padding: 32 }}>Loading Order Terminal...</div>}>
       <OrderDetailPageContent />
     </Suspense>
   );
 }
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
-  return <div style={{ fontSize: 11, fontWeight: 600, color: "#475569", textTransform: "uppercase", letterSpacing: "0.08em" }}>{children}</div>;
+  return <div style={{ fontSize: 11, fontWeight: 600, color: "#525252", textTransform: "uppercase", letterSpacing: "0.08em" }}>{children}</div>;
 }
 function SummaryRow({ label, value, highlight }: { label: string; value: string; highlight?: boolean }) {
   return (
     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-      <span style={{ fontSize: 12, color: "#475569" }}>{label}</span>
-      <span style={{ fontSize: highlight ? 16 : 13, fontWeight: highlight ? 700 : 500, color: highlight ? "#F97316" : "#94a3b8" }}>{value}</span>
+      <span style={{ fontSize: 12, color: "#525252" }}>{label}</span>
+      <span style={{ fontSize: highlight ? 16 : 13, fontWeight: highlight ? 700 : 500, color: highlight ? "#E8192C" : "#A8A8A8" }}>{value}</span>
     </div>
   );
 }
 function StatusBadge({ status }: { status: string }) {
-  const color = STATUS_COLORS[status] ?? "#64748b";
+  const color = STATUS_COLORS[status] ?? "#525252";
   return <span style={{ fontSize: 11, fontWeight: 600, padding: "3px 9px", borderRadius: 20, background: `${color}18`, color, border: `1px solid ${color}40`, textTransform: "capitalize" }}>{status}</span>;
 }
 function GameLink({ href, children, primary, external }: { href: string; children: React.ReactNode; primary?: boolean; external?: boolean }) {
   return (
     <a href={href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined}
-      style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "6px 12px", borderRadius: 6, textDecoration: "none", fontSize: 12, fontWeight: 600, background: primary ? "rgba(23,108,193,0.15)" : "rgba(255,255,255,0.04)", border: primary ? "1px solid rgba(23,108,193,0.35)" : "1px solid rgba(255,255,255,0.08)", color: primary ? "#60a5fa" : "#94a3b8" }}>
+      style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "6px 12px", borderRadius: 6, textDecoration: "none", fontSize: 12, fontWeight: 600, background: primary ? "rgba(23,108,193,0.15)" : "rgba(255,255,255,0.04)", border: primary ? "1px solid rgba(23,108,193,0.35)" : "1px solid rgba(255,255,255,0.08)", color: primary ? "#60a5fa" : "#A8A8A8" }}>
       {children}
     </a>
   );

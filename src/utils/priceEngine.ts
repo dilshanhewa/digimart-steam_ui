@@ -144,6 +144,10 @@ export async function verifyAndEnrichGames(games: GameItem[], saveToDb = false):
                   ? parseInt(dataObj.metacritic.score)
                   : undefined;
 
+                const requiredAge = dataObj.required_age
+                  ? parseInt(String(dataObj.required_age)) || 0
+                  : 0;
+
                 const cachedItem: CachedPrice = {
                   id,
                   name,
@@ -191,6 +195,7 @@ export async function verifyAndEnrichGames(games: GameItem[], saveToDb = false):
                          platforms,
                          metascore: metascore || null,
                          genres,
+                         required_age: requiredAge,
                          cached_at: new Date(now).toISOString()
                        });
                        if (error) {

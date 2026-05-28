@@ -55,12 +55,12 @@ export default function OrdersPage() {
       <div className="p-8 max-w-7xl w-full mx-auto space-y-8 font-mono">
 
         {/* ── Header ────────────────────────────────────────────────────────── */}
-        <div className="border-b border-[#00ffff]/10 pb-6">
+        <div className="border-b border-[#E8192C]/10 pb-6">
           <h1 className="hud-title text-2xl font-black text-white tracking-widest">
             TRANSACTION LOGS
           </h1>
-          <p className="text-[11px] text-[#64748b] mt-1 tracking-wider">
-            SYSTEM registry counts: <span className="text-[#00ffff]">{total.toLocaleString()}</span> entries loaded
+          <p className="text-[11px] text-[#525252] mt-1 tracking-wider">
+            SYSTEM registry counts: <span className="text-[#E8192C]">{total.toLocaleString()}</span> entries loaded
           </p>
         </div>
 
@@ -69,7 +69,7 @@ export default function OrdersPage() {
           {/* Futuristic Search Box */}
           <div className="relative flex-1">
             <svg 
-              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#475569]"
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#525252]"
               width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24"
             >
               <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
@@ -79,7 +79,7 @@ export default function OrdersPage() {
               placeholder="Decrypt logs by customer name or phone..."
               value={search}
               onChange={e => handleSearch(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 bg-black/45 border border-[#00ffff]/10 rounded-lg text-sm text-[#e2e8f0] placeholder-[#334155] outline-none focus:border-[#ff5e00]/25"
+              className="w-full pl-10 pr-4 py-2.5 bg-black/45 border border-[#E8192C]/10 rounded-lg text-sm text-[#FFFFFF] placeholder-[#3A3A3A] outline-none focus:border-[#E8192C]/25"
             />
           </div>
 
@@ -96,7 +96,7 @@ export default function OrdersPage() {
                   style={{
                     backgroundColor: active ? `${color}15` : "transparent",
                     borderColor: active ? `${color}45` : "rgba(255,255,255,0.04)",
-                    color: active ? color : "#64748b",
+                    color: active ? color : "#525252",
                     boxShadow: active ? `0 0 8px ${color}15` : "none",
                   }}
                 >
@@ -108,7 +108,7 @@ export default function OrdersPage() {
         </div>
 
         {/* ── Cyber Table ────────────────────────────────────────────────────── */}
-        <div className="cyber-card p-0 overflow-hidden border border-[#00ffff]/10 shadow-[0_0_20px_rgba(0,0,0,0.4)]">
+        <div className="cyber-card p-0 overflow-hidden border border-[#E8192C]/10 shadow-[0_0_20px_rgba(0,0,0,0.4)]">
           <div className="overflow-x-auto hud-scrollbar hud-scrollbar-orange">
             <table className="cyber-table">
               <thead>
@@ -135,21 +135,21 @@ export default function OrdersPage() {
                     <tr key={o.id} className="hover:bg-white/[0.015]">
                       <td>
                         <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 rounded-lg bg-black border border-[#00ffff]/15 flex items-center justify-center text-xs font-black text-[#ff5e00] shadow-[inset_0_0_8px_rgba(255,94,0,0.1)]">
+                          <div className="w-8 h-8 rounded-lg bg-black border border-[#E8192C]/15 flex items-center justify-center text-xs font-black text-[#E8192C] shadow-[inset_0_0_8px_rgba(232,25,44,0.1)]">
                             {(o.customer_name ?? "?")[0].toUpperCase()}
                           </div>
                           <div>
                             <div className="text-xs font-bold text-white tracking-wide">{o.customer_name}</div>
-                            <div className="text-[10px] text-[#64748b] font-mono mt-0.5">{o.customer_phone}</div>
+                            <div className="text-[10px] text-[#525252] font-mono mt-0.5">{o.customer_phone}</div>
                           </div>
                         </div>
                       </td>
 
-                      <td className="text-xs font-mono text-[#94a3b8]">
+                      <td className="text-xs font-mono text-[#A8A8A8]">
                         <div className="truncate max-w-[200px]" title={(o.items ?? []).map((i: any) => i.name).join(", ")}>
                           {(o.items ?? []).map((i: any) => i.name).join(", ")}
                         </div>
-                        <div className="text-[10px] text-[#475569] mt-0.5 font-bold uppercase">
+                        <div className="text-[10px] text-[#525252] mt-0.5 font-bold uppercase">
                           {(o.items ?? []).length} digital cartridge{(o.items ?? []).length !== 1 ? "s" : ""}
                         </div>
                       </td>
@@ -162,7 +162,7 @@ export default function OrdersPage() {
                         <StatusBadge status={o.status} />
                       </td>
 
-                      <td className="text-[11px] text-[#475569] font-mono">
+                      <td className="text-[11px] text-[#525252] font-mono">
                         {new Date(o.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
                       </td>
 
@@ -179,7 +179,7 @@ export default function OrdersPage() {
                 )}
                 {!loading && orders.length === 0 && (
                   <tr>
-                    <td colSpan={6} className="p-12 text-center text-[#475569] text-xs font-bold tracking-widest uppercase">
+                    <td colSpan={6} className="p-12 text-center text-[#525252] text-xs font-bold tracking-widest uppercase">
                       {search ? `No log packets matching query "${search}"` : "No transactional packets logged."}
                     </td>
                   </tr>
@@ -191,7 +191,7 @@ export default function OrdersPage() {
 
         {/* ── Pagination Controls ────────────────────────────────────────────── */}
         {totalPages > 1 && (
-          <div className="flex gap-3 justify-end items-center border-t border-[#00ffff]/5 pt-4">
+          <div className="flex gap-3 justify-end items-center border-t border-[#E8192C]/5 pt-4">
             <button
               onClick={() => setPage(p => Math.max(0, p - 1))}
               disabled={page === 0}
@@ -199,7 +199,7 @@ export default function OrdersPage() {
             >
               ← PREV
             </button>
-            <span className="text-xs text-[#64748b] font-mono">
+            <span className="text-xs text-[#525252] font-mono">
               CYCLE: {page + 1} / {totalPages} · LOAD: {total} logs
             </span>
             <button
@@ -218,7 +218,7 @@ export default function OrdersPage() {
 }
 
 function StatusBadge({ status }: { status: string }) {
-  const color = STATUS_COLORS[status] ?? "#64748b";
+  const color = STATUS_COLORS[status] ?? "#525252";
   return (
     <span
       className="text-[9px] font-bold font-mono px-2.5 py-0.5 rounded-full inline-block tracking-widest border uppercase"

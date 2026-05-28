@@ -62,6 +62,10 @@ export default function ProductsPage() {
   const [syncTarget, setSyncTarget] = useState("steam_featured");
   const [singleAppId, setSingleAppId] = useState("");
   const [syncProgress, setSyncProgress] = useState(0);
+
+  // Age rating backfill states
+  const [backfilling, setBackfilling] = useState(false);
+  const [backfillResult, setBackfillResult] = useState<{ total: number; updated: number; skipped: number; failed: number } | null>(null);
   
   const [toggling, setToggling] = useState<number | null>(null);
   const [stats, setStats] = useState<Stats | null>(null);
@@ -204,6 +208,21 @@ export default function ProductsPage() {
     }
   };
 
+  const startBackfill = async () => {
+    setBackfilling(true);
+    setBackfillResult(null);
+    try {
+      const res = await fetch("/api/admin/backfill-age", { method: "POST" });
+      const data = await res.json();
+      setBackfillResult(data);
+      loadStats();
+    } catch (err: any) {
+      setBackfillResult({ total: 0, updated: 0, skipped: 0, failed: 1 });
+    } finally {
+      setBackfilling(false);
+    }
+  };
+
   const totalPages = Math.ceil(total / PAGE_SIZE);
 
   return (
@@ -211,13 +230,13 @@ export default function ProductsPage() {
       <div className="p-8 max-w-7xl w-full mx-auto space-y-8 font-mono">
         
         {/* ── Header Area ───────────────────────────────────────────────────── */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between border-b border-[#00ffff]/10 pb-6 gap-4">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between border-b border-[#E8192C]/10 pb-6 gap-4">
           <div>
             <h1 className="hud-title text-2xl font-black text-white tracking-widest">
               PRODUCT REGISTER
             </h1>
-            <p className="text-[11px] text-[#64748b] mt-1 tracking-wider">
-              TOTAL digital cartridges logged: <span className="text-[#00ffff]">{total.toLocaleString()}</span>
+            <p className="text-[11px] text-[#525252] mt-1 tracking-wider">
+              TOTAL digital cartridges logged: <span className="text-[#E8192C]">{total.toLocaleString()}</span>
             </p>
           </div>
           <div className="flex gap-3">
@@ -233,27 +252,62 @@ export default function ProductsPage() {
             >
               ⚙ STEAM SYNC CONSOLE
             </button>
+            <button
+              onClick={startBackfill}
+              disabled={backfilling}
+              className={`cyber-btn text-xs py-2 ${backfilling ? "disabled" : "orange"}`}
+            >
+              {backfilling ? (
+                <span className="flex items-center gap-1.5">
+                  <span className="circle-loader-hud w-3 h-3 border-2 shrink-0" />
+                  BACKFILLING...
+                </span>
+              ) : "🔞 BACKFILL AGE RATINGS"}
+            </button>
           </div>
         </div>
 
         {/* ── Alerts & Errors ───────────────────────────────────────────────── */}
         {loadError && (
-          <div className="p-4 rounded-lg bg-red-950/20 border border-red-500/25 text-red-400 text-xs flex gap-2 items-center">
+          <div className="p-4 rounded-lg bg-red-950/20 border border-red-500/25 text-[#FF5561] text-xs flex gap-2 items-center">
             <span className="hud-dot orange shrink-0" />
             <span>CRITICAL ERROR RESOLVING PRODUCTS: <span className="font-bold underline">{loadError}</span></span>
+          </div>
+        )}
+
+        {/* ── Age Rating Backfill Result ───────────────────────────────────────── */}
+        {backfillResult && (
+          <div className="cyber-card p-4 border border-[#E8192C]/20">
+            <div className="flex items-center justify-between mb-3">
+              <span className="hud-title text-xs font-black text-[#E8192C] tracking-widest">[AGE RATING BACKFILL COMPLETE]</span>
+              <button onClick={() => setBackfillResult(null)} className="text-[10px] text-[#525252] hover:text-white">[DISMISS]</button>
+            </div>
+            <div className="grid grid-cols-4 gap-3 text-center text-[10px] font-mono">
+              {[
+                { label: "TOTAL SCANNED", value: backfillResult.total, color: "#A8A8A8" },
+                { label: "AGE UPDATED", value: backfillResult.updated, color: "#E8192C" },
+                { label: "SKIPPED (0)", value: backfillResult.skipped, color: "#525252" },
+                { label: "FAILED", value: backfillResult.failed, color: backfillResult.failed > 0 ? "#FF5561" : "#525252" },
+              ].map(s => (
+                <div key={s.label} className="p-3 rounded-lg" style={{ background: "rgba(0,0,0,0.4)", border: "1px solid rgba(255,255,255,0.04)" }}>
+                  <div className="text-xl font-black mb-1" style={{ color: s.color }}>{s.value}</div>
+                  <div className="text-[9px] tracking-widest text-[#525252]">{s.label}</div>
+                </div>
+              ))}
+            </div>
           </div>
         )}
 
         {/* ── Interactive Steam Sync Console Modal Overlay ─────────────────────── */}
         {syncOpen && (
           <div className="cyber-card orange p-6 space-y-4">
-            <div className="flex items-center justify-between border-b border-[#ff5e00]/15 pb-3">
-              <h3 className="hud-title text-xs font-black text-[#ff5e00] tracking-widest">
+            <div className="flex items-center justify-between border-b border-[#E8192C]/15 pb-3">
+              <h3 className="hud-title text-xs font-black text-[#E8192C] tracking-widest">
                 [STEAM.CATALOG.SYNCHRONIZER]
               </h3>
               <button
                 onClick={() => setSyncOpen(false)}
-                className="text-xs text-[#64748b] hover:text-white"
+                className="text-xs text-[#525252] hover:text-white"
               >
                 [CLOSE]
               </button>
@@ -263,12 +317,12 @@ export default function ProductsPage() {
               {/* Controls */}
               <div className="space-y-4">
                 <div className="space-y-2">
-                  <label className="text-[10px] text-[#64748b] font-bold block uppercase">Sync Mode Target</label>
+                  <label className="text-[10px] text-[#525252] font-bold block uppercase">Sync Mode Target</label>
                   <select
                     value={syncTarget}
                     onChange={e => setSyncTarget(e.target.value)}
                     disabled={syncing}
-                    className="w-full p-2 bg-black/60 border border-[#00ffff]/15 rounded text-xs text-[#00ffff] outline-none"
+                    className="w-full p-2 bg-black/60 border border-[#E8192C]/15 rounded text-xs text-[#E8192C] outline-none"
                   >
                     <option value="steam_featured">Featured Categories (Specials / Best Sellers)</option>
                     <option value="steam_single">Single AppID Force Overwrite</option>
@@ -277,14 +331,14 @@ export default function ProductsPage() {
 
                 {syncTarget === "steam_single" && (
                   <div className="space-y-2 animate-fadeIn">
-                    <label className="text-[10px] text-[#64748b] font-bold block uppercase">Steam AppID</label>
+                    <label className="text-[10px] text-[#525252] font-bold block uppercase">Steam AppID</label>
                     <input
                       type="text"
                       placeholder="e.g. 105600"
                       value={singleAppId}
                       onChange={e => setSingleAppId(e.target.value)}
                       disabled={syncing}
-                      className="w-full p-2 bg-black/60 border border-[#ff5e00]/25 rounded text-xs text-white outline-none placeholder-[#334155]"
+                      className="w-full p-2 bg-black/60 border border-[#E8192C]/25 rounded text-xs text-white outline-none placeholder-[#3A3A3A]"
                     />
                   </div>
                 )}
@@ -300,13 +354,13 @@ export default function ProductsPage() {
 
               {/* Progress & Live Telemetry Logging terminal drawer */}
               <div className="md:col-span-2 flex flex-col space-y-2">
-                <label className="text-[10px] text-[#64748b] font-bold block uppercase">Live Telemetry logs</label>
+                <label className="text-[10px] text-[#525252] font-bold block uppercase">Live Telemetry logs</label>
                 
                 {/* Progress bar */}
                 {syncing && (
-                  <div className="h-1.5 w-full bg-black/85 rounded-full overflow-hidden border border-[#00ffff]/10">
+                  <div className="h-1.5 w-full bg-black/85 rounded-full overflow-hidden border border-[#E8192C]/10">
                     <div 
-                      className="h-full bg-gradient-to-r from-[#ff5e00] to-[#00ffff] transition-all duration-300"
+                      className="h-full bg-gradient-to-r from-[#E8192C] to-[#E8192C] transition-all duration-300"
                       style={{ width: `${syncProgress}%` }}
                     />
                   </div>
@@ -314,7 +368,7 @@ export default function ProductsPage() {
 
                 <div className="telemetry-console h-40 overflow-y-auto p-3 text-[11px] hud-scrollbar">
                   {syncLogs.length === 0 ? (
-                    <div className="text-[#334155] italic text-center pt-10">
+                    <div className="text-[#3A3A3A] italic text-center pt-10">
                       Console idle. Standby for command execution.
                     </div>
                   ) : (
@@ -341,39 +395,39 @@ export default function ProductsPage() {
         {stats && (
           <div className="space-y-3">
             <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
-              <StatCard label="Total Catalog" value={stats.total} color="#94a3b8" />
+              <StatCard label="Total Catalog" value={stats.total} color="#A8A8A8" />
               <StatCard label="Live Listed" value={stats.active} color="var(--neon-green)" />
-              <StatCard label="Catalog Hidden" value={stats.inactive} color="#475569" />
+              <StatCard label="Catalog Hidden" value={stats.inactive} color="#525252" />
               <StatCard label="Active Sales" value={stats.onSale} color="var(--neon-orange)" />
               <StatCard label="Free Cartridges" value={stats.free} color="var(--neon-cyan)" />
               <StatCard label="Added Today" value={stats.addedToday === null ? "—" : stats.addedToday} color="var(--neon-purple)" />
               <StatCard label="Synced 24h" value={stats.syncedToday} color="var(--neon-cyan)" />
-              <StatCard label="Stale >7 days" value={stats.stale} color={stats.stale > 0 ? "var(--neon-orange)" : "#475569"} />
+              <StatCard label="Stale >7 days" value={stats.stale} color={stats.stale > 0 ? "var(--neon-orange)" : "#525252"} />
             </div>
 
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between text-xs text-[#64748b] gap-2 p-2 bg-black/25 rounded border border-[#00ffff]/5">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between text-xs text-[#525252] gap-2 p-2 bg-black/25 rounded border border-[#E8192C]/5">
               <span>
                 INTEGRITY CHECK:{" "}
-                <span className="text-[#94a3b8]">
+                <span className="text-[#A8A8A8]">
                   Last synced {stats.lastSyncAt ? formatRelative(stats.lastSyncAt) : "never"}
                 </span>
                 {syncRuns[0] && (
                   <>
                     {" · "}
                     <span className={`font-extrabold uppercase text-[10px] ${
-                      syncRuns[0].status === "success" ? "text-emerald-400" : syncRuns[0].status === "error" ? "text-red-400" : "text-amber-400"
+                      syncRuns[0].status === "success" ? "text-emerald-400" : syncRuns[0].status === "error" ? "text-[#FF5561]" : "text-amber-400"
                     }`}>
                       [{syncRuns[0].status}]
                     </span>
                     {syncRuns[0].synced_count != null && (
-                      <span className="text-[#94a3b8]"> · {syncRuns[0].synced_count} products resolved</span>
+                      <span className="text-[#A8A8A8]"> · {syncRuns[0].synced_count} products resolved</span>
                     )}
                   </>
                 )}
               </span>
               <button
                 onClick={() => setShowHistory(!showHistory)}
-                className="text-[10px] font-black tracking-wider text-[#00ffff]/80 hover:text-white"
+                className="text-[10px] font-black tracking-wider text-[#E8192C]/80 hover:text-white"
               >
                 {showHistory ? "[HIDE SYNC LOGS HISTORY]" : "[VIEW FULL SYNC HISTORY]"}
               </button>
@@ -381,7 +435,7 @@ export default function ProductsPage() {
 
             {/* Sync History Dropdown */}
             {showHistory && (
-              <div className="cyber-card p-0 overflow-hidden border border-[#00ffff]/10 animate-slideDown">
+              <div className="cyber-card p-0 overflow-hidden border border-[#E8192C]/10 animate-slideDown">
                 <table className="cyber-table">
                   <thead>
                     <tr>
@@ -396,7 +450,7 @@ export default function ProductsPage() {
                   <tbody>
                     {syncRuns.length === 0 && (
                       <tr>
-                        <td colSpan={6} className="p-8 text-center text-[#475569] text-xs font-semibold">
+                        <td colSpan={6} className="p-8 text-center text-[#525252] text-xs font-semibold">
                           No previous sync executions found in logs.
                         </td>
                       </tr>
@@ -408,7 +462,7 @@ export default function ProductsPage() {
                       const statusColor = r.status === "success" ? "var(--neon-green)" : r.status === "error" ? "var(--neon-red)" : "var(--neon-orange)";
                       return (
                         <tr key={r.id}>
-                          <td className="text-xs text-[#94a3b8] font-mono">
+                          <td className="text-xs text-[#A8A8A8] font-mono">
                             {new Date(r.started_at).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
                           </td>
                           <td>
@@ -420,9 +474,9 @@ export default function ProductsPage() {
                             </span>
                           </td>
                           <td className="text-xs font-bold text-white">{r.synced_count ?? "—"}</td>
-                          <td className="text-xs text-[#64748b]">{r.total_count ?? "—"}</td>
-                          <td className="text-xs text-[#64748b]">{duration != null ? `${duration}s` : "—"}</td>
-                          <td className="text-[10px] text-red-400 font-mono max-w-xs truncate" title={r.error_message ?? ""}>
+                          <td className="text-xs text-[#525252]">{r.total_count ?? "—"}</td>
+                          <td className="text-xs text-[#525252]">{duration != null ? `${duration}s` : "—"}</td>
+                          <td className="text-[10px] text-[#FF5561] font-mono max-w-xs truncate" title={r.error_message ?? ""}>
                             {r.error_message ?? "—"}
                           </td>
                         </tr>
@@ -439,7 +493,7 @@ export default function ProductsPage() {
         <div className="flex flex-col md:flex-row gap-4 items-stretch md:items-center">
           <div className="relative flex-1">
             <svg 
-              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#475569]"
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#525252]"
               width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24"
             >
               <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
@@ -449,7 +503,7 @@ export default function ProductsPage() {
               placeholder="Filter catalog by product name..."
               value={q}
               onChange={e => handleSearch(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 bg-black/45 border border-[#00ffff]/10 rounded-lg text-sm text-[#e2e8f0] placeholder-[#334155] outline-none focus:border-[#00ffff]/25 focus:ring-1 focus:ring-[#00ffff]/10"
+              className="w-full pl-10 pr-4 py-2.5 bg-black/45 border border-[#E8192C]/10 rounded-lg text-sm text-[#FFFFFF] placeholder-[#3A3A3A] outline-none focus:border-[#E8192C]/25 focus:ring-1 focus:ring-[#E8192C]/10"
             />
           </div>
 
@@ -460,8 +514,8 @@ export default function ProductsPage() {
                 onClick={() => { setActiveFilter(f); setPage(0); load(0, q, f); }}
                 className={`px-4 py-2 rounded-lg text-xs font-black uppercase border transition-all duration-150 ${
                   activeFilter === f
-                    ? "bg-[#00ffff]/10 border-[#00ffff]/30 text-[#00ffff]"
-                    : "bg-transparent border-[#00ffff]/5 text-[#64748b] hover:text-white"
+                    ? "bg-[#E8192C]/10 border-[#E8192C]/30 text-[#E8192C]"
+                    : "bg-transparent border-[#E8192C]/5 text-[#525252] hover:text-white"
                 }`}
               >
                 {f}
@@ -471,7 +525,7 @@ export default function ProductsPage() {
         </div>
 
         {/* ── Products Table Grid ────────────────────────────────────────────── */}
-        <div className="cyber-card p-0 overflow-hidden border border-[#00ffff]/10 shadow-[0_0_20px_rgba(0,0,0,0.4)]">
+        <div className="cyber-card p-0 overflow-hidden border border-[#E8192C]/10 shadow-[0_0_20px_rgba(0,0,0,0.4)]">
           <div className="overflow-x-auto hud-scrollbar hud-scrollbar-orange">
             <table className="cyber-table">
               <thead>
@@ -506,20 +560,20 @@ export default function ProductsPage() {
                             <img 
                               src={p.image_url} 
                               alt="" 
-                              className="w-16 h-8 object-cover rounded border border-[#00ffff]/10 shadow-[0_0_8px_rgba(0,0,0,0.4)] shrink-0" 
+                              className="w-16 h-8 object-cover rounded border border-[#E8192C]/10 shadow-[0_0_8px_rgba(0,0,0,0.4)] shrink-0" 
                             />
                           )}
                           <div>
                             <div className="text-xs font-bold text-white tracking-wide truncate max-w-[280px]">
                               {p.name}
                             </div>
-                            <div className="text-[10px] text-[#64748b] font-mono mt-0.5">
+                            <div className="text-[10px] text-[#525252] font-mono mt-0.5">
                               APPID: #{p.id}
                             </div>
                           </div>
                         </div>
                       </td>
-                      <td className="text-xs font-bold font-mono text-[#94a3b8]">
+                      <td className="text-xs font-bold font-mono text-[#A8A8A8]">
                         ${((p.final_price_usd ?? 0) / 100).toFixed(2)}
                       </td>
                       <td>
@@ -528,7 +582,7 @@ export default function ProductsPage() {
                             -{p.discount_percent}%
                           </span>
                         ) : (
-                          <span className="text-[9px] text-[#475569] font-mono">BASE</span>
+                          <span className="text-[9px] text-[#525252] font-mono">BASE</span>
                         )}
                       </td>
                       <td className="text-xs font-bold font-mono">
@@ -539,10 +593,10 @@ export default function ProductsPage() {
                             {p.metascore}
                           </span>
                         ) : (
-                          <span className="text-[#475569]">N/A</span>
+                          <span className="text-[#525252]">N/A</span>
                         )}
                       </td>
-                      <td className="text-[10px] text-[#64748b] font-mono">
+                      <td className="text-[10px] text-[#525252] font-mono">
                         {(p.genres ?? []).slice(0, 3).join(", ")}
                       </td>
                       <td onClick={e => e.stopPropagation()}>
@@ -550,7 +604,7 @@ export default function ProductsPage() {
                           onClick={() => toggleActive(p)}
                           disabled={toggling === p.id}
                           className={`relative inline-flex items-center w-10 h-5 rounded-full transition-all duration-200 ${
-                            p.is_active ? "bg-[#10b981] shadow-[0_0_8px_#10b981]" : "bg-[#334155]"
+                            p.is_active ? "bg-[#A8A8A8] shadow-[0_0_8px_#A8A8A8]" : "bg-[#3A3A3A]"
                           } ${toggling === p.id ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}`}
                         >
                           <span className={`w-3.5 h-3.5 rounded-full bg-white transition-all duration-200 absolute left-[3px] ${
@@ -563,7 +617,7 @@ export default function ProductsPage() {
                 )}
                 {!loading && products.length === 0 && (
                   <tr>
-                    <td colSpan={6} className="p-12 text-center text-[#475569] text-xs font-semibold uppercase tracking-widest">
+                    <td colSpan={6} className="p-12 text-center text-[#525252] text-xs font-semibold uppercase tracking-widest">
                       No matching products cataloged in registry.
                     </td>
                   </tr>
@@ -575,7 +629,7 @@ export default function ProductsPage() {
 
         {/* ── Pagination Buttons ─────────────────────────────────────────────── */}
         {totalPages > 1 && (
-          <div className="flex gap-3 justify-end items-center border-t border-[#00ffff]/5 pt-4">
+          <div className="flex gap-3 justify-end items-center border-t border-[#E8192C]/5 pt-4">
             <button
               onClick={() => setPage(p => Math.max(0, p - 1))}
               disabled={page === 0}
@@ -583,7 +637,7 @@ export default function ProductsPage() {
             >
               ← PREV
             </button>
-            <span className="text-xs text-[#64748b] font-mono">
+            <span className="text-xs text-[#525252] font-mono">
               CYCLE: {page + 1} / {totalPages} · LOAD: {total} items
             </span>
             <button
@@ -604,7 +658,7 @@ export default function ProductsPage() {
 function StatCard({ label, value, color }: { label: string; value: number | string; color: string }) {
   return (
     <div className="cyber-card p-3 flex flex-col justify-between" style={{ minHeight: "68px" }}>
-      <div className="text-[8px] text-[#64748b] font-bold uppercase tracking-wider leading-none">{label}</div>
+      <div className="text-[8px] text-[#525252] font-bold uppercase tracking-wider leading-none">{label}</div>
       <div className="text-lg font-bold font-hud-title mt-1.5 tracking-wide leading-none" style={{ color }}>
         {value}
       </div>

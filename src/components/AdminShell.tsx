@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { supabase } from "@/utils/supabase";
 
@@ -77,41 +78,40 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   }, [pathname]);
 
   return (
-    <div className="min-h-screen flex text-[#e2e8f0]">
+    <div className="min-h-screen flex text-[#FFFFFF]">
       {/* ── Side HUD Navigation Drawer ────────────────────────────────────────── */}
-      <aside className="w-64 min-h-screen bg-[#02040b] border-r border-[#00ffff]/10 flex flex-col shrink-0 sticky top-0 h-screen overflow-hidden">
+      <aside className="w-64 min-h-screen bg-[#0A0A0A] border-r border-[#E8192C]/10 flex flex-col shrink-0 sticky top-0 h-screen overflow-hidden">
         {/* Futuristic Scanline Overlay inside Sidebar */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-950/20 via-transparent to-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#E8192C]/10 via-transparent to-transparent pointer-events-none" />
         
         {/* Core Logo HUD Banner */}
-        <div className="p-5 border-b border-[#00ffff]/10 relative z-10">
+        <div className="p-5 border-b border-[#E8192C]/10 relative z-10">
           <div className="flex items-center gap-3">
-            {/* Pulsing neon grid core logo */}
-            <div className="w-10 h-10 bg-gradient-to-br from-[#ff5e00] to-[#c2410c] border border-[#ff5e00] rounded-lg flex items-center justify-center text-white font-extrabold text-sm shrink-0 shadow-[0_0_15px_rgba(255,94,0,0.4)]">
-              GV
-            </div>
-            <div>
-              <h2 className="hud-title text-sm font-black text-white leading-tight tracking-wider">
-                GAMEVAULT
-              </h2>
-              <p className="text-[9px] font-mono tracking-[0.16em] text-[#00ffff]/50">
-                [SYS.DASHBOARD.v2]
-              </p>
-            </div>
+            <Image
+              src="/logo.png"
+              alt="GameVault"
+              width={120}
+              height={34}
+              className="h-8 w-auto object-contain"
+              priority
+            />
+            <p className="text-[9px] font-mono tracking-[0.16em] text-[#E8192C]/50 self-end pb-0.5">
+              [SYS.DASHBOARD.v2]
+            </p>
           </div>
           
           {/* Hardware & System Info Block */}
-          <div className="mt-4 p-2 bg-black/60 rounded border border-[#00ffff]/5 text-[9px] font-mono space-y-1">
+          <div className="mt-4 p-2 bg-black/60 rounded border border-[#E8192C]/5 text-[9px] font-mono space-y-1">
             <div className="flex items-center justify-between">
-              <span className="text-[#64748b]">NETWORK STATUS:</span>
-              <span className="text-[#00ffff] flex items-center gap-1">
+              <span className="text-[#525252]">NETWORK STATUS:</span>
+              <span className="text-[#E8192C] flex items-center gap-1">
                 <span className="hud-dot cyan inline-block w-1.5 h-1.5 rounded-full" />
                 ONLINE
               </span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-[#64748b]">DB LATENCY:</span>
-              <span className="text-[#ff5e00]">
+              <span className="text-[#525252]">DB LATENCY:</span>
+              <span className="text-[#E8192C]">
                 {ping !== null ? `${ping}ms` : "checking..."}
               </span>
             </div>
@@ -129,17 +129,17 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
                 href={href}
                 className={`flex items-center gap-3 px-3 py-2.5 rounded-lg border text-sm font-medium transition-all duration-200 relative group overflow-hidden ${
                   active
-                    ? "bg-[#ff5e00]/10 border-[#ff5e00]/30 text-white shadow-[inset_0_0_10px_rgba(255,94,0,0.1)]"
-                    : "border-transparent text-[#64748b] hover:text-white hover:bg-white/[0.02]"
+                    ? "bg-[#E8192C]/10 border-[#E8192C]/30 text-white shadow-[inset_0_0_10px_rgba(232,25,44,0.1)]"
+                    : "border-transparent text-[#525252] hover:text-white hover:bg-white/[0.02]"
                 }`}
               >
                 {/* Active left border highlighter */}
                 {active && (
-                  <span className="absolute left-0 top-0 bottom-0 w-1 bg-[#ff5e00] shadow-[0_0_10px_#ff5e00]" />
+                  <span className="absolute left-0 top-0 bottom-0 w-1 bg-[#E8192C] shadow-[0_0_10px_#E8192C]" />
                 )}
                 
                 <span className={`transition-transform duration-200 group-hover:scale-110 ${
-                  active ? "text-[#ff5e00]" : "text-[#475569] group-hover:text-[#00ffff]"
+                  active ? "text-[#E8192C]" : "text-[#525252] group-hover:text-[#E8192C]"
                 }`}>
                   {icon}
                 </span>
@@ -149,7 +149,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
                 </span>
 
                 {showBadge && (
-                  <span className="px-2 py-0.5 text-[9px] font-bold font-mono rounded-full bg-[#ef4444] text-white animate-pulse shadow-[0_0_8px_#ef4444]">
+                  <span className="px-2 py-0.5 text-[9px] font-bold font-mono rounded-full bg-[#E8192C] text-white animate-pulse shadow-[0_0_8px_#E8192C]">
                     {pendingCount}
                   </span>
                 )}
@@ -159,12 +159,12 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
         </nav>
 
         {/* System Operations Actions Drawer Footer */}
-        <div className="p-4 border-t border-[#00ffff]/10 relative z-10 bg-black/40">
+        <div className="p-4 border-t border-[#E8192C]/10 relative z-10 bg-black/40">
           <Link
             href="/"
-            className="flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-semibold text-[#64748b] hover:text-white hover:bg-white/[0.02] transition-colors"
+            className="flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-semibold text-[#525252] hover:text-white hover:bg-white/[0.02] transition-colors"
           >
-            <span className="text-[#475569]">{I.store}</span>
+            <span className="text-[#525252]">{I.store}</span>
             <span>Return to Storefront</span>
           </Link>
           <button
@@ -172,9 +172,9 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
               await supabase.auth.signOut();
               window.location.replace("/admin/login");
             }}
-            className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-semibold text-[#ef4444]/70 hover:text-white hover:bg-[#ef4444]/15 transition-all mt-1"
+            className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-semibold text-[#E8192C]/70 hover:text-white hover:bg-[#E8192C]/15 transition-all mt-1"
           >
-            <span className="text-[#ef4444]/60">{I.logout}</span>
+            <span className="text-[#E8192C]/60">{I.logout}</span>
             <span>Terminate Session</span>
           </button>
         </div>
@@ -183,8 +183,8 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
       {/* ── Main Data Viewport Container ────────────────────────────────────── */}
       <main className="flex-1 min-h-screen overflow-auto relative scanlines">
         {/* Background glow matrix nodes */}
-        <div className="absolute top-0 right-0 w-96 h-96 bg-[#00ffff]/2.5 rounded-full filter blur-[120px] pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#ff5e00]/2 rounded-full filter blur-[120px] pointer-events-none" />
+        <div className="absolute top-0 right-0 w-96 h-96 bg-[#E8192C]/2.5 rounded-full filter blur-[120px] pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#E8192C]/2 rounded-full filter blur-[120px] pointer-events-none" />
         <div className="relative z-10 w-full min-h-full flex flex-col">
           {children}
         </div>

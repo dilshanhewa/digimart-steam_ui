@@ -39,6 +39,7 @@ export async function GET(req: Request) {
   const maxPrice = sp.get("maxprice") ?? "";
   const minScore = parseInt(sp.get("minscore") ?? "0");
   const genre    = sp.get("genre") ?? "";
+  const mature   = sp.get("mature") === "1";   // true = show ONLY 18+ games
   const page     = parseInt(sp.get("page") ?? "0");
   const pageSize = 24;
 
@@ -74,6 +75,7 @@ export async function GET(req: Request) {
       if (platforms.includes("win")) dbQuery = dbQuery.eq("platforms->windows", true);
       if (platforms.includes("mac")) dbQuery = dbQuery.eq("platforms->mac", true);
       if (platforms.includes("linux")) dbQuery = dbQuery.eq("platforms->linux", true);
+      if (mature) dbQuery = dbQuery.gte("required_age", 18);
 
       const { data: dbItems, error } = await dbQuery;
 
@@ -214,6 +216,11 @@ export async function GET(req: Request) {
     if (maxPrice) {
       const capCents = Math.round(parseFloat(maxPrice) * 100);
       dbQuery = dbQuery.lte("final_price_usd", capCents);
+    }
+
+    // Apply 18+ / Mature filter
+    if (mature) {
+      dbQuery = dbQuery.gte("required_age", 18);
     }
 
     // Apply Sorting

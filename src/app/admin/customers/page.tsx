@@ -76,12 +76,12 @@ export default function CustomersPage() {
       <div className="p-8 max-w-7xl w-full mx-auto space-y-8 font-mono">
 
         {/* ── Header ────────────────────────────────────────────────────────── */}
-        <div className="border-b border-[#00ffff]/10 pb-6">
+        <div className="border-b border-[#E8192C]/10 pb-6">
           <h1 className="hud-title text-2xl font-black text-white tracking-widest">
             CUSTOMER REGISTRY
           </h1>
-          <p className="text-[11px] text-[#64748b] mt-1 tracking-wider">
-            TOTAL registered profiles: <span className="text-[#00ffff]">{customers.length.toLocaleString()}</span> unique users
+          <p className="text-[11px] text-[#525252] mt-1 tracking-wider">
+            TOTAL registered profiles: <span className="text-[#E8192C]">{customers.length.toLocaleString()}</span> unique users
           </p>
         </div>
 
@@ -99,11 +99,11 @@ export default function CustomersPage() {
             },
           ].map(({ label, value, color, desc }) => (
             <div key={label} className={`cyber-card ${color} p-5`}>
-              <div className="text-[9px] text-[#64748b] tracking-wider uppercase font-bold">{label}</div>
+              <div className="text-[9px] text-[#525252] tracking-wider uppercase font-bold">{label}</div>
               <div className="text-xl font-black mt-2 mb-1 font-hud-title text-white tracking-wider">
                 {value}
               </div>
-              <div className="text-[10px] text-[#475569] font-semibold">{desc}</div>
+              <div className="text-[10px] text-[#525252] font-semibold">{desc}</div>
             </div>
           ))}
         </div>
@@ -113,7 +113,7 @@ export default function CustomersPage() {
           {/* Search box */}
           <div className="relative flex-1">
             <svg 
-              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#475569]"
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#525252]"
               width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24"
             >
               <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
@@ -123,13 +123,13 @@ export default function CustomersPage() {
               placeholder="Search user packets by name, phone or email..."
               value={search}
               onChange={e => handleSearch(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 bg-black/45 border border-[#00ffff]/10 rounded-lg text-sm text-[#e2e8f0] placeholder-[#334155] outline-none focus:border-[#ff5e00]/25"
+              className="w-full pl-10 pr-4 py-2.5 bg-black/45 border border-[#E8192C]/10 rounded-lg text-sm text-[#FFFFFF] placeholder-[#3A3A3A] outline-none focus:border-[#E8192C]/25"
             />
           </div>
 
           {/* Sort Buttons */}
           <div className="flex items-center gap-3 text-xs shrink-0 overflow-x-auto pb-1 lg:pb-0">
-            <span className="text-[#64748b] font-bold uppercase tracking-wider">Sort pipeline:</span>
+            <span className="text-[#525252] font-bold uppercase tracking-wider">Sort pipeline:</span>
             {[
               { id: "spent", label: "Top Spenders" },
               { id: "orders", label: "Most Orders" },
@@ -142,8 +142,8 @@ export default function CustomersPage() {
                   onClick={() => handleSort(s.id as any)}
                   className={`px-3 py-1.5 rounded-lg text-[10px] font-black uppercase border transition-all duration-150 shrink-0 ${
                     active
-                      ? "bg-[#ff5e00]/10 border-[#ff5e00]/30 text-[#ff5e00]"
-                      : "bg-transparent border-white/[0.04] text-[#64748b] hover:text-white"
+                      ? "bg-[#E8192C]/10 border-[#E8192C]/30 text-[#E8192C]"
+                      : "bg-transparent border-white/[0.04] text-[#525252] hover:text-white"
                   }`}
                 >
                   {s.label}
@@ -154,7 +154,7 @@ export default function CustomersPage() {
         </div>
 
         {/* ── Table Grid ────────────────────────────────────────────────────── */}
-        <div className="cyber-card p-0 overflow-hidden border border-[#00ffff]/10 shadow-[0_0_20px_rgba(0,0,0,0.4)]">
+        <div className="cyber-card p-0 overflow-hidden border border-[#E8192C]/10 shadow-[0_0_20px_rgba(0,0,0,0.4)]">
           <div className="overflow-x-auto hud-scrollbar hud-scrollbar-orange">
             <table className="cyber-table">
               <thead>
@@ -192,8 +192,8 @@ export default function CustomersPage() {
                             <div 
                               className={`w-8 h-8 rounded-lg border flex items-center justify-center text-xs font-black shrink-0 ${
                                 hasRepeat 
-                                  ? "bg-[#ff5e00]/10 border-[#ff5e00]/35 text-[#ff5e00] shadow-[0_0_8px_rgba(255,94,0,0.15)]" 
-                                  : "bg-black border-[#00ffff]/15 text-[#64748b]"
+                                  ? "bg-[#E8192C]/10 border-[#E8192C]/35 text-[#E8192C] shadow-[0_0_8px_rgba(232,25,44,0.15)]" 
+                                  : "bg-black border-[#E8192C]/15 text-[#525252]"
                               }`}
                             >
                               {c.name[0].toUpperCase()}
@@ -201,7 +201,7 @@ export default function CustomersPage() {
                             <div>
                               <div className="text-xs font-bold text-white tracking-wide">{c.name}</div>
                               {hasRepeat && (
-                                <div className="text-[8px] text-[#ff5e00] font-black tracking-widest uppercase mt-0.5">
+                                <div className="text-[8px] text-[#E8192C] font-black tracking-widest uppercase mt-0.5">
                                   [REPEAT BUYER]
                                 </div>
                               )}
@@ -219,7 +219,7 @@ export default function CustomersPage() {
                             {c.phone}
                           </a>
                         </td>
-                        <td className="text-xs text-[#64748b] font-mono">
+                        <td className="text-xs text-[#525252] font-mono">
                           {c.email || "—"}
                         </td>
                         <td>
@@ -230,10 +230,10 @@ export default function CustomersPage() {
                             </div>
                           )}
                         </td>
-                        <td className="text-xs font-bold text-[#ff5e00] font-mono">
+                        <td className="text-xs font-bold text-[#E8192C] font-mono">
                           Rs. {c.totalSpent.toLocaleString()}
                         </td>
-                        <td className="text-[11px] text-[#475569] font-mono">
+                        <td className="text-[11px] text-[#525252] font-mono">
                           {new Date(c.lastOrder).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
                         </td>
                         <td>
@@ -250,7 +250,7 @@ export default function CustomersPage() {
                 )}
                 {!loading && filtered.length === 0 && (
                   <tr>
-                    <td colSpan={7} className="p-12 text-center text-[#475569] text-xs font-bold tracking-widest uppercase">
+                    <td colSpan={7} className="p-12 text-center text-[#525252] text-xs font-bold tracking-widest uppercase">
                       {search ? `No customer profiles matching search query "${search}"` : "No registered profile database entries."}
                     </td>
                   </tr>
@@ -261,7 +261,7 @@ export default function CustomersPage() {
         </div>
 
         {!loading && filtered.length > 0 && (
-          <div className="text-right text-[11px] text-[#475569] font-bold uppercase">
+          <div className="text-right text-[11px] text-[#525252] font-bold uppercase">
             REGISTRY LISTING: showing {filtered.length} of {customers.length} ledger packets
           </div>
         )}

@@ -58,7 +58,7 @@ export default function AdminDashboard() {
       <AdminShell>
         <div className="flex-1 flex flex-col items-center justify-center p-20">
           <div className="circle-loader-hud mb-4" />
-          <div className="font-mono text-xs tracking-widest text-[#00ffff]/80 uppercase animate-pulse">
+          <div className="font-mono text-xs tracking-widest text-[#E8192C]/80 uppercase animate-pulse">
             Establishing Telemetry Link...
           </div>
         </div>
@@ -75,20 +75,20 @@ export default function AdminDashboard() {
       <div className="p-8 max-w-7xl w-full mx-auto space-y-8 font-mono">
         
         {/* ── Dashboard Header ──────────────────────────────────────────────── */}
-        <div className="flex items-start justify-between border-b border-[#00ffff]/10 pb-6">
+        <div className="flex items-start justify-between border-b border-[#E8192C]/10 pb-6">
           <div>
             <h1 className="hud-title text-2xl font-black text-white tracking-widest">
               SYSTEM DASHBOARD
             </h1>
-            <p className="text-[11px] text-[#64748b] mt-1 tracking-wider">
-              HOST DIRECTORY: <span className="text-[#00ffff]">/ADMIN</span> · LIVE REAL-TIME FEED
+            <p className="text-[11px] text-[#525252] mt-1 tracking-wider">
+              HOST DIRECTORY: <span className="text-[#E8192C]">/ADMIN</span> · LIVE REAL-TIME FEED
             </p>
           </div>
           <div className="text-right">
             <div className="text-[13px] text-white font-bold tracking-widest uppercase">
               {new Date().toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric", year: "numeric" })}
             </div>
-            <div className="text-[10px] text-[#64748b] mt-0.5 tracking-[0.15em] font-bold">
+            <div className="text-[10px] text-[#525252] mt-0.5 tracking-[0.15em] font-bold">
               SYSTEM CLOCK STATUS: [SECURE.SYNCED]
             </div>
           </div>
@@ -122,9 +122,9 @@ export default function AdminDashboard() {
         {/* ── Grid Count Matrix Stats ────────────────────────────────────────── */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
           {[
-            { label: "PRODUCTS LOGGED", value: stats.totalProducts, color: "#94a3b8", labelSub: "Catalog" },
+            { label: "PRODUCTS LOGGED", value: stats.totalProducts, color: "#A8A8A8", labelSub: "Catalog" },
             { label: "ACTIVE CATALOG", value: stats.activeProducts, color: "var(--neon-green)", labelSub: "Active" },
-            { label: "TOTAL TRANSACTIONS", value: stats.totalOrders, color: "#94a3b8", labelSub: "Orders" },
+            { label: "TOTAL TRANSACTIONS", value: stats.totalOrders, color: "#A8A8A8", labelSub: "Orders" },
             { label: "PENDING PAYLOADS", value: stats.pendingOrders, color: "var(--neon-orange)", labelSub: "Attention" },
             { label: "IN FULL PROCESSING", value: stats.processingOrders, color: "var(--neon-cyan)", labelSub: "Fulfillment" },
             { label: "DELIVERED STACK", value: stats.deliveredOrders, color: "var(--neon-green)", labelSub: "Completed" },
@@ -135,8 +135,8 @@ export default function AdminDashboard() {
               style={{ minHeight: "100px", borderLeft: `2px solid ${color}` }}
             >
               <div>
-                <div className="text-[9px] text-[#64748b] tracking-wider uppercase font-semibold leading-none">{labelSub}</div>
-                <div className="text-[8px] text-[#475569] mt-0.5 font-bold uppercase">{label}</div>
+                <div className="text-[9px] text-[#525252] tracking-wider uppercase font-semibold leading-none">{labelSub}</div>
+                <div className="text-[8px] text-[#525252] mt-0.5 font-bold uppercase">{label}</div>
               </div>
               <div className="text-2xl font-bold mt-2 font-hud-title tracking-wider" style={{ color }}>{value}</div>
             </div>
@@ -148,17 +148,17 @@ export default function AdminDashboard() {
           
           {/* Glowing Dual Area Chart */}
           <div className="cyber-card orange p-5 lg:col-span-2 flex flex-col">
-            <div className="flex items-center justify-between border-b border-[#ff5e00]/10 pb-4 mb-4">
-              <h2 className="hud-title text-xs font-black text-[#ff5e00] tracking-widest">
+            <div className="flex items-center justify-between border-b border-[#E8192C]/10 pb-4 mb-4">
+              <h2 className="hud-title text-xs font-black text-[#E8192C] tracking-widest">
                 [ANALYTICS.7DAYS.HUD]
               </h2>
               <div className="flex gap-4 text-[9px] tracking-widest">
-                <span className="flex items-center gap-1.5 text-[#ff5e00]">
-                  <span className="w-2 h-2 rounded-full bg-[#ff5e00] shadow-[0_0_8px_#ff5e00]" />
+                <span className="flex items-center gap-1.5 text-[#E8192C]">
+                  <span className="w-2 h-2 rounded-full bg-[#E8192C] shadow-[0_0_8px_#E8192C]" />
                   REVENUE
                 </span>
-                <span className="flex items-center gap-1.5 text-[#00ffff]">
-                  <span className="w-2 h-2 rounded-full bg-[#00ffff] shadow-[0_0_8px_#00ffff]" />
+                <span className="flex items-center gap-1.5 text-[#E8192C]">
+                  <span className="w-2 h-2 rounded-full bg-[#E8192C] shadow-[0_0_8px_#E8192C]" />
                   ORDERS VOLUME
                 </span>
               </div>
@@ -232,7 +232,7 @@ export default function AdminDashboard() {
                             <circle cx={oP.x} cy={oP.y} r="3" fill="#fff" stroke="var(--neon-cyan)" strokeWidth="2" />
 
                             {/* X-Axis labels */}
-                            <text x={rP.x} y="178" fill="#475569" fontSize="9" textAnchor="middle" fontWeight="bold">
+                            <text x={rP.x} y="178" fill="#525252" fontSize="9" textAnchor="middle" fontWeight="bold">
                               {new Date(d.date + "T00:00:00").toLocaleDateString("en-US", { day: "numeric", month: "short" })}
                             </text>
                             {isToday && (
@@ -286,7 +286,7 @@ export default function AdminDashboard() {
 
         {/* ── Recent Orders Table Registry ──────────────────────────────────── */}
         <div className="cyber-card p-0 overflow-hidden">
-          <div className="px-6 py-4 border-b border-[#00ffff]/10 flex items-center justify-between bg-black/35">
+          <div className="px-6 py-4 border-b border-[#E8192C]/10 flex items-center justify-between bg-black/35">
             <span className="font-hud-title text-sm font-black text-white tracking-widest">
               [RECENT.PAYLOAD.REGISTRY]
             </span>
@@ -312,19 +312,19 @@ export default function AdminDashboard() {
                   <tr key={o.id}>
                     <td>
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-lg bg-black border border-[#00ffff]/15 flex items-center justify-center text-xs font-black text-[#ff5e00] shadow-[inset_0_0_8px_rgba(255,94,0,0.1)]">
+                        <div className="w-8 h-8 rounded-lg bg-black border border-[#E8192C]/15 flex items-center justify-center text-xs font-black text-[#E8192C] shadow-[inset_0_0_8px_rgba(232,25,44,0.1)]">
                           {(o.customer_name ?? "?")[0].toUpperCase()}
                         </div>
                         <div>
                           <div className="text-xs font-bold text-white tracking-wide">{o.customer_name}</div>
-                          <div className="text-[10px] text-[#64748b] font-mono mt-0.5">{o.customer_phone}</div>
+                          <div className="text-[10px] text-[#525252] font-mono mt-0.5">{o.customer_phone}</div>
                         </div>
                       </div>
                     </td>
-                    <td className="text-xs text-[#94a3b8] font-mono">
+                    <td className="text-xs text-[#A8A8A8] font-mono">
                       {(o.items ?? []).slice(0, 1).map((i: any) => i.name).join("")}
                       {(o.items ?? []).length > 1 && (
-                        <span className="text-[#ff5e00] font-bold"> +{(o.items ?? []).length - 1} OTHER</span>
+                        <span className="text-[#E8192C] font-bold"> +{(o.items ?? []).length - 1} OTHER</span>
                       )}
                     </td>
                     <td className="text-xs font-bold text-white font-mono">
@@ -333,7 +333,7 @@ export default function AdminDashboard() {
                     <td>
                       <StatusBadge status={o.status} />
                     </td>
-                    <td className="text-[11px] text-[#475569] font-mono">
+                    <td className="text-[11px] text-[#525252] font-mono">
                       {new Date(o.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
                     </td>
                     <td>
@@ -348,7 +348,7 @@ export default function AdminDashboard() {
                 ))}
                 {recentOrders.length === 0 && (
                   <tr>
-                    <td colSpan={6} className="p-12 text-center text-[#475569] text-xs font-bold tracking-widest uppercase">
+                    <td colSpan={6} className="p-12 text-center text-[#525252] text-xs font-bold tracking-widest uppercase">
                       No transactional logs recorded in database.
                     </td>
                   </tr>
@@ -375,21 +375,21 @@ function StatCard({ label, value, color, desc, indicator }: { label: string; val
       <span className="absolute top-3 right-4 font-mono text-[9px] font-black text-white/20 select-none">
         [{indicator}.NET]
       </span>
-      <div className="text-[9px] text-[#64748b] tracking-[0.12em] uppercase font-bold">{label}</div>
+      <div className="text-[9px] text-[#525252] tracking-[0.12em] uppercase font-bold">{label}</div>
       <div className="text-2xl font-black mt-2 mb-1 tracking-widest font-hud-title" style={{ color: activeColor }}>
         {value}
       </div>
-      <p className="text-[10px] text-[#475569] font-semibold">{desc}</p>
+      <p className="text-[10px] text-[#525252] font-semibold">{desc}</p>
     </div>
   );
 }
 
 function QuickLinkCard({ label, value, color, href, desc }: { label: string; value: number; color: string; href: string; desc: string }) {
   const colorClassMap: Record<string, string> = {
-    orange: "border-l-4 border-l-[#ff5e00] hover:border-l-8",
-    cyan: "border-l-4 border-l-[#00ffff] hover:border-l-8",
-    green: "border-l-4 border-l-[#10b981] hover:border-l-8",
-    purple: "border-l-4 border-l-[#8b5cf6] hover:border-l-8",
+    orange: "border-l-4 border-l-[#E8192C] hover:border-l-8",
+    cyan: "border-l-4 border-l-[#E8192C] hover:border-l-8",
+    green: "border-l-4 border-l-[#A8A8A8] hover:border-l-8",
+    purple: "border-l-4 border-l-[#E8192C] hover:border-l-8",
   };
   return (
     <Link
@@ -398,8 +398,8 @@ function QuickLinkCard({ label, value, color, href, desc }: { label: string; val
     >
       <div className="flex items-center justify-between">
         <div>
-          <div className="text-[9px] text-[#64748b] font-bold uppercase tracking-wider leading-none group-hover:text-white transition-colors">{label}</div>
-          <div className="text-[8px] text-[#475569] mt-0.5 tracking-wide leading-none">{desc}</div>
+          <div className="text-[9px] text-[#525252] font-bold uppercase tracking-wider leading-none group-hover:text-white transition-colors">{label}</div>
+          <div className="text-[8px] text-[#525252] mt-0.5 tracking-wide leading-none">{desc}</div>
         </div>
         <div className="text-xl font-bold font-hud-title tracking-widest text-white group-hover:scale-105 transition-transform">{value}</div>
       </div>
@@ -408,7 +408,7 @@ function QuickLinkCard({ label, value, color, href, desc }: { label: string; val
 }
 
 function StatusBadge({ status }: { status: string }) {
-  const color = STATUS_COLORS[status] ?? "#64748b";
+  const color = STATUS_COLORS[status] ?? "#525252";
   return (
     <span
       className="text-[9px] font-bold font-mono px-2.5 py-0.5 rounded-full inline-block tracking-widest border uppercase"

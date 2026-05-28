@@ -20,27 +20,27 @@ function Spinner() {
   return (
     <div
       className="absolute inset-0 z-10 flex items-center justify-center overflow-hidden"
-      style={{ background: "linear-gradient(160deg,#0c0c1a 0%,#080810 100%)" }}
+      style={{ background: "linear-gradient(160deg,#0A0A0A 0%,#0A0A0A 100%)" }}
     >
       {/* Sweep shimmer */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "linear-gradient(105deg,transparent 20%,rgba(244,255,0,0.06) 50%,transparent 80%)",
+            "linear-gradient(105deg,transparent 20%,rgba(232,25,44,0.06) 50%,transparent 80%)",
           animation: "gv-shimmer 1.8s ease-in-out infinite",
         }}
       />
 
       {/* Corner TL */}
       <div className="absolute top-2 left-2 w-5 h-5 pointer-events-none">
-        <div style={{ position: "absolute", top: 0, left: 0, width: "100%", height: 1.5, background: "linear-gradient(90deg,#f4ff00,transparent)" }} />
-        <div style={{ position: "absolute", top: 0, left: 0, width: 1.5, height: "100%", background: "linear-gradient(180deg,#f4ff00,transparent)" }} />
+        <div style={{ position: "absolute", top: 0, left: 0, width: "100%", height: 1.5, background: "linear-gradient(90deg,#E8192C,transparent)" }} />
+        <div style={{ position: "absolute", top: 0, left: 0, width: 1.5, height: "100%", background: "linear-gradient(180deg,#E8192C,transparent)" }} />
       </div>
       {/* Corner BR */}
       <div className="absolute bottom-2 right-2 w-5 h-5 pointer-events-none">
-        <div style={{ position: "absolute", bottom: 0, right: 0, width: "100%", height: 1.5, background: "linear-gradient(270deg,#00c8ff,transparent)" }} />
-        <div style={{ position: "absolute", bottom: 0, right: 0, width: 1.5, height: "100%", background: "linear-gradient(0deg,#00c8ff,transparent)" }} />
+        <div style={{ position: "absolute", bottom: 0, right: 0, width: "100%", height: 1.5, background: "linear-gradient(270deg,#FF5561,transparent)" }} />
+        <div style={{ position: "absolute", bottom: 0, right: 0, width: 1.5, height: "100%", background: "linear-gradient(0deg,#FF5561,transparent)" }} />
       </div>
 
       {/* Spinner ring */}
@@ -49,7 +49,7 @@ function Spinner() {
         <div style={{
           position: "absolute", inset: -4,
           borderRadius: "50%",
-          background: "radial-gradient(circle,rgba(244,255,0,0.12),transparent)",
+          background: "radial-gradient(circle,rgba(232,25,44,0.12),transparent)",
           filter: "blur(4px)",
           animation: "gv-pulse-dot 1.4s ease-in-out infinite",
         }} />
@@ -57,15 +57,15 @@ function Spinner() {
         <div style={{
           position: "absolute", inset: 0,
           borderRadius: "50%",
-          border: "2px solid rgba(244,255,0,0.08)",
+          border: "2px solid rgba(232,25,44,0.08)",
         }} />
         {/* Spinning arc — yellow top, cyan right */}
         <div style={{
           position: "absolute", inset: 0,
           borderRadius: "50%",
           border: "2px solid transparent",
-          borderTopColor: "#f4ff00",
-          borderRightColor: "#00c8ff",
+          borderTopColor: "#E8192C",
+          borderRightColor: "#FF5561",
           animation: "gv-spin 0.8s cubic-bezier(0.4,0,0.6,1) infinite",
         }} />
         {/* Inner smaller arc (counter-spin) */}
@@ -73,8 +73,8 @@ function Spinner() {
           position: "absolute", inset: 6,
           borderRadius: "50%",
           border: "1.5px solid transparent",
-          borderBottomColor: "rgba(244,255,0,0.5)",
-          borderLeftColor: "rgba(0,200,255,0.4)",
+          borderBottomColor: "rgba(232,25,44,0.5)",
+          borderLeftColor: "rgba(232,25,44,0.4)",
           animation: "gv-spin 1.2s cubic-bezier(0.4,0,0.6,1) infinite reverse",
         }} />
         {/* Center dot */}
@@ -84,8 +84,8 @@ function Spinner() {
         }}>
           <div style={{
             width: 5, height: 5, borderRadius: "50%",
-            background: "#f4ff00",
-            boxShadow: "0 0 6px #f4ff00, 0 0 14px rgba(244,255,0,0.6)",
+            background: "#E8192C",
+            boxShadow: "0 0 6px #E8192C, 0 0 14px rgba(232,25,44,0.6)",
             animation: "gv-pulse-dot 1.4s ease-in-out infinite",
           }} />
         </div>
@@ -99,22 +99,22 @@ function ErrorFallback() {
   return (
     <div
       className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-1.5 overflow-hidden"
-      style={{ background: "linear-gradient(160deg,#0c0c1a 0%,#080810 100%)" }}
+      style={{ background: "linear-gradient(160deg,#0A0A0A 0%,#0A0A0A 100%)" }}
     >
       {/* Corner TL */}
       <div className="absolute top-2 left-2 w-4 h-4">
-        <div style={{ position: "absolute", top: 0, left: 0, width: "100%", height: 1, background: "rgba(239,68,68,0.4)" }} />
-        <div style={{ position: "absolute", top: 0, left: 0, width: 1, height: "100%", background: "rgba(239,68,68,0.4)" }} />
+        <div style={{ position: "absolute", top: 0, left: 0, width: "100%", height: 1, background: "rgba(232,25,44,0.4)" }} />
+        <div style={{ position: "absolute", top: 0, left: 0, width: 1, height: "100%", background: "rgba(232,25,44,0.4)" }} />
       </div>
       {/* Corner BR */}
       <div className="absolute bottom-2 right-2 w-4 h-4">
-        <div style={{ position: "absolute", bottom: 0, right: 0, width: "100%", height: 1, background: "rgba(239,68,68,0.4)" }} />
-        <div style={{ position: "absolute", bottom: 0, right: 0, width: 1, height: "100%", background: "rgba(239,68,68,0.4)" }} />
+        <div style={{ position: "absolute", bottom: 0, right: 0, width: "100%", height: 1, background: "rgba(232,25,44,0.4)" }} />
+        <div style={{ position: "absolute", bottom: 0, right: 0, width: 1, height: "100%", background: "rgba(232,25,44,0.4)" }} />
       </div>
       <span style={{ fontSize: 22, opacity: 0.25 }}>🎮</span>
       <p style={{
         fontSize: 8, fontFamily: "var(--font-bc)", fontWeight: 700,
-        letterSpacing: "0.18em", color: "rgba(239,68,68,0.35)",
+        letterSpacing: "0.18em", color: "rgba(232,25,44,0.35)",
         textTransform: "uppercase",
       }}>
         NO IMAGE

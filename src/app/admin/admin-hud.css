@@ -1,25 +1,31 @@
-/* ── GameVault LK Cyberpunk HUD CSS System ── */
+/* ── GameVault LK Admin HUD CSS System ── */
 
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Share+Tech+Mono&display=swap');
 
 :root {
-  --neon-orange: #ff5e00;
-  --neon-orange-glow: rgba(255, 94, 0, 0.4);
-  --neon-cyan: #00ffff;
-  --neon-cyan-glow: rgba(0, 255, 255, 0.35);
-  --neon-purple: #8b5cf6;
+  --neon-red:    #E8192C;
+  --neon-red-glow: rgba(232, 25, 44, 0.4);
+  --neon-price:  #FF5561;
+  --neon-price-glow: rgba(255, 85, 97, 0.35);
+  --neon-purple: #E8192C;
   --neon-purple-glow: rgba(139, 92, 246, 0.3);
-  --neon-green: #10b981;
-  --neon-green-glow: rgba(16, 185, 129, 0.35);
-  --neon-red: #ef4444;
-  --neon-red-glow: rgba(239, 68, 68, 0.35);
-  
-  --dark-bg-base: #060814;
-  --dark-bg-card: rgba(10, 15, 36, 0.65);
-  --dark-bg-sidebar: #02040b;
-  --border-hud: 1px solid rgba(0, 255, 255, 0.12);
-  --border-hud-orange: 1px solid rgba(255, 94, 0, 0.2);
-  --font-hud-mono: 'Share Tech Mono', 'Courier New', Courier, monospace;
+  --neon-green:  #A8A8A8;
+  --neon-green-glow: rgba(168, 168, 168, 0.35);
+  --neon-error:  #E8192C;
+  --neon-error-glow: rgba(239, 68, 68, 0.35);
+
+  /* keep legacy aliases so any inline refs still resolve */
+  --neon-orange: #E8192C;
+  --neon-orange-glow: rgba(232, 25, 44, 0.4);
+  --neon-cyan:   #E8192C;
+  --neon-cyan-glow: rgba(232, 25, 44, 0.35);
+
+  --dark-bg-base:    #0A0A0A;
+  --dark-bg-card:    rgba(26, 26, 26, 0.85);
+  --dark-bg-sidebar: #0A0A0A;
+  --border-hud:        1px solid rgba(232, 25, 44, 0.12);
+  --border-hud-orange: 1px solid rgba(232, 25, 44, 0.2);
+  --font-hud-mono:  'Share Tech Mono', 'Courier New', Courier, monospace;
   --font-hud-title: 'Orbitron', 'Righteous', system-ui, -apple-system, sans-serif;
 }
 
@@ -27,7 +33,7 @@
 .admin-hud-body {
   font-family: var(--font-hud-mono);
   background-color: var(--dark-bg-base);
-  color: #a5b4fc;
+  color: #A8A8A8;
 }
 
 /* Glassmorphic Cyber Container */
@@ -50,12 +56,12 @@
   left: 0;
   width: 4px;
   height: 100%;
-  background: var(--neon-cyan);
+  background: var(--neon-red);
   opacity: 0.7;
 }
 
 .cyber-card.orange::before {
-  background: var(--neon-orange);
+  background: var(--neon-price);
 }
 
 .cyber-card.purple::before {
@@ -67,13 +73,13 @@
 }
 
 .cyber-card:hover {
-  border-color: rgba(0, 255, 255, 0.25);
-  box-shadow: 0 0 15px rgba(0, 255, 255, 0.1);
+  border-color: rgba(232, 25, 44, 0.25);
+  box-shadow: 0 0 15px rgba(232, 25, 44, 0.1);
 }
 
 .cyber-card.orange:hover {
-  border-color: rgba(255, 94, 0, 0.35);
-  box-shadow: 0 0 15px rgba(255, 94, 0, 0.15);
+  border-color: rgba(255, 85, 97, 0.35);
+  box-shadow: 0 0 15px rgba(255, 85, 97, 0.15);
 }
 
 /* High-tech Title */
@@ -85,13 +91,13 @@
 
 /* Glitch or Flicker Animations */
 @keyframes pulse-cyan {
-  0%, 100% { box-shadow: 0 0 4px rgba(0, 255, 255, 0.2); }
-  50% { box-shadow: 0 0 12px rgba(0, 255, 255, 0.5); }
+  0%, 100% { box-shadow: 0 0 4px rgba(232, 25, 44, 0.2); }
+  50% { box-shadow: 0 0 12px rgba(232, 25, 44, 0.5); }
 }
 
 @keyframes pulse-orange {
-  0%, 100% { box-shadow: 0 0 4px rgba(255, 94, 0, 0.2); }
-  50% { box-shadow: 0 0 12px rgba(255, 94, 0, 0.5); }
+  0%, 100% { box-shadow: 0 0 4px rgba(255, 85, 97, 0.2); }
+  50% { box-shadow: 0 0 12px rgba(255, 85, 97, 0.5); }
 }
 
 @keyframes scanline {
@@ -130,15 +136,15 @@
 }
 
 .hud-dot.cyan {
-  background-color: var(--neon-cyan);
-  box-shadow: 0 0 8px var(--neon-cyan);
-  animation: glow-cyan-pulse 2s infinite;
+  background-color: var(--neon-red);
+  box-shadow: 0 0 8px var(--neon-red);
+  animation: glow-red-pulse 2s infinite;
 }
 
 .hud-dot.orange {
-  background-color: var(--neon-orange);
-  box-shadow: 0 0 8px var(--neon-orange);
-  animation: glow-orange-pulse 2s infinite;
+  background-color: var(--neon-price);
+  box-shadow: 0 0 8px var(--neon-price);
+  animation: glow-price-pulse 2s infinite;
 }
 
 .hud-dot.green {
@@ -146,6 +152,17 @@
   box-shadow: 0 0 8px var(--neon-green);
 }
 
+@keyframes glow-red-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.6; }
+}
+
+@keyframes glow-price-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.6; }
+}
+
+/* keep legacy names */
 @keyframes glow-cyan-pulse {
   0%, 100% { transform: scale(1); opacity: 1; }
   50% { transform: scale(1.3); opacity: 0.6; }
@@ -162,9 +179,9 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  border: 1px solid rgba(0, 255, 255, 0.25);
-  background: rgba(0, 255, 255, 0.04);
-  color: var(--neon-cyan);
+  border: 1px solid rgba(232, 25, 44, 0.25);
+  background: rgba(232, 25, 44, 0.04);
+  color: var(--neon-red);
   border-radius: 6px;
   padding: 8px 18px;
   cursor: pointer;
@@ -183,7 +200,7 @@
   left: -100%;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.15), transparent);
+  background: linear-gradient(90deg, transparent, rgba(232, 25, 44, 0.15), transparent);
   transition: 0.5s;
 }
 
@@ -192,27 +209,27 @@
 }
 
 .cyber-btn:hover {
-  background: rgba(0, 255, 255, 0.1);
-  border-color: var(--neon-cyan);
-  box-shadow: 0 0 10px rgba(0, 255, 255, 0.25);
+  background: rgba(232, 25, 44, 0.1);
+  border-color: var(--neon-red);
+  box-shadow: 0 0 10px rgba(232, 25, 44, 0.25);
   color: #fff;
 }
 
 .cyber-btn.orange {
-  border-color: rgba(255, 94, 0, 0.35);
-  background: rgba(255, 94, 0, 0.06);
-  color: var(--neon-orange);
+  border-color: rgba(255, 85, 97, 0.35);
+  background: rgba(255, 85, 97, 0.06);
+  color: var(--neon-price);
 }
 
 .cyber-btn.orange:hover {
-  background: rgba(255, 94, 0, 0.15);
-  border-color: var(--neon-orange);
-  box-shadow: 0 0 10px rgba(255, 94, 0, 0.3);
+  background: rgba(255, 85, 97, 0.15);
+  border-color: var(--neon-price);
+  box-shadow: 0 0 10px rgba(255, 85, 97, 0.3);
   color: #fff;
 }
 
 .cyber-btn.orange::after {
-  background: linear-gradient(90deg, transparent, rgba(255, 94, 0, 0.2), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 85, 97, 0.2), transparent);
 }
 
 .cyber-btn.disabled {
@@ -220,7 +237,7 @@
   cursor: not-allowed;
   border-color: rgba(255, 255, 255, 0.1) !important;
   background: rgba(255, 255, 255, 0.02) !important;
-  color: #64748b !important;
+  color: #525252 !important;
   box-shadow: none !important;
 }
 
@@ -236,21 +253,21 @@
 }
 
 .hud-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(0, 255, 255, 0.15);
+  background: rgba(232, 25, 44, 0.15);
   border-radius: 4px;
-  border: 1px solid rgba(0, 255, 255, 0.05);
+  border: 1px solid rgba(232, 25, 44, 0.05);
 }
 
 .hud-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 255, 255, 0.35);
+  background: rgba(232, 25, 44, 0.35);
 }
 
 .hud-scrollbar-orange::-webkit-scrollbar-thumb {
-  background: rgba(255, 94, 0, 0.2);
+  background: rgba(255, 85, 97, 0.2);
 }
 
 .hud-scrollbar-orange::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 94, 0, 0.45);
+  background: rgba(255, 85, 97, 0.45);
 }
 
 /* Cyber Table Custom Styling */
@@ -264,7 +281,7 @@
   text-align: left;
   font-family: var(--font-hud-title);
   font-size: 10px;
-  color: #64748b;
+  color: #525252;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -278,23 +295,23 @@
 }
 
 .cyber-table tr:hover td {
-  background-color: rgba(0, 255, 255, 0.015);
+  background-color: rgba(232, 25, 44, 0.015);
 }
 
 .cyber-table.orange tr:hover td {
-  background-color: rgba(255, 94, 0, 0.02);
+  background-color: rgba(255, 85, 97, 0.02);
 }
 
 /* Telemetry Terminal Console for Synchronization */
 .telemetry-console {
-  background: rgba(2, 4, 11, 0.95);
-  border: 1px solid rgba(0, 255, 255, 0.2);
-  box-shadow: inset 0 0 10px rgba(0, 255, 255, 0.1), 0 0 20px rgba(0, 0, 0, 0.6);
+  background: rgba(10, 10, 10, 0.95);
+  border: 1px solid rgba(232, 25, 44, 0.2);
+  box-shadow: inset 0 0 10px rgba(232, 25, 44, 0.1), 0 0 20px rgba(0, 0, 0, 0.6);
   border-radius: 8px;
   font-family: var(--font-hud-mono);
   font-size: 12px;
   line-height: 1.5;
-  color: #38bdf8;
+  color: #FF5561;
   position: relative;
   overflow: hidden;
 }
@@ -305,7 +322,7 @@
   top: 4px;
   right: 12px;
   font-size: 8px;
-  color: rgba(0, 255, 255, 0.35);
+  color: rgba(232, 25, 44, 0.35);
   letter-spacing: 0.08em;
   z-index: 10;
 }
@@ -317,23 +334,23 @@
 }
 
 .telemetry-line.info {
-  border-left-color: var(--neon-cyan);
-  color: #7dd3fc;
+  border-left-color: var(--neon-red);
+  color: #FF5561;
 }
 
 .telemetry-line.success {
   border-left-color: var(--neon-green);
-  color: #34d399;
+  color: #A8A8A8;
 }
 
 .telemetry-line.warning {
-  border-left-color: var(--neon-orange);
-  color: #fbbf24;
+  border-left-color: var(--neon-price);
+  color: #FF5561;
 }
 
 .telemetry-line.error {
-  border-left-color: var(--neon-red);
-  color: #f87171;
+  border-left-color: var(--neon-error);
+  color: #FF5561;
   text-shadow: 0 0 5px rgba(239, 68, 68, 0.4);
 }
 
@@ -348,9 +365,9 @@
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  border: 2px solid rgba(0, 255, 255, 0.1);
-  border-top-color: var(--neon-cyan);
-  border-bottom-color: var(--neon-orange);
+  border: 2px solid rgba(232, 25, 44, 0.1);
+  border-top-color: var(--neon-red);
+  border-bottom-color: var(--neon-price);
   animation: hud-spin 1.2s cubic-bezier(0.53, 0.21, 0.29, 0.67) infinite;
 }
 

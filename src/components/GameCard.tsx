@@ -28,12 +28,12 @@ export default function GameCard({ id, name, image, price, metascore, rate, sour
     >
       {/* Corner brackets — orange, CSS-driven hover opacity */}
       <div className="cp-card-tl" style={{ position: "absolute", top: 6, left: 6, width: 10, height: 10, pointerEvents: "none", zIndex: 20 }}>
-        <div style={{ position: "absolute", top: 0, left: 0, width: "100%", height: 1.5, background: "#F97316" }} />
-        <div style={{ position: "absolute", top: 0, left: 0, width: 1.5, height: "100%", background: "#F97316" }} />
+        <div style={{ position: "absolute", top: 0, left: 0, width: "100%", height: 1.5, background: "#E8192C" }} />
+        <div style={{ position: "absolute", top: 0, left: 0, width: 1.5, height: "100%", background: "#E8192C" }} />
       </div>
       <div className="cp-card-br" style={{ position: "absolute", bottom: 6, right: 6, width: 10, height: 10, pointerEvents: "none", zIndex: 20 }}>
-        <div style={{ position: "absolute", bottom: 0, right: 0, width: "100%", height: 1.5, background: "#F97316" }} />
-        <div style={{ position: "absolute", bottom: 0, right: 0, width: 1.5, height: "100%", background: "#F97316" }} />
+        <div style={{ position: "absolute", bottom: 0, right: 0, width: "100%", height: 1.5, background: "#E8192C" }} />
+        <div style={{ position: "absolute", bottom: 0, right: 0, width: 1.5, height: "100%", background: "#E8192C" }} />
       </div>
 
       {/* Image */}
@@ -48,23 +48,24 @@ export default function GameCard({ id, name, image, price, metascore, rate, sour
         />
         {/* Bottom gradient fades into card surface */}
         <div className="absolute inset-0"
-          style={{ background: "linear-gradient(to top, #0F0F13 0%, rgba(15,15,19,0.3) 50%, transparent 100%)" }} />
+          style={{ background: "linear-gradient(to top, #111111 0%, rgba(17,17,17,0.3) 50%, transparent 100%)" }} />
 
-        {/* Discount badge — rotated pill, battle royale style */}
+        {/* Discount badge — angled tag, flush right */}
         {discounted && (
-          <div className="absolute top-2.5 right-2.5 z-10" style={{ transform: "rotate(-2deg)" }}>
-            <span
-              className="block text-white text-xs font-black px-2.5 py-1 rounded-full uppercase tracking-wide"
+          <div className="absolute top-3 right-0 z-10">
+            <div
+              className="flex items-center text-white font-black uppercase pl-3 pr-2.5 py-1"
               style={{
-                background: "#F97316",
-                border: "2px solid #C2410C",
-                boxShadow: "0 3px 0 #9A3412",
+                background: "#E8192C",
                 fontFamily: "var(--font-bc)",
-                fontSize: 11,
+                fontSize: 12,
+                letterSpacing: "0.06em",
+                clipPath: "polygon(10% 0%, 100% 0%, 100% 100%, 0% 100%)",
+                boxShadow: "0 2px 12px rgba(232,25,44,0.55)",
               }}
             >
               -{pct}%
-            </span>
+            </div>
           </div>
         )}
 
@@ -74,13 +75,13 @@ export default function GameCard({ id, name, image, price, metascore, rate, sour
             className="absolute top-2 left-2 z-10 text-xs font-black px-1.5 py-0.5 rounded"
             style={{
               background: parseInt(metascore) >= 85
-                ? "linear-gradient(135deg,#16a34a,#15803d)"
-                : "linear-gradient(135deg,#d97706,#b45309)",
+                ? "linear-gradient(135deg,#3A3A3A,#2A2A2A)"
+                : "linear-gradient(135deg,#E8192C,#C4112A)",
               color: "#fff",
               fontFamily: "var(--font-bc)",
               boxShadow: parseInt(metascore) >= 85
-                ? "0 0 8px rgba(22,163,74,0.5)"
-                : "0 0 8px rgba(217,119,6,0.5)",
+                ? "0 0 8px rgba(168,168,168,0.3)"
+                : "0 0 8px rgba(232,25,44,0.4)",
             }}
           >
             {metascore}
@@ -92,14 +93,14 @@ export default function GameCard({ id, name, image, price, metascore, rate, sour
       <div className="p-4 relative z-10 space-y-2">
         {/* SYS ID label & DB/API telemetry badge */}
         <div className="flex items-center gap-1.5" style={{ position: "absolute", top: 8, right: 12, fontSize: 10, fontFamily: "var(--font-bc)", letterSpacing: "0.1em" }}>
-          <span style={{ color: "rgba(129,140,248,0.35)" }}>SYS::{sysId}</span>
+          <span style={{ color: "rgba(168,168,168,0.35)" }}>SYS::{sysId}</span>
           <span className="text-[9px] px-1 py-0.5 rounded uppercase font-black tracking-normal transition-all"
             style={{
-              background: source === "API" ? "rgba(249,115,22,0.12)" : "rgba(16,185,129,0.12)",
-              border: source === "API" ? "1px solid rgba(249,115,22,0.35)" : "1px solid rgba(16,185,129,0.35)",
-              color: source === "API" ? "#F97316" : "#10B981",
-              textShadow: source === "API" ? "0 0 4px rgba(249,115,22,0.45)" : "0 0 4px rgba(16,185,129,0.45)",
-              boxShadow: source === "API" ? "0 0 8px rgba(249,115,22,0.15)" : "0 0 8px rgba(16,185,129,0.15)"
+              background: source === "API" ? "rgba(232,25,44,0.12)" : "rgba(168,168,168,0.12)",
+              border: source === "API" ? "1px solid rgba(232,25,44,0.35)" : "1px solid rgba(168,168,168,0.35)",
+              color: source === "API" ? "#E8192C" : "#A8A8A8",
+              textShadow: source === "API" ? "0 0 4px rgba(232,25,44,0.45)" : "0 0 4px rgba(168,168,168,0.45)",
+              boxShadow: source === "API" ? "0 0 8px rgba(232,25,44,0.15)" : "0 0 8px rgba(168,168,168,0.15)"
             }}>
             {source || "DB"}
           </span>
@@ -128,9 +129,9 @@ export default function GameCard({ id, name, image, price, metascore, rate, sour
                     </span>
                   )}
                   <span className="font-black" style={{
-                    color: "#F97316",
+                    color: "#E8192C",
                     fontFamily: "var(--font-bc)",
-                    filter: "drop-shadow(0 0 8px rgba(249,115,22,0.55))",
+                    filter: "drop-shadow(0 0 8px rgba(232,25,44,0.55))",
                     fontSize: "clamp(16px, 1.2vw + 12px, 26px)",
                   }}>
                     {formatKokoInstallment((price.final / 100) * rate)}
@@ -158,9 +159,9 @@ export default function GameCard({ id, name, image, price, metascore, rate, sour
               </div>
             ) : (
               <span className="font-black" style={{
-                color: "#F97316",
+                color: "#E8192C",
                 fontFamily: "var(--font-bc)",
-                filter: "drop-shadow(0 0 8px rgba(249,115,22,0.5))",
+                filter: "drop-shadow(0 0 8px rgba(232,25,44,0.5))",
                 fontSize: "clamp(15px, 1.2vw + 8px, 20px)",
               }}>
                 {fmt(price.final)}
@@ -169,7 +170,7 @@ export default function GameCard({ id, name, image, price, metascore, rate, sour
           </div>
         ) : (
           <span className="font-black uppercase tracking-wider" style={{
-            color: "#818CF8",
+            color: "#A8A8A8",
             fontFamily: "var(--font-bc)",
             fontSize: "clamp(12px, 0.8vw + 6px, 15px)",
           }}>

@@ -50,12 +50,12 @@ export default function AnalyticsPage() {
       <div className="p-8 max-w-7xl w-full mx-auto space-y-8 font-mono">
 
         {/* ── Header ────────────────────────────────────────────────────────── */}
-        <div className="border-b border-[#00ffff]/10 pb-6">
+        <div className="border-b border-[#E8192C]/10 pb-6">
           <h1 className="hud-title text-2xl font-black text-white tracking-widest">
             ANALYTICS TELEMETRY
           </h1>
-          <p className="text-[11px] text-[#64748b] mt-1 tracking-wider">
-            RECORDED TIMEFRAME: <span className="text-[#00ffff]">LAST 30 DAYS ACTIVE CYCLES</span>
+          <p className="text-[11px] text-[#525252] mt-1 tracking-wider">
+            RECORDED TIMEFRAME: <span className="text-[#E8192C]">LAST 30 DAYS ACTIVE CYCLES</span>
           </p>
         </div>
 
@@ -73,35 +73,35 @@ export default function AnalyticsPage() {
             },
           ].map(({ label, value, color, sub }) => (
             <div key={label} className={`cyber-card ${color} p-5`}>
-              <div className="text-[9px] text-[#64748b] tracking-wider uppercase font-bold">{label}</div>
+              <div className="text-[9px] text-[#525252] tracking-wider uppercase font-bold">{label}</div>
               <div className="text-xl font-black mt-2 mb-1 font-hud-title text-white tracking-wider">
                 {value}
               </div>
-              <div className="text-[10px] text-[#475569] font-semibold">{sub}</div>
+              <div className="text-[10px] text-[#525252] font-semibold">{sub}</div>
             </div>
           ))}
         </div>
 
         {/* ── Revenue 30-Day Line SVG Chart ─────────────────────────────────────── */}
         <div className="cyber-card p-5">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#00ffff]/10 pb-4 mb-4 gap-2">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#E8192C]/10 pb-4 mb-4 gap-2">
             <span className="font-hud-title text-xs font-black text-white tracking-widest">
               [30DAY.REVENUE.VS.ORDERS]
             </span>
             <div className="flex gap-4 text-[9px] tracking-widest font-bold">
-              <span className="flex items-center gap-1.5 text-[#ff5e00]">
-                <span className="w-2 h-2 rounded-full bg-[#ff5e00] shadow-[0_0_8px_#ff5e00]" />
+              <span className="flex items-center gap-1.5 text-[#E8192C]">
+                <span className="w-2 h-2 rounded-full bg-[#E8192C] shadow-[0_0_8px_#E8192C]" />
                 REVENUE (LKR)
               </span>
-              <span className="flex items-center gap-1.5 text-[#00ffff]">
-                <span className="w-2 h-2 rounded-full bg-[#00ffff] shadow-[0_0_8px_#00ffff]" />
+              <span className="flex items-center gap-1.5 text-[#E8192C]">
+                <span className="w-2 h-2 rounded-full bg-[#E8192C] shadow-[0_0_8px_#E8192C]" />
                 ORDERS QUANTITY
               </span>
             </div>
           </div>
 
           {loading ? (
-            <div className="h-48 w-full bg-black/35 rounded-lg flex items-center justify-center border border-[#00ffff]/5">
+            <div className="h-48 w-full bg-black/35 rounded-lg flex items-center justify-center border border-[#E8192C]/5">
               <div className="circle-loader-hud" />
             </div>
           ) : (
@@ -159,7 +159,7 @@ export default function AnalyticsPage() {
                           <g key={d.date}>
                             <line x1={rP.x} y1="10" x2={rP.x} y2="140" stroke="rgba(255,255,255,0.03)" strokeWidth="1" />
                             <circle cx={rP.x} cy={rP.y} r="3" fill="#fff" stroke="var(--neon-orange)" strokeWidth="2" />
-                            <text x={rP.x} y="154" fill="#475569" fontSize="8" textAnchor="middle" fontWeight="bold">
+                            <text x={rP.x} y="154" fill="#525252" fontSize="8" textAnchor="middle" fontWeight="bold">
                               {new Date(d.date + "T00:00:00").toLocaleDateString("en-US", { day: "numeric", month: "short" })}
                             </text>
                           </g>
@@ -178,7 +178,7 @@ export default function AnalyticsPage() {
 
           {/* Pipeline breakdown */}
           <div className="cyber-card p-5">
-            <h3 className="font-hud-title text-xs font-black text-white tracking-widest border-b border-[#00ffff]/10 pb-3 mb-4">
+            <h3 className="font-hud-title text-xs font-black text-white tracking-widest border-b border-[#E8192C]/10 pb-3 mb-4">
               [ORDER.PIPELINE.STATUS.BREAKDOWN]
             </h3>
             {loading ? (
@@ -187,11 +187,11 @@ export default function AnalyticsPage() {
               <div className="space-y-4 font-mono">
                 {statusBreak.map(({ status, count }) => {
                   const pct = totalStatus ? Math.round((count / totalStatus) * 100) : 0;
-                  const color = STATUS_COLORS[status] ?? "#64748b";
+                  const color = STATUS_COLORS[status] ?? "#525252";
                   return (
                     <div key={status}>
                       <div className="flex justify-between text-xs mb-1">
-                        <span className="text-[#94a3b8] font-bold uppercase tracking-wider">{status}</span>
+                        <span className="text-[#A8A8A8] font-bold uppercase tracking-wider">{status}</span>
                         <span className="font-bold font-mono" style={{ color }}>{count} ({pct}%)</span>
                       </div>
                       <div className="h-2 rounded bg-black/60 overflow-hidden border border-white/[0.03]">
@@ -205,7 +205,7 @@ export default function AnalyticsPage() {
                 })}
               </div>
             ) : (
-              <div className="text-[#475569] text-xs font-bold text-center py-10 uppercase tracking-widest">
+              <div className="text-[#525252] text-xs font-bold text-center py-10 uppercase tracking-widest">
                 No orders compiled within range.
               </div>
             )}
@@ -213,7 +213,7 @@ export default function AnalyticsPage() {
 
           {/* Top Products Leaderboard */}
           <div className="cyber-card orange p-5">
-            <h3 className="font-hud-title text-xs font-black text-[#ff5e00] tracking-widest border-b border-[#ff5e00]/10 pb-3 mb-4">
+            <h3 className="font-hud-title text-xs font-black text-[#E8192C] tracking-widest border-b border-[#E8192C]/10 pb-3 mb-4">
               [TOP.CATALOG.GAMES.LEADERBOARD]
             </h3>
             {loading ? (
@@ -224,7 +224,7 @@ export default function AnalyticsPage() {
                   <div key={g.id} className="flex items-center gap-3">
                     <span 
                       className="w-6 text-xs font-black text-center shrink-0"
-                      style={{ color: i < 3 ? "var(--neon-orange)" : "#475569" }}
+                      style={{ color: i < 3 ? "var(--neon-orange)" : "#525252" }}
                     >
                       {String(i + 1).padStart(2, "0")}
                     </span>
@@ -242,14 +242,14 @@ export default function AnalyticsPage() {
                         />
                       </div>
                     </div>
-                    <span className="text-xs font-bold font-mono text-[#94a3b8] shrink-0">
+                    <span className="text-xs font-bold font-mono text-[#A8A8A8] shrink-0">
                       {g.count} UNIT{g.count !== 1 ? "S" : ""}
                     </span>
                   </div>
                 ))}
               </div>
             ) : (
-              <div className="text-[#475569] text-xs font-bold text-center py-10 uppercase tracking-widest">
+              <div className="text-[#525252] text-xs font-bold text-center py-10 uppercase tracking-widest">
                 No telemetry transaction logs found.
               </div>
             )}
